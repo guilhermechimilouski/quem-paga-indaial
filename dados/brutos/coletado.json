@@ -1,8 +1,8 @@
 {
- "atualizado": "19/11/2026",
+ "atualizado": "24/11/2026",
  "props": {
   "Valentim Blasius": {
-   "indicacao": 148,
+   "indicacao": 149,
    "mocao_homenagem": 9,
    "mocao_posicionamento": 5,
    "pl_rua": 1,
@@ -24,13 +24,13 @@
    "outros": 5
   },
   "Valmir Jordani": {
-   "indicacao": 217,
+   "indicacao": 219,
    "mocao_homenagem": 13,
    "mocao_posicionamento": 5,
    "pl_rua": 7,
    "pl_homenagem": 4,
    "pl_substantivo": 15,
-   "req_info": 102,
+   "req_info": 103,
    "req_outros": 5,
    "outros": 23
   },
@@ -46,39 +46,39 @@
    "outros": 4
   },
   "Carlos Eduardo Cunha": {
-   "indicacao": 991,
+   "indicacao": 997,
    "mocao_homenagem": 20,
    "mocao_posicionamento": 6,
    "pl_rua": 8,
    "pl_homenagem": 3,
-   "pl_substantivo": 11,
-   "req_info": 287,
+   "pl_substantivo": 12,
+   "req_info": 289,
    "req_outros": 13,
    "outros": 4
   },
   "Caroline Laís Bertoldi": {
-   "indicacao": 156,
+   "indicacao": 162,
    "mocao_homenagem": 10,
    "mocao_posicionamento": 7,
    "pl_homenagem": 7,
    "pl_substantivo": 7,
-   "req_info": 63,
+   "req_info": 64,
    "req_outros": 2,
    "outros": 3
   },
   "Elaine Pickler": {
-   "indicacao": 276,
+   "indicacao": 277,
    "mocao_homenagem": 12,
    "mocao_posicionamento": 7,
    "pl_rua": 2,
    "pl_homenagem": 3,
    "pl_substantivo": 1,
-   "req_info": 128,
+   "req_info": 131,
    "req_outros": 11,
    "outros": 6
   },
   "Elton Marcos Possamai": {
-   "indicacao": 68,
+   "indicacao": 69,
    "mocao_homenagem": 10,
    "mocao_posicionamento": 5,
    "pl_rua": 1,
@@ -89,13 +89,13 @@
    "outros": 4
   },
   "Fernanda Jacobi dos Santos": {
-   "indicacao": 152,
+   "indicacao": 154,
    "mocao_homenagem": 11,
    "mocao_posicionamento": 5,
    "pl_rua": 1,
    "pl_homenagem": 1,
-   "pl_substantivo": 7,
-   "req_info": 51,
+   "pl_substantivo": 8,
+   "req_info": 52,
    "req_outros": 1,
    "outros": 3
   },
@@ -105,12 +105,12 @@
    "mocao_posicionamento": 4,
    "pl_rua": 16,
    "pl_homenagem": 1,
-   "pl_substantivo": 4,
+   "pl_substantivo": 7,
    "req_info": 7,
    "outros": 4
   },
   "Henrique Fritz": {
-   "indicacao": 265,
+   "indicacao": 266,
    "mocao_homenagem": 13,
    "mocao_posicionamento": 4,
    "pl_rua": 36,
@@ -120,7 +120,7 @@
    "outros": 5
   },
   "José Carlos Peixer": {
-   "indicacao": 435,
+   "indicacao": 446,
    "mocao_homenagem": 20,
    "mocao_posicionamento": 5,
    "pl_rua": 3,
@@ -131,20 +131,20 @@
    "outros": 4
   },
   "Lucio Vanderlinde": {
-   "indicacao": 473,
+   "indicacao": 478,
    "mocao_homenagem": 16,
    "mocao_posicionamento": 9,
    "pl_rua": 1,
    "pl_homenagem": 1,
    "pl_substantivo": 14,
-   "req_info": 120,
+   "req_info": 121,
    "req_outros": 6,
    "outros": 4
   },
   "Executivo": {
    "pl_rua": 14,
    "pl_homenagem": 1,
-   "pl_substantivo": 221,
+   "pl_substantivo": 231,
    "outros": 1
   }
  },
@@ -2104,10 +2104,10 @@
   "per": {
    "Valentim Blasius": {
     "ind": {
+     "Drenagem e bueiros": 25,
      "Buracos, asfalto e manutenção de ruas": 50,
      "Outros": 11,
      "Trânsito e sinalização": 7,
-     "Drenagem e bueiros": 24,
      "Transporte coletivo": 9,
      "Roçada e limpeza": 16,
      "Iluminação pública": 25,
@@ -2195,12 +2195,12 @@
    },
    "Valmir Jordani": {
     "ind": {
-     "Buracos, asfalto e manutenção de ruas": 109,
+     "Iluminação pública": 29,
+     "Buracos, asfalto e manutenção de ruas": 110,
      "Roçada e limpeza": 22,
      "Drenagem e bueiros": 20,
      "Trânsito e sinalização": 19,
      "Água e esgoto": 1,
-     "Iluminação pública": 28,
      "Poda e árvores": 3,
      "Outros": 10,
      "Saúde": 2,
@@ -2209,10 +2209,10 @@
      "Transporte coletivo": 1
     },
     "inf": {
+     "Iluminação pública": 8,
      "Água e esgoto": 6,
      "Educação": 11,
      "Praças, esporte e lazer": 3,
-     "Iluminação pública": 7,
      "Outros": 40,
      "Drenagem e bueiros": 1,
      "Trânsito e sinalização": 11,
@@ -2276,13 +2276,13 @@
    },
    "Carlos Eduardo Cunha": {
     "ind": {
-     "Buracos, asfalto e manutenção de ruas": 459,
+     "Roçada e limpeza": 156,
+     "Buracos, asfalto e manutenção de ruas": 462,
+     "Água e esgoto": 31,
+     "Drenagem e bueiros": 147,
      "Iluminação pública": 90,
      "Trânsito e sinalização": 41,
      "Obras e reformas": 4,
-     "Água e esgoto": 30,
-     "Drenagem e bueiros": 146,
-     "Roçada e limpeza": 155,
      "Calçadas e acessibilidade": 13,
      "Poda e árvores": 17,
      "Saúde": 7,
@@ -2293,6 +2293,8 @@
      "Educação": 1
     },
     "inf": {
+     "Iluminação pública": 7,
+     "Buracos, asfalto e manutenção de ruas": 31,
      "Drenagem e bueiros": 11,
      "Trânsito e sinalização": 39,
      "Contratos e gastos": 9,
@@ -2300,8 +2302,6 @@
      "Calçadas e acessibilidade": 6,
      "Saúde": 28,
      "Educação": 31,
-     "Buracos, asfalto e manutenção de ruas": 30,
-     "Iluminação pública": 6,
      "Obras e reformas": 16,
      "Segurança": 4,
      "Água e esgoto": 4,
@@ -2311,14 +2311,14 @@
      "Poda e árvores": 1,
      "Servidores e gestão": 1
     },
-    "selfRep": 596,
+    "selfRep": 601,
     "selfTop": [
      [
-      "Buracos, asfalto e manutenção de ruas|rua augusto maass",
-      11
+      "Roçada e limpeza|rua maringa",
+      12
      ],
      [
-      "Roçada e limpeza|rua maringa",
+      "Buracos, asfalto e manutenção de ruas|rua augusto maass",
       11
      ],
      [
@@ -2337,22 +2337,22 @@
    },
    "Caroline Laís Bertoldi": {
     "ind": {
-     "Trânsito e sinalização": 17,
-     "Buracos, asfalto e manutenção de ruas": 60,
-     "Roçada e limpeza": 27,
+     "Buracos, asfalto e manutenção de ruas": 62,
+     "Drenagem e bueiros": 11,
+     "Trânsito e sinalização": 18,
+     "Água e esgoto": 2,
+     "Roçada e limpeza": 28,
      "Transporte coletivo": 4,
      "Outros": 6,
-     "Drenagem e bueiros": 10,
      "Praças, esporte e lazer": 4,
      "Iluminação pública": 19,
      "Saúde": 3,
      "Calçadas e acessibilidade": 3,
      "Poda e árvores": 1,
-     "Água e esgoto": 1,
      "Educação": 1
     },
     "inf": {
-     "Buracos, asfalto e manutenção de ruas": 8,
+     "Buracos, asfalto e manutenção de ruas": 9,
      "Praças, esporte e lazer": 3,
      "Outros": 23,
      "Saúde": 8,
@@ -2364,8 +2364,12 @@
      "Transporte coletivo": 1,
      "Trânsito e sinalização": 1
     },
-    "selfRep": 30,
+    "selfRep": 31,
     "selfTop": [
+     [
+      "Buracos, asfalto e manutenção de ruas|rua ipiranga",
+      3
+     ],
      [
       "Buracos, asfalto e manutenção de ruas|rua firmo jose da silva",
       3
@@ -2381,17 +2385,13 @@
      [
       "Buracos, asfalto e manutenção de ruas|rua marechal floriano peixoto",
       2
-     ],
-     [
-      "Buracos, asfalto e manutenção de ruas|rua ipiranga",
-      2
      ]
     ]
    },
    "Elaine Pickler": {
     "ind": {
+     "Drenagem e bueiros": 25,
      "Trânsito e sinalização": 27,
-     "Drenagem e bueiros": 24,
      "Buracos, asfalto e manutenção de ruas": 100,
      "Água e esgoto": 9,
      "Outros": 21,
@@ -2408,9 +2408,9 @@
      "Servidores e gestão": 2
     },
     "inf": {
+     "Educação": 21,
+     "Saúde": 21,
      "Outros": 34,
-     "Educação": 19,
-     "Saúde": 20,
      "Praças, esporte e lazer": 5,
      "Calçadas e acessibilidade": 4,
      "Buracos, asfalto e manutenção de ruas": 13,
@@ -2448,12 +2448,12 @@
    },
    "Elton Marcos Possamai": {
     "ind": {
+     "Roçada e limpeza": 10,
      "Transporte coletivo": 3,
      "Buracos, asfalto e manutenção de ruas": 19,
      "Drenagem e bueiros": 12,
      "Outros": 7,
      "Iluminação pública": 8,
-     "Roçada e limpeza": 9,
      "Trânsito e sinalização": 4,
      "Obras e reformas": 2,
      "Saúde": 2,
@@ -2501,10 +2501,10 @@
    },
    "Fernanda Jacobi dos Santos": {
     "ind": {
-     "Buracos, asfalto e manutenção de ruas": 82,
+     "Drenagem e bueiros": 8,
+     "Buracos, asfalto e manutenção de ruas": 83,
      "Iluminação pública": 14,
      "Roçada e limpeza": 21,
-     "Drenagem e bueiros": 7,
      "Servidores e gestão": 1,
      "Trânsito e sinalização": 9,
      "Outros": 11,
@@ -2514,6 +2514,7 @@
      "Educação": 2
     },
     "inf": {
+     "Trânsito e sinalização": 2,
      "Educação": 3,
      "Saúde": 1,
      "Segurança": 2,
@@ -2523,8 +2524,7 @@
      "Servidores e gestão": 4,
      "Água e esgoto": 2,
      "Poda e árvores": 1,
-     "Buracos, asfalto e manutenção de ruas": 1,
-     "Trânsito e sinalização": 1
+     "Buracos, asfalto e manutenção de ruas": 1
     },
     "selfRep": 38,
     "selfTop": [
@@ -2574,11 +2574,11 @@
    },
    "Henrique Fritz": {
     "ind": {
+     "Buracos, asfalto e manutenção de ruas": 80,
      "Roçada e limpeza": 22,
      "Segurança": 3,
      "Drenagem e bueiros": 24,
      "Trânsito e sinalização": 38,
-     "Buracos, asfalto e manutenção de ruas": 79,
      "Saúde": 9,
      "Outros": 22,
      "Iluminação pública": 28,
@@ -2624,19 +2624,19 @@
    },
    "José Carlos Peixer": {
     "ind": {
-     "Buracos, asfalto e manutenção de ruas": 205,
-     "Drenagem e bueiros": 97,
+     "Drenagem e bueiros": 100,
+     "Roçada e limpeza": 26,
+     "Calçadas e acessibilidade": 6,
+     "Buracos, asfalto e manutenção de ruas": 208,
+     "Outros": 17,
      "Iluminação pública": 33,
-     "Outros": 16,
      "Trânsito e sinalização": 31,
-     "Roçada e limpeza": 25,
      "Educação": 5,
      "Transporte coletivo": 5,
      "Água e esgoto": 7,
      "Poda e árvores": 2,
      "Obras e reformas": 3,
      "Praças, esporte e lazer": 2,
-     "Calçadas e acessibilidade": 3,
      "Contratos e gastos": 1
     },
     "inf": {
@@ -2651,14 +2651,14 @@
      "Obras e reformas": 4,
      "Contratos e gastos": 1
     },
-    "selfRep": 215,
+    "selfRep": 220,
     "selfTop": [
      [
-      "Buracos, asfalto e manutenção de ruas|rua 11 de junho",
-      10
+      "Drenagem e bueiros|rua melvin jones",
+      11
      ],
      [
-      "Drenagem e bueiros|rua melvin jones",
+      "Buracos, asfalto e manutenção de ruas|rua 11 de junho",
       10
      ],
      [
@@ -2677,9 +2677,9 @@
    },
    "Lucio Vanderlinde": {
     "ind": {
-     "Buracos, asfalto e manutenção de ruas": 194,
+     "Buracos, asfalto e manutenção de ruas": 198,
+     "Drenagem e bueiros": 66,
      "Roçada e limpeza": 43,
-     "Drenagem e bueiros": 65,
      "Calçadas e acessibilidade": 22,
      "Transporte coletivo": 5,
      "Iluminação pública": 37,
@@ -2694,9 +2694,9 @@
      "Educação": 1
     },
     "inf": {
+     "Trânsito e sinalização": 9,
      "Outros": 34,
      "Buracos, asfalto e manutenção de ruas": 20,
-     "Trânsito e sinalização": 8,
      "Educação": 19,
      "Drenagem e bueiros": 11,
      "Água e esgoto": 5,
@@ -2708,7 +2708,7 @@
      "Obras e reformas": 4,
      "Iluminação pública": 2
     },
-    "selfRep": 165,
+    "selfRep": 169,
     "selfTop": [
      [
       "Buracos, asfalto e manutenção de ruas|rua das nacoes",
@@ -2719,15 +2719,15 @@
       8
      ],
      [
+      "Buracos, asfalto e manutenção de ruas|rua uberaba",
+      5
+     ],
+     [
       "Buracos, asfalto e manutenção de ruas|rua lorenz",
       5
      ],
      [
       "Buracos, asfalto e manutenção de ruas|rua tubarao",
-      4
-     ],
-     [
-      "Poda e árvores|rua vila nova",
       4
      ]
     ]
@@ -2752,6 +2752,22 @@
     }
    },
    {
+    "tema": "Drenagem e bueiros",
+    "rua": "rua melvin jones",
+    "n": 20,
+    "de": "2025-03-10",
+    "ate": "2026-11-23",
+    "aut": {
+     "José Carlos Peixer": 11,
+     "Carlos Eduardo Cunha": 2,
+     "Caroline Laís Bertoldi": 2,
+     "Lucio Vanderlinde": 2,
+     "Valmir Jordani": 1,
+     "Valentim Blasius": 1,
+     "Fernanda Jacobi dos Santos": 1
+    }
+   },
+   {
     "tema": "Buracos, asfalto e manutenção de ruas",
     "rua": "rua bage",
     "n": 19,
@@ -2769,19 +2785,17 @@
     }
    },
    {
-    "tema": "Drenagem e bueiros",
-    "rua": "rua melvin jones",
-    "n": 19,
-    "de": "2025-03-10",
-    "ate": "2026-11-16",
+    "tema": "Buracos, asfalto e manutenção de ruas",
+    "rua": "rua uberaba",
+    "n": 18,
+    "de": "2025-02-03",
+    "ate": "2026-11-23",
     "aut": {
-     "Carlos Eduardo Cunha": 2,
-     "Caroline Laís Bertoldi": 2,
-     "Lucio Vanderlinde": 2,
-     "José Carlos Peixer": 10,
-     "Valmir Jordani": 1,
-     "Valentim Blasius": 1,
-     "Fernanda Jacobi dos Santos": 1
+     "Fernanda Jacobi dos Santos": 1,
+     "Lucio Vanderlinde": 5,
+     "Valentim Blasius": 6,
+     "Carlos Eduardo Cunha": 5,
+     "Jonatas Mizael Rosenbrock": 1
     }
    },
    {
@@ -2857,19 +2871,6 @@
      "José Carlos Peixer": 3,
      "Elaine Pickler": 3,
      "Henrique Fritz": 1
-    }
-   },
-   {
-    "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua uberaba",
-    "n": 16,
-    "de": "2025-02-03",
-    "ate": "2026-10-19",
-    "aut": {
-     "Valentim Blasius": 6,
-     "Carlos Eduardo Cunha": 5,
-     "Lucio Vanderlinde": 4,
-     "Jonatas Mizael Rosenbrock": 1
     }
    },
    {
@@ -2958,6 +2959,17 @@
     }
    },
    {
+    "tema": "Roçada e limpeza",
+    "rua": "rua maringa",
+    "n": 13,
+    "de": "2025-01-27",
+    "ate": "2026-11-23",
+    "aut": {
+     "Carlos Eduardo Cunha": 12,
+     "Valentim Blasius": 2
+    }
+   },
+   {
     "tema": "Buracos, asfalto e manutenção de ruas",
     "rua": "rua bertolina may kechele",
     "n": 13,
@@ -3012,6 +3024,36 @@
    },
    {
     "tema": "Buracos, asfalto e manutenção de ruas",
+    "rua": "rua guaramirim",
+    "n": 12,
+    "de": "2025-02-12",
+    "ate": "2026-11-23",
+    "aut": {
+     "Lucio Vanderlinde": 3,
+     "Carlos Eduardo Cunha": 5,
+     "Fernanda Jacobi dos Santos": 2,
+     "Jonatas Mizael Rosenbrock": 1,
+     "Henrique Fritz": 2,
+     "Valentim Blasius": 1
+    }
+   },
+   {
+    "tema": "Buracos, asfalto e manutenção de ruas",
+    "rua": "rua tres coracoes",
+    "n": 12,
+    "de": "2025-01-30",
+    "ate": "2026-11-23",
+    "aut": {
+     "Carlos Eduardo Cunha": 2,
+     "Valmir Jordani": 1,
+     "Fernanda Jacobi dos Santos": 5,
+     "José Carlos Peixer": 2,
+     "Lucio Vanderlinde": 2,
+     "Caroline Laís Bertoldi": 1
+    }
+   },
+   {
+    "tema": "Buracos, asfalto e manutenção de ruas",
     "rua": "rua 25 de janeiro",
     "n": 12,
     "de": "2025-01-29",
@@ -3040,32 +3082,6 @@
    },
    {
     "tema": "Roçada e limpeza",
-    "rua": "rua maringa",
-    "n": 12,
-    "de": "2025-01-27",
-    "ate": "2026-08-10",
-    "aut": {
-     "Carlos Eduardo Cunha": 11,
-     "Valentim Blasius": 2
-    }
-   },
-   {
-    "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua tres coracoes",
-    "n": 11,
-    "de": "2025-01-30",
-    "ate": "2026-11-16",
-    "aut": {
-     "Valmir Jordani": 1,
-     "Carlos Eduardo Cunha": 1,
-     "Fernanda Jacobi dos Santos": 5,
-     "José Carlos Peixer": 2,
-     "Lucio Vanderlinde": 2,
-     "Caroline Laís Bertoldi": 1
-    }
-   },
-   {
-    "tema": "Roçada e limpeza",
     "rua": "rua palotina",
     "n": 11,
     "de": "2025-01-20",
@@ -3075,21 +3091,6 @@
      "Carlos Eduardo Cunha": 7,
      "Valentim Blasius": 1,
      "Valmir Jordani": 1
-    }
-   },
-   {
-    "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua guaramirim",
-    "n": 11,
-    "de": "2025-02-12",
-    "ate": "2026-11-04",
-    "aut": {
-     "Carlos Eduardo Cunha": 5,
-     "Fernanda Jacobi dos Santos": 2,
-     "Jonatas Mizael Rosenbrock": 1,
-     "Henrique Fritz": 2,
-     "Lucio Vanderlinde": 2,
-     "Valentim Blasius": 1
     }
    },
    {
@@ -3156,18 +3157,18 @@
    }
   ],
   "indT": {
-   "Buracos, asfalto e manutenção de ruas": 1382,
-   "Iluminação pública": 342,
-   "Roçada e limpeza": 369,
-   "Drenagem e bueiros": 443,
+   "Buracos, asfalto e manutenção de ruas": 1397,
+   "Drenagem e bueiros": 452,
+   "Trânsito e sinalização": 227,
+   "Água e esgoto": 77,
+   "Roçada e limpeza": 373,
+   "Iluminação pública": 343,
+   "Calçadas e acessibilidade": 68,
+   "Outros": 158,
    "Segurança": 8,
-   "Trânsito e sinalização": 226,
    "Obras e reformas": 32,
-   "Outros": 157,
    "Saúde": 31,
-   "Água e esgoto": 75,
    "Praças, esporte e lazer": 18,
-   "Calçadas e acessibilidade": 65,
    "Transporte coletivo": 37,
    "Poda e árvores": 47,
    "Educação": 11,
@@ -3175,18 +3176,18 @@
    "Contratos e gastos": 4
   },
   "infT": {
+   "Iluminação pública": 23,
+   "Educação": 97,
+   "Saúde": 83,
+   "Buracos, asfalto e manutenção de ruas": 86,
+   "Trânsito e sinalização": 79,
    "Água e esgoto": 21,
-   "Educação": 95,
    "Outros": 295,
    "Drenagem e bueiros": 25,
-   "Trânsito e sinalização": 77,
    "Contratos e gastos": 26,
-   "Saúde": 82,
-   "Buracos, asfalto e manutenção de ruas": 84,
    "Praças, esporte e lazer": 27,
    "Calçadas e acessibilidade": 13,
    "Obras e reformas": 36,
-   "Iluminação pública": 21,
    "Segurança": 9,
    "Roçada e limpeza": 7,
    "Transporte coletivo": 23,
@@ -3194,10 +3195,10 @@
    "Servidores e gestão": 11,
    "Poda e árvores": 2
   },
-  "repGrupos": 500,
-  "repPedidos": 2043,
-  "indTotal": 3250,
-  "infTotal": 857
+  "repGrupos": 504,
+  "repPedidos": 2066,
+  "indTotal": 3286,
+  "infTotal": 866
  },
  "camara": {
   "votacoes": 1837,
@@ -3207,6 +3208,6 @@
   "rejSemAta": 10,
   "divSemAta": 27,
   "votSemAta": 406,
-  "propsTotal": 4711
+  "propsTotal": 4771
  }
 }
