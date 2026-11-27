@@ -133,3 +133,39 @@ def teste_priv_trava_antes_de_gravar():
         assert 'ZZZ' not in str(e)  # a mensagem só tem contagens
     det['c0']['rows'][0][3] = 'CONSERTO [removido]'
     empenhos.checar_privacidade(det)
+
+
+def _csv_sintetico(caminho, ano):
+    cab = '"Entidade";"Credor - Nome/Razão";"Doc";"Empenho";"Data";"Despesa";"Histórico";"a";"b";"c";"d";"e";"Liquidado";"f"'
+    lin = [f'"PM";"EMPRESA FICTICIA LTDA";"{CNPJ}";"1/{ano}";"10/02/{ano}";"Material de expediente";"COMPRA PLACA ' + J(('ZZZ', '0A00')) + '";"0";"0";"0";"0";"0";"100.5";"0"',
+           f'"PM";"FULANO FICTICIO";"***.111.222-**";"2/{ano}";"11/02/{ano}";"Diárias";"VIAGEM";"0";"0";"0";"0";"0";"50";"0"']
+    caminho.write_bytes(('\n'.join([cab] + lin) + '\n').encode('latin1'))
+
+
+def teste_empenhos_le_so_pasta_novo():
+    import sys, tempfile, shutil
+    from datetime import datetime
+    from pathlib import Path
+    from prefeitura import empenhos as e
+    tmp = Path(tempfile.mkdtemp())
+    antigos = (e.ENTRADA, e.NOVO, e.PROCESSADOS, e.DD, sys.argv)
+    try:
+        e.ENTRADA = tmp / 'entrada'; e.NOVO = e.ENTRADA / 'novo'; e.PROCESSADOS = e.ENTRADA / 'processados'; e.DD = tmp / 'dd'
+        sys.argv = ['empenhos']
+        assert e.main() == 0  # pasta vazia: nada a fazer
+        ano = str(datetime.now().year)
+        e.NOVO.mkdir(parents=True, exist_ok=True)
+        _csv_sintetico(e.NOVO / 'Relatorio.csv', ano)
+        (e.NOVO / 'outra_coisa.csv').write_text('x;y', encoding='latin1')
+        assert e.main() == 0
+        assert not (e.NOVO / 'Relatorio.csv').exists()
+        assert len(list(e.PROCESSADOS.glob('*_Relatorio.csv'))) == 1
+        assert (e.ENTRADA / f'{ano}.csv').exists()
+        txt = ''.join(f.read_text(encoding='utf-8') for f in (e.DD / ano).glob('s*.json'))
+        assert 'ZZZ' not in txt and 'FULANO' not in txt and '[removido]' in txt
+        # ano antigo: PARADO e o arquivo fica em novo/
+        _csv_sintetico(e.NOVO / 'Relatorio2.csv', '2019')
+        assert e.main() == 2 and (e.NOVO / 'Relatorio2.csv').exists()
+    finally:
+        e.ENTRADA, e.NOVO, e.PROCESSADOS, e.DD, sys.argv = antigos
+        shutil.rmtree(tmp, ignore_errors=True)

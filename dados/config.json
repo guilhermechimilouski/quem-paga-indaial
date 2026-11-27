@@ -7,5 +7,22 @@
  "patronal": 0.2,
  "naoVinculados": [
   "MIKAELA MENDES FERREIRA REITER"
- ]
+ ],
+ "sanidade": {
+  "_justificativa": "Limites da checagem antes de publicar (coletor/sanidade.py). Valores do mandato e do ano são acumulados: um mês novo soma cerca de 1/24 do mandato (~4%) e dezembro, com 13º, perto de 9%; por isso 15% de subida pega erro sem travar o mês normal. Valor acumulado não deveria cair: 2% de tolerância para arredondamento e correções pequenas. Empenhos do ano crescem rápido no começo do ano, então a subida só é checada a partir de abril. Variação real e conferida: rodar à mão com --aceitar-variacao.",
+  "vereadores": 13,
+  "custo_vereador": {
+   "subida_max": 0.15,
+   "queda_max": 0.02
+  },
+  "folha_mandato": {
+   "subida_max": 0.15,
+   "queda_max": 0.02
+  },
+  "empenhos_ano": {
+   "subida_max": 0.25,
+   "queda_max": 0.02,
+   "ignorar_subida_ate_mes": 3
+  }
+ }
 }

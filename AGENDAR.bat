@@ -5,7 +5,8 @@ cd /d "%~dp0"
 git config user.name "Quem paga, Indaial? (atualização automática)"
 git config user.email "quempagaindaial@gmail.com"
 git rm --cached -q dados/radar.db
-git add -A
+rem So dados: nunca codigo, .github, .bat, .vbs, README ou requirements.
+git add docs dados
 git commit -q -m "Coleta completa no computador, páginas dos vereadores para o Google e vigia diário"
 echo.
 echo Enviando para o GitHub. Se abrir uma janela do GitHub, entre na sua conta e autorize.
