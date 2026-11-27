@@ -2,7 +2,7 @@
 
 Uso: python -m prefeitura.empenhos [arquivo.csv]
 Sem argumento, procura em Downloads só os CSVs com nome Relatorio*.csv (nome que o Atende gera)
-dos últimos 2 dias e usa o mais recente que tenha o cabeçalho de Empenho Emitido.
+baixados desde a última leitura (mínimo 2 dias) e usa o mais recente que tenha o cabeçalho de Empenho Emitido.
 """
 import collections
 import json
@@ -155,7 +155,11 @@ def gravar(ano, idx, det):
 
 def achar_csv():
     cands = []
-    limite = time.time() - 2 * 86400
+    try:
+        ultima = float((ENTRADA / 'ultima_leitura.txt').read_text(encoding='utf-8').strip())
+        limite = min(time.time() - 2 * 86400, ultima - 86400)
+    except (OSError, ValueError):
+        limite = time.time() - 45 * 86400
     for p in list(DOWNLOADS.glob('Relatorio*.csv')) + list(ENTRADA.glob('novo*.csv')):
         try:
             if p.parent == DOWNLOADS and p.stat().st_mtime < limite:
@@ -172,6 +176,8 @@ def main():
     ENTRADA.mkdir(parents=True, exist_ok=True)
     marca = ENTRADA / 'ultimo.txt'
     arq = Path(sys.argv[1]) if len(sys.argv) > 1 else achar_csv()
+    if len(sys.argv) == 1:
+        (ENTRADA / 'ultima_leitura.txt').write_text(f'{time.time():.0f}', encoding='utf-8')
     print(f'Empenhos: início {datetime.now():%d/%m/%Y %H:%M}')
     if not arq:
         print('Empenhos: nenhum CSV de Empenho Emitido em Downloads. Nada a fazer.')

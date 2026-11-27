@@ -98,7 +98,7 @@ const rs=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFract
 const sem=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const byName=(arr,re)=>arr.find(x=>re.test(x[1]));
 const parcial=()=>ANO=='2026'?` (até ${I.ate})`:'';
-async function idx(a){return IX[a]||(IX[a]=await (await fetch('dd/'+a+'/index.json')).json())}
+async function idx(a){if(!IX[a]){const[i,s]=await Promise.all([fetch('dd/'+a+'/index.json').then(r=>r.json()),fetch('dd/'+a+'/sl.json').then(r=>r.ok?r.json():null).catch(()=>null)]);if(s)i.sl=s;IX[a]=i}return IX[a]}
 function delta(nome,v){const p=IX[String(+ANO-1)];if(!p||ANO=='2026')return '';const g=p.g.find(x=>x[1]==nome);if(!g||!g[2])return '';const d=100*(v/g[2]-1);if(Math.abs(d)<1)return '';return `<span class="dl ${d>0?'up':'dn'}">${d>0?'+':''}${d.toFixed(0)}% vs ${+ANO-1}</span>`}
 function bars(list,mx,dl){return list.map(([id,n,v])=>`<a class="lk" href="#${id}"><div class="gr ${n=='Demais despesas'?'mut':''}"><span class="gl">${esc(n)}${dl?delta(n,v):''}</span><div class="gb"><div style="width:${Math.max(.6,100*v/mx).toFixed(1)}%"></div></div><b>${fm(v)} ›</b></div></a>`).join('')}
 

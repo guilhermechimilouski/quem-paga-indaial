@@ -1,6 +1,6 @@
 """Votações e atas da Câmara baixadas à mão (o site pede verificação anti-robô para o coletor).
 
-Procura na pasta Downloads, só arquivos dos últimos 2 dias:
+Procura na pasta Downloads, só arquivos baixados desde a última leitura (mínimo 2 dias):
   - PDFs de votação (votacao_print_pdf.php): texto com "RELATÓRIO DE VOTAÇÕES"
   - páginas de ata salvas no Chrome (.html/.htm, ou .mhtml): título "Ata da Nª Sessão Ordinária de AAAA"
 Grava no mesmo banco do coletor e gera PENDENTES_CAMARA.html com os links do que ainda falta.
@@ -21,6 +21,7 @@ from .comum import DADOS, RAIZ
 DOWNLOADS = Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Downloads"
 GUARDA = RAIZ / "entrada" / "camara"
 FEITOS = GUARDA / "importados.txt"
+ULTIMA = GUARDA / "ultima_leitura.txt"
 PENDENTES = RAIZ / "PENDENTES_CAMARA.html"
 RE_TITULO_ATA = re.compile(r"Ata da\s+(\d+)\s*[ªºa]\s*Sess[ãa]o Ordin[áa]ria de\s+(20\d{2})", re.I)
 RE_VOTACAO = re.compile(r"RELAT[ÓO]RIO DE VOTA[ÇC][ÕO]ES", re.I)
@@ -32,8 +33,19 @@ def _assinatura(p):
     return hashlib.sha1(f"{p.name}|{st.st_size}|{st.st_mtime:.0f}".encode()).hexdigest()
 
 
-def _recentes(exts, dias=2, nome=None):
-    limite = datetime.now().timestamp() - dias * 86400
+def _limite():
+    """Desde a última leitura (menos 1 dia de folga), nunca menos que 2 dias; sem registro, 45 dias.
+    Assim, se o PC ficar dias desligado, nada baixado nesse meio tempo é ignorado."""
+    agora = datetime.now().timestamp()
+    try:
+        ultima = float(ULTIMA.read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        return agora - 45 * 86400
+    return min(agora - 2 * 86400, ultima - 86400)
+
+
+def _recentes(exts, nome=None):
+    limite = _limite()
     if not DOWNLOADS.exists():
         return []
     saida = []
@@ -126,7 +138,7 @@ def _texto_ata(p):
 def importar_atas(con, feitos):
     from .coletar import BASE, data_por_extenso
     n = 0
-    for p in _recentes({".html", ".htm", ".mhtml"}, nome="ata"):
+    for p in _recentes({".html", ".htm", ".mhtml"}):
         try:
             ass = _assinatura(p)
         except OSError:
@@ -157,7 +169,7 @@ def importar_atas(con, feitos):
 def gerar_pendentes(con):
     from .coletar import BASE, PLENARIO, VOTACAO_PDF
     hoje = datetime.now()
-    recente = (hoje - timedelta(days=21)).strftime("%Y-%m-%d")
+    recente = (hoje - timedelta(days=60)).strftime("%Y-%m-%d")
     sessoes = con.execute("""SELECT data, titulo FROM sessoes WHERE tipo IN (?,?) AND data <= ? AND data >= ?
         AND (votacao_coletada = 0 OR COALESCE(qtd_votacoes,0) = 0) ORDER BY data""",
                           (*PLENARIO, hoje.strftime("%Y-%m-%d %H:%M:%S"), recente)).fetchall()
@@ -169,7 +181,7 @@ def gerar_pendentes(con):
 <style>body{{font:16px system-ui;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.5}}a{{color:#b3121f}}</style>
 <h1>Pendentes da Câmara</h1><p>Atualizado em {hoje:%d/%m/%Y %H:%M}. Abra este arquivo no Chrome normal.</p>
 <h2>1. Votações</h2><p>Clique em cada link. O PDF baixa para Downloads. Se abrir na tela em vez de baixar, use o botão de download do leitor de PDF.</p><ul>{itens}</ul>
-<p style="color:#666;font-size:14px">Sessões dos últimos 21 dias sem votação lida. Uma sessão sem votação nominal pode continuar na lista; tudo bem.</p>
+<p style="color:#666;font-size:14px">Sessões dos últimos 60 dias sem votação lida. Uma sessão sem votação nominal pode continuar na lista; tudo bem.</p>
 <h2>2. Atas</h2><p>A última ata no site é a {ultima_ata}ª de {hoje.year}. Abra a <a href="{BASE}/atas/sessao_ordinaria/{hoje.year}/1/0" target="_blank">lista de atas</a>.
 Se houver ata com número maior, abra cada uma e salve com Ctrl+S (formato "Página da Web, somente HTML") em Downloads.</p>
 <p>Na próxima rotina das 8h (ou com dois cliques em rodar_oculto.vbs) tudo é lido e publicado.</p>"""
@@ -184,5 +196,6 @@ def importar(con):
     con.commit()
     GUARDA.mkdir(parents=True, exist_ok=True)
     FEITOS.write_text("\n".join(sorted(feitos)), encoding="utf-8")
+    ULTIMA.write_text(f"{datetime.now().timestamp():.0f}", encoding="utf-8")
     pend, ult = gerar_pendentes(con)
     print(f"Manual Câmara: {nv} PDFs de votação e {na} atas importados; {pend} sessões pendentes (ver PENDENTES_CAMARA.html)")

@@ -260,7 +260,7 @@ nav.tabs a[aria-current="page"]{border-color:var(--ink)}
 <main class="wrap" id="app"></main>
 <!--VEREADORES--><nav class="wrap seo-links" aria-label="Páginas dos vereadores"><b>Vereadores de Indaial:</b><ul><li><a href="/vereador/carlos-eduardo-cunha/">Carlos Eduardo Cunha (MDB)</a></li><li><a href="/vereador/caroline-lais-bertoldi/">Caroline Laís Bertoldi (PP)</a></li><li><a href="/vereador/diogo-de-pinho/">Diogo de Pinho (PL)</a></li><li><a href="/vereador/elaine-pickler/">Elaine Pickler (PSDB)</a></li><li><a href="/vereador/elton-marcos-possamai/">Elton Marcos Possamai (NOVO)</a></li><li><a href="/vereador/fernanda-jacobi-dos-santos/">Fernanda Jacobi dos Santos (PL)</a></li><li><a href="/vereador/flavio-augusto-ferri-molinari/">Flávio Augusto Ferri Molinari (PSD)</a></li><li><a href="/vereador/henrique-fritz/">Henrique Fritz (MDB)</a></li><li><a href="/vereador/jonatas-mizael-rosenbrock/">Jonatas Mizael Rosenbrock (PODE)</a></li><li><a href="/vereador/jose-carlos-peixer/">José Carlos Peixer (PODE)</a></li><li><a href="/vereador/lucio-vanderlinde/">Lucio Vanderlinde (NOVO)</a></li><li><a href="/vereador/valentim-blasius/">Valentim Blasius (PSD)</a></li><li><a href="/vereador/valmir-jordani/">Valmir Jordani (UNIÃO)</a></li></ul></nav><!--/VEREADORES-->
 <footer class="wrap">
-  Fontes: <a href="https://www.camaraindaial.sc.gov.br/dadosabertos">API de dados abertos da Câmara de Indaial</a>, relatórios do painel eletrônico de votação, atas publicadas no site da Câmara e <a href="https://portalcamaraindaial.atende.net/transparencia/">Portal da Transparência da Câmara</a>. Projeto independente, sem vínculo partidário e sem opinião: só números com fonte. <a href="#sobre">Quem faz e como corrigir um erro</a>.
+  Fontes: <a href="https://www.camaraindaial.sc.gov.br/dadosabertos">API de dados abertos da Câmara de Indaial</a>, relatórios do painel eletrônico de votação, atas publicadas no site da Câmara e <a href="https://portalcamaraindaial.atende.net/transparencia/">Portal da Transparência da Câmara</a>. Projeto independente, sem vínculo partidário e sem opinião: só números com fonte. <a href="#sobre">Quem faz e como corrigir um erro</a>. <a href="#quem-paga">Quem paga o Quem paga?</a>
 </footer>
 <script>
 let D,C,V,P;
@@ -618,7 +618,7 @@ function sobre(){
       <ul class="plain">
         <li>Os dados da Câmara são públicos, mas estão espalhados em PDFs, atas e consultas difíceis. Aqui eles ficam num lugar só.</li>
         <li>O site não dá nota, não faz campanha e não apoia partido ou candidato. Mostra números e de onde eles vêm.</li>
-        <li>Não recebe dinheiro de político, partido, empresa ou da Câmara. O custo é só o domínio, pago pelo responsável.</li>
+        <li>Não recebe dinheiro de político, partido, empresa ou da Câmara. O custo é só o domínio, pago pelo responsável. Veja <a href="#quem-paga">Quem paga o Quem paga?</a></li>
       </ul>
     </section>
   </div>
@@ -633,6 +633,53 @@ function sobre(){
   <section class="card">
     <h3>Registro de correções</h3>
     ${corr.length?`<div class="kv">${corr.map(c=>`<span class="k">${esc(c.texto)}</span><span class="v">${esc(c.data)}</span>`).join('')}</div>`:'<p class="note">Nenhuma correção até agora.</p>'}
+  </section>`;
+}
+
+
+function quemPaga(){
+  return `<section class="hero"><h1>Quem paga o Quem paga?</h1><p>Um site que pergunta quem paga a conta precisa responder a mesma pergunta sobre si.</p></section>
+  <div class="grid g2">
+    <section class="card">
+      <h3>Quanto custa manter o site</h3>
+      <div class="receipt">
+        <div class="line"><span>Domínio quempagaindaial.com.br<small>Registro.br, renovação anual</small></span><span class="v">R$ 40,00</span></div>
+        <div class="line"><span>Hospedagem do site<small>GitHub Pages</small></span><span class="v">R$ 0,00</span></div>
+        <div class="line"><span>Coleta automática dos dados<small>GitHub Actions</small></span><span class="v">R$ 0,00</span></div>
+        <div class="line"><span>E-mail contato@<small>plano gratuito</small></span><span class="v">R$ 0,00</span></div>
+        <div class="total"><span>Total por ano</span><span class="v">R$ 40,00</span></div>
+      </div>
+      <p class="note">Não entram na conta o tempo de trabalho, o computador e a internet do responsável.</p>
+    </section>
+    <section class="card">
+      <h3>Quem banca hoje</h3>
+      <ul class="plain">
+        <li>O responsável, <b>Guilherme Patrick Chimilouski Glatz</b>, do próprio bolso.</li>
+        <li>Até agora, o site <b>não recebeu nenhum apoio</b> em dinheiro, de ninguém.</li>
+        <li>Se um dia receber, esta página passa a mostrar quanto entrou, de quantas pessoas e para onde foi cada real.</li>
+      </ul>
+    </section>
+  </div>
+  <section class="card">
+    <h3>Quem nunca paga</h3>
+    <p style="margin:0 0 10px">O site não aceita dinheiro, nem como apoio nem como patrocínio, de:</p>
+    <ul class="plain">
+      <li>Empresa que aparece como fornecedora da Prefeitura ou da Câmara de Indaial.</li>
+      <li>Político, partido, pré-candidato ou assessor parlamentar.</li>
+      <li>Servidor comissionado ou qualquer pessoa ligada à gestão da Prefeitura ou da Câmara.</li>
+    </ul>
+    <p class="note">A regra vale também no período eleitoral de 2028. Se alguém desses grupos fizer um apoio, o valor é devolvido e o caso fica registrado aqui.</p>
+  </section>
+  <section class="card">
+    <h3>O que um apoio não compra</h3>
+    <ul class="plain">
+      <li>Apoio não escolhe o que o site publica, nem quem aparece nele.</li>
+      <li>Apoio não muda número, não apaga dado e não acelera correção. Correções seguem a mesma regra para todos: com fonte oficial, em até 2 dias úteis (veja <a href="#sobre">Quem faz</a>).</li>
+    </ul>
+  </section>
+  <section class="card">
+    <h3>Registro de apoios</h3>
+    <p class="note">Nenhum apoio recebido até agora.</p>
   </section>`;
 }
 
@@ -690,6 +737,7 @@ function route(){
   else if(h==='vizinhos'){ app.innerHTML=camViz(); after=wireViz; }
   else if(h==='metodo') app.innerHTML=metodo();
   else if(h==='sobre') app.innerHTML=sobre();
+  else if(h==='quem-paga') app.innerHTML=quemPaga();
   else { app.innerHTML=home()+vzTeaser(); tab='inicio'; after=()=>{wireRank();document.querySelectorAll('#app .hb a').forEach(x=>x.onclick=()=>{location.hash='vizinhos'})}; }
   document.querySelectorAll('nav.tabs a').forEach(a=>{ if(a.getAttribute('href')==='#'+tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if(after) after();
