@@ -72,12 +72,15 @@ def conferir_limpo(ref, csv_dir=None):
     nomes = dicionario_nomes(csv_dir)
     tot = {}
     for f in sorted(_shards(ref)):
-        for t in _textos(json.loads(git('show', f'{ref}:{f}'))):
+        d = json.loads(git('show', f'{ref}:{f}'))
+        for t in _textos(d):
             for k, v in contar(t).items():
                 tot[k] = tot.get(k, 0) + v
             tot['listas'] = tot.get('listas', 0) + len(MARCADORES.findall(t))
-            if nomes is not None:
-                tot['nome_pf'] = tot.get('nome_pf', 0) + len(nomes.findall(t))
+        if nomes is not None:
+            # nome de credor PF só conta no HISTÓRICO (razão social de empresa é pública), igual ao verificador
+            hist = [z[3] for pk in d.values() for z in pk.get('rows', []) if isinstance(z, list) and len(z) > 3 and isinstance(z[3], str)]
+            tot['nome_pf'] = tot.get('nome_pf', 0) + sum(len(nomes.findall(t)) for t in hist)
     sujo = {k: v for k, v in tot.items() if v}
     if sujo:
         sys.exit(f'PARADO: os shards do commit de referência {ref[:8]} ainda têm dado pessoal {sujo}. Nada foi alterado.')

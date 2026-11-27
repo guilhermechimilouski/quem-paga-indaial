@@ -34,7 +34,17 @@ Corrigir os arquivos atuais não basta, porque qualquer pessoa consegue abrir um
 4. **Prova de que o site atual não muda:** o script imprime o hash da árvore do último commit antes e depois, e sai
    com erro se forem diferentes. As 11 expressões dão 0 ocorrências na versão atual.
 
-**Use "Create a merge commit" ou "Squash and merge" no PR. "Rebase and merge" não serve** (o script para e avisa).
+**Modo escolhido: "Squash and merge" e apagar a branch depois.** Testado em 27/11/2026 num cenário local igual
+(squash de `seguranca/correcoes-auditoria` sobre a main mais um commit de bot depois):
+- o squash grava os 30 de 30 shards e tem a mesma árvore da branch;
+- o script detectou sozinho o commit do squash como referência e conferiu que os shards dele estão limpos;
+- `verificar_historico.py --simular` deu 0 em todos os grupos e colunas.
+
+"Create a merge commit" também funcionaria; **"Rebase and merge" não** (o script para e avisa).
+O `git filter-repo` em si não foi executado nesse teste.
+
+Apagar a branch no GitHub **não** apaga os commits dela: o PR guarda uma cópia em `refs/pull/<número>/head`, que só
+o GitHub Support remove (está no checklist). Um clone novo não baixa essa ref, então a limpeza local não depende dela.
 
 ## Prova (27/11/2026, `seguranca/verificar_historico.py`, que só lê)
 
@@ -62,7 +72,7 @@ só é pego depois que os CSVs desses anos forem salvos em `entrada\empenhos\pro
 
 ## Ordem (definida pelo dono)
 
-1. 🔒 **Merge** do PR `seguranca/correcoes-auditoria` na `main`, com "Create a merge commit" ou "Squash and merge".
+1. 🔒 **Merge** do PR `seguranca/correcoes-auditoria` na `main` com **"Squash and merge"**, e apagar a branch.
 2. **Desligar a tarefa agendada** (já feito em 27/11/2026) e, no GitHub, Actions → cada workflow → "…" → **Disable workflow**.
 3. 🔒 **Limpeza**, num clone novo:
    ```powershell
@@ -121,7 +131,8 @@ só é pego depois que os CSVs desses anos forem salvos em `entrada\empenhos\pro
 - [ ] Apagar a branch remota `seguranca/correcoes-auditoria`, se ainda existir: ela guarda os commits antigos.
 - [ ] **GitHub Support** (https://support.github.com/contact): pedir "remove cached views and dangling commits after
       a history rewrite (sensitive personal data)". Informe que o histórico foi reescrito com git filter-repo e cite
-      o número do PR: o GitHub mantém `refs/pull/*` e commits antigos acessíveis pelo hash, e só o suporte remove.
+      o número do PR. Com squash, os commits da branch continuam acessíveis por `refs/pull/<número>/head` e pelo
+      hash, e só o suporte remove. **Este item é obrigatório neste caso.**
 - [ ] **Forks**: https://github.com/guilhermechimilouski/quem-paga-indaial/forks. Se houver algum, ele guarda o histórico antigo.
 - [ ] Actions: apagar os artefatos de execuções antigas, se houver (execução → Artifacts → lixeira).
 - [ ] Apagar `quem-paga-indaial-ANTIGO` e `qpi-limpeza`: as duas pastas têm o histórico antigo.
