@@ -14,6 +14,8 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from prefeitura.privacidade import redigir
+
 RAIZ = Path(__file__).resolve().parent.parent
 DD = RAIZ / "docs" / "prefeitura" / "dd"
 ENTRADA = RAIZ / "entrada" / "empenhos"
@@ -61,7 +63,10 @@ def grupo(desp):
 
 def row(x):
     pj = '/' in x['doc']
-    return [x['data'][:5], x['credor'].title() if pj else None, x['doc'] if pj else None, x['historico'][:400], round(x['liq'], 2), x['empenho'], x['despesa']]
+    # Pessoa física: só data, valor e categoria (nada de nome, documento ou histórico).
+    # Pessoa jurídica: histórico passa pela redação de dados pessoais ANTES do corte em 400 caracteres.
+    hist = redigir(x['historico'])[:400] if pj else ''
+    return [x['data'][:5], x['credor'].title() if pj else None, x['doc'] if pj else None, hist, round(x['liq'], 2), x['empenho'], x['despesa']]
 
 
 def pack(xs, titulo, tipo):

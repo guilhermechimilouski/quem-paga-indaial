@@ -132,13 +132,15 @@ def teste_agregar_e_montar():
         assert d["atualizado"] == out["atualizado"]
     finally:
         comum.DADOS, comum.BRUTOS, comum.SITE, comum.DB = antigos
-        shutil.rmtree(tmp)
+        shutil.rmtree(tmp, ignore_errors=True)  # no Windows o radar.db pode seguir aberto
 
 
 def ler_ult(tmp):
     import json
     return json.loads((tmp / "dados/brutos/folha_ultimo.json").read_text(encoding="utf-8"))["pessoas"]
 
+
+from testes.test_privacidade import *  # noqa: E402,F401,F403  (roda os testes de privacidade junto)
 
 if __name__ == "__main__":
     for nome, f in list(globals().items()):
