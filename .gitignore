@@ -6,3 +6,10 @@ Thumbs.db
 coleta_log.txt
 dados/radar.db
 atualizacao_log.txt
+prefeitura/brutos/
+prefeitura_log.txt
+
+entrada/
+PENDENTES_CAMARA.html
+prefeitura/vzgen_tmp.py
+*.antigo

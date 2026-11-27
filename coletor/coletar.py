@@ -315,6 +315,11 @@ def main():
     if a.comando == "resumo":
         resumo(con)
     if a.comando == "atualizar":
+        try:
+            from . import manual_camara
+            manual_camara.importar(con)
+        except Exception as e:
+            print(f"Manual Câmara: erro ({e}), sigo sem ele")
         importar.tudo()
         agregar.agregar(con)
         montar.montar()

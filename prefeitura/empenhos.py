@@ -1,0 +1,205 @@
+"""Empenhos da Prefeitura: lê o CSV exportado do Atende.net e regera docs/prefeitura/dd/<ano>/.
+
+Uso: python -m prefeitura.empenhos [arquivo.csv]
+Sem argumento, procura em Downloads só os CSVs com nome Relatorio*.csv (nome que o Atende gera)
+dos últimos 2 dias e usa o mais recente que tenha o cabeçalho de Empenho Emitido.
+"""
+import collections
+import json
+import os
+import re
+import shutil
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+DD = RAIZ / "docs" / "prefeitura" / "dd"
+ENTRADA = RAIZ / "entrada" / "empenhos"
+DOWNLOADS = Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Downloads"
+CABECALHO = '"Entidade";"Credor - Nome/Raz'
+SHARDS = 10
+
+pub = re.compile(r'SECRETARIA|MUNICIPIO|FUNDO|INDAPREV|FASSPI|CAMARA|INSS|INSTITUTO NACIONAL|TRIBUNAL|RECEITA FEDERAL|CONSORCIO', re.I)
+G = [('Salários e encargos dos servidores', r'sal[aá]ri|vencimento|13º|f[eé]rias|gratifica|aux[ií]lio- ?alimenta|aux[ií]lio- ?transporte|adicionais|patronal|INSS|FGTS|estagi|indeniza|substitui[cç][aã]o de m[aã]o|servi[cç]os extraordin|contrata[cç][oõ]es por tempo|PIS|professores|tempor[aá]ri|agentes de sa[uú]de|pec[uú]nia'),
+     ('Aposentadorias e previdência', r'provento|pens[õo]|RPPS|aporte|compensa[cç][oõ]es a regimes|atuarial'),
+     ('Hospital e serviços de saúde contratados', r'm[eé]dico- ?hospitalar|assistencial em sa[uú]de'),
+     ('Dívida (juros e amortização)', r'd[ií]vida'), ('Obras', r'^obras|instala[cç][oõ]es incorpor|reforma'),
+     ('Limpeza, zeladoria e coleta de lixo', r'limpeza e conserva|coleta de lixo|material de limpeza'),
+     ('Alimentação (merenda e refeições)', r'alimenta[cç][aã]o'), ('Energia elétrica', r'energia el'), ('Vigilância', r'vigil[aâ]ncia'),
+     ('Transporte escolar', r'transporte escolar'), ('Combustível', r'combust'), ('Sistemas e software', r'software|processamento de dados'),
+     ('Publicidade e propaganda', r'publicidade'), ('Material de expediente', r'material de expediente'), ('Diárias de viagem', r'di[aá]rias'), ('Sentenças judiciais', r'senten')]
+EV = [('FIMI (feira)', r'FIMI'), ('Torneio de Verão', r'TORNEIO DE VER'), ('Natal em Indaial (decoração e programação)', r'NATAL EM INDAIAL|DECORA[CÇ][AÃ]O NATAL|EVENTO NATAL|ILUMINA[CÇ][AÃ]O NATAL|PAPAI NOEL|PROJE[CÇ][AÃ]O MAPEADA'),
+      ('Festa do Colono', r'FESTA DO COLONO'), ('Réveillon', r'R[EÉ]VEILLON|VIRADA'), ('Páscoa', r'P[AÁ]SCOA')]
+NUM = re.compile(r'^-?\d+(\.\d+)?$')
+
+
+def ler_csv(caminho):
+    t = Path(caminho).read_bytes().decode('latin1').replace('\r\n', '\n').strip()
+    if not t.startswith(CABECALHO):
+        raise ValueError(f'{caminho} não parece a exportação de Empenho Emitido')
+    regs = re.split(r'"\n(?=")', t)
+    saida, ruins = [], 0
+    for r in regs[1:]:
+        f = r.strip('"').split('";"')
+        if len(f) != 14 or not all(NUM.match(v or '0') for v in f[11:]):
+            ruins += 1
+            continue
+        saida.append({'entidade': f[0], 'credor': f[1].strip(), 'doc': f[2].strip(), 'empenho': f[3].replace(' ', ''),
+                      'data': f[4], 'despesa': f[5].strip(), 'historico': re.sub(r'\s+', ' ', f[6]).strip(),
+                      'liq': float(f[12] or 0)})
+    return saida, ruins
+
+
+def grupo(desp):
+    for n, p in G:
+        if re.search(p, desp, re.I):
+            return n
+    return 'Demais despesas'
+
+
+def row(x):
+    pj = '/' in x['doc']
+    return [x['data'][:5], x['credor'].title() if pj else None, x['doc'] if pj else None, x['historico'][:400], round(x['liq'], 2), x['empenho'], x['despesa']]
+
+
+def pack(xs, titulo, tipo):
+    rows = [row(x) for x in xs]
+    pf = [z for z in rows if z[1] is None]
+    keep = sorted([z for z in rows if z[1]], key=lambda z: -z[4])
+    mes = [0] * 12
+    for x in xs:
+        try:
+            mes[int(x['data'][3:5]) - 1] += x['liq']
+        except ValueError:
+            pass
+    cr = collections.defaultdict(float)
+    for z in keep:
+        cr[z[1]] += z[4]
+    return {'t': titulo, 'tipo': tipo, 'tot': round(sum(x['liq'] for x in xs), 2), 'n': len(xs), 'pf_n': len(pf), 'pf_v': round(sum(z[4] for z in pf), 2),
+            'mes': [round(m, 2) for m in mes], 'cred': [[a, round(b, 2)] for a, b in sorted(cr.items(), key=lambda z: -z[1])[:10]], 'rows': keep[:600], 'rows_total': len(keep)}
+
+
+def shard(i):
+    return sum(ord(c) for c in i) % SHARDS
+
+
+def gerar(r, ano):
+    det = {}
+    idx = {'c': [], 'f': [], 'e': [], 'g': []}
+    cats = collections.defaultdict(list)
+    for x in r:
+        cats[x['despesa']].append(x)
+    cid = {}
+    for i, (k, xs) in enumerate(sorted(cats.items(), key=lambda z: -sum(x['liq'] for x in z[1]))):
+        i = f'c{i}'
+        cid[k] = i
+        p = pack(xs, k, 'Categoria de despesa')
+        det[i] = p
+        idx['c'].append([i, k, round(p['tot']), p['n'], (p['cred'][0][0] if p['cred'] else ''), grupo(k)])
+    fr = collections.defaultdict(list)
+    for x in r:
+        if '/' in x['doc'] and not pub.search(x['credor']):
+            fr[x['credor'][:60]].append(x)
+    for i, (k, xs) in enumerate(sorted(fr.items(), key=lambda z: -sum(x['liq'] for x in z[1]))[:40]):
+        i = f'f{i}'
+        p = pack(xs, xs[0]['credor'].title(), 'Credor (' + xs[0]['doc'] + ')')
+        cc = collections.defaultdict(float)
+        for x in xs:
+            cc[x['despesa']] += x['liq']
+        p['cats'] = [[cid[q], q, round(v, 2)] for q, v in sorted(cc.items(), key=lambda z: -z[1])[:8]]
+        det[i] = p
+        idx['f'].append([i, p['t'], round(p['tot']), p['n']])
+    for i, (n, pat) in enumerate(EV):
+        xs = [x for x in r if re.search(pat, x['historico'].upper()) and 'GRATIFICA' not in x['historico'].upper()]
+        nome = n.replace('FIMI', f'FIMI {ano}')
+        p = pack(xs, nome, 'Evento')
+        det[f'e{i}'] = p
+        idx['e'].append([f'e{i}', nome, round(p['tot']), p['n'], (p['cred'][0] if p['cred'] else None)])
+    gs = collections.defaultdict(float)
+    for c in idx['c']:
+        gs[c[5]] += c[2]
+    idx['g'] = [[f'g{i}', k, round(v)] for i, (k, v) in enumerate(sorted(gs.items(), key=lambda z: (z[0] == 'Demais despesas', -z[1])))]
+    idx['tot'] = round(sum(x['liq'] for x in r))
+    idx['n'] = len(r)
+    idx['credores'] = len({x['credor'] for x in r})
+    ds = sorted(x['data'][6:] + x['data'][3:5] + x['data'][:2] for x in r if len(x['data']) == 10)
+    idx['ate'] = ds[-1][6:] + '/' + ds[-1][4:6]
+    return idx, det
+
+
+def gravar(ano, idx, det):
+    pasta = DD / ano
+    antigo = pasta / 'index.json'
+    if antigo.exists():
+        velho = json.loads(antigo.read_text(encoding='utf-8'))
+        for k, v in velho.items():
+            if k not in idx:
+                idx[k] = v
+    tmp = DD / f'.{ano}.tmp'
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    S = [{} for _ in range(SHARDS)]
+    for i, p in det.items():
+        S[shard(i)][i] = p
+    dump = lambda p, o: p.write_text(json.dumps(o, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    dump(tmp / 'index.json', idx)
+    for k, s in enumerate(S):
+        dump(tmp / f's{k}.json', s)
+    pasta.mkdir(parents=True, exist_ok=True)
+    for f in tmp.iterdir():
+        os.replace(f, pasta / f.name)
+    tmp.rmdir()
+
+
+def achar_csv():
+    cands = []
+    limite = time.time() - 2 * 86400
+    for p in list(DOWNLOADS.glob('Relatorio*.csv')) + list(ENTRADA.glob('novo*.csv')):
+        try:
+            if p.parent == DOWNLOADS and p.stat().st_mtime < limite:
+                continue
+            with open(p, 'rb') as fh:
+                if fh.read(len(CABECALHO)).decode('latin1') == CABECALHO:
+                    cands.append(p)
+        except OSError:
+            pass
+    return max(cands, key=lambda p: p.stat().st_mtime) if cands else None
+
+
+def main():
+    ENTRADA.mkdir(parents=True, exist_ok=True)
+    marca = ENTRADA / 'ultimo.txt'
+    arq = Path(sys.argv[1]) if len(sys.argv) > 1 else achar_csv()
+    print(f'Empenhos: início {datetime.now():%d/%m/%Y %H:%M}')
+    if not arq:
+        print('Empenhos: nenhum CSV de Empenho Emitido em Downloads. Nada a fazer.')
+        return 0
+    assinatura = f'{arq.name}|{arq.stat().st_mtime:.0f}|{arq.stat().st_size}'
+    if len(sys.argv) == 1 and marca.exists() and marca.read_text(encoding='utf-8').strip() == assinatura:
+        print(f'Empenhos: {arq.name} já processado. Exporte um novo para atualizar.')
+        return 0
+    r, ruins = ler_csv(arq)
+    anos = collections.Counter(x['data'][6:] for x in r if len(x['data']) == 10)
+    if not anos:
+        print('Empenhos: CSV sem linhas válidas.')
+        return 1
+    ano = anos.most_common(1)[0][0]
+    r = [x for x in r if x['data'][6:] == ano]
+    antigo = DD / ano / 'index.json'
+    if antigo.exists():
+        n_velho = json.loads(antigo.read_text(encoding='utf-8')).get('n', 0)
+        if len(r) < 0.95 * n_velho:
+            print(f'Empenhos: PARADO. O CSV tem {len(r)} empenhos e o site já tem {n_velho}. Exportação incompleta (filtro aplicado?).')
+            return 2
+    idx, det = gerar(r, ano)
+    gravar(ano, idx, det)
+    shutil.copy2(arq, ENTRADA / f'{ano}.csv')
+    marca.write_text(assinatura, encoding='utf-8')
+    print(f'Empenhos {ano}: {idx["n"]} empenhos, R$ {idx["tot"] / 1e6:.1f} mi liquidados, até {idx["ate"]} ({ruins} linhas ignoradas)')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
