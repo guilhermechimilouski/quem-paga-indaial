@@ -169,3 +169,38 @@ def teste_empenhos_le_so_pasta_novo():
     finally:
         e.ENTRADA, e.NOVO, e.PROCESSADOS, e.DD, sys.argv = antigos
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def teste_manual_camara_le_so_pasta_novo():
+    import sqlite3, tempfile, shutil
+    from pathlib import Path
+    from coletor import comum, manual_camara as mc
+    tmp = Path(tempfile.mkdtemp()); antigo = comum.MANUAL
+    try:
+        comum.MANUAL = tmp / 'entrada' / 'camara' / 'novo'; comum.MANUAL.mkdir(parents=True)
+        con = sqlite3.connect(':memory:')
+        con.execute('CREATE TABLE atas (ano INTEGER, numero INTEGER, data TEXT, link TEXT, texto TEXT, PRIMARY KEY (ano, numero))')
+        (comum.MANUAL / 'ata.html').write_text('<html><title>Ata da 7ª Sessão Ordinária de 2026</title><body>Ata da 7ª Sessão '
+                                                'Ordinária de 2026, realizada em 3 de março de 2026. Texto.</body></html>', encoding='utf-8')
+        (comum.MANUAL / 'outra.html').write_text('<html><title>Receita de bolo</title></html>', encoding='utf-8')
+        (comum.MANUAL / 'nada.pdf').write_bytes(b'nao e pdf')
+        assert mc.importar_atas(con) == 1 and mc.importar_votacoes(con) == 0
+        assert not list(comum.MANUAL.iterdir())  # caixa de entrada esvaziada
+        proc = sorted(p.name for p in (comum.MANUAL.parent / 'processados').iterdir())
+        assert proc == ['ata_2026_007.html', 'ignorado_nada.pdf', 'ignorado_outra.html'], proc
+        assert con.execute('SELECT ano, numero FROM atas').fetchall() == [(2026, 7)]
+    finally:
+        comum.MANUAL = antigo
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def teste_priv_nomes_de_credor_pf():
+    from prefeitura.privacidade import NOME_REMOVIDO, compilar_nomes
+    rx = compilar_nomes(['FULANO FICTÍCIO DA SILVA', 'BELTRANA EXEMPLO', 'ZE', 'MEI FICTICIO SOUZA'],
+                        excluir=['MEI FICTICIO SOUZA'])
+    r = redigir('SERVIÇO TÉCNICO, RESPONSÁVEL ENG. Fulano Ficticio  da Silva, ART 123', nomes=rx)
+    assert 'Fulano' not in r and NOME_REMOVIDO in r and 'ART 123' in r, r
+    assert 'BELTRANA EXEMPLO' not in redigir('MOTORISTA BELTRANA EXEMPLO', nomes=rx)
+    assert 'BELTRANA EXEMPLOS' in redigir('CASA BELTRANA EXEMPLOS', nomes=rx)       # palavra maior: não é o nome
+    assert 'MEI FICTICIO SOUZA' in redigir('CONTRATO COM MEI FICTICIO SOUZA', nomes=rx)  # razão social pública
+    assert compilar_nomes(['ZE', 'ANA']) is None                                     # nome curto demais: não entra

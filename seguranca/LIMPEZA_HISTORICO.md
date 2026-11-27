@@ -1,63 +1,69 @@
 # Limpeza do histórico do Git (dados pessoais nos empenhos)
 
 > **Status: NÃO EXECUTADO.** Cada etapa marcada com 🔒 só acontece depois de um "APROVADO" do dono para aquela etapa.
-> Nenhum arquivo desta pasta contém dado real: só expressões regulares e scripts.
+> Nenhum arquivo desta pasta contém dado real: só expressões regulares e scripts. O dicionário de nomes é montado na
+> hora, a partir dos CSVs locais (pasta `entrada\`, que nunca vai para o GitHub), e não é gravado.
 
 ## Por que
 
-As versões antigas de `docs/prefeitura/dd/<ano>/s<N>.json`, anteriores à Fase 1, têm no campo "histórico" dos empenhos:
-CPF, CNH, RG, telefone, placa, número de BO, e-mail pessoal e listas de nomes (atletas, alunos, proprietários).
+As versões antigas de `docs/prefeitura/dd/<ano>/s<N>.json` têm, no campo "histórico" dos empenhos:
+- CPF, CNH, RG, telefone, placa, número de BO e e-mail pessoal;
+- listas de nomes (atletas, alunos, proprietários) e nomes de credores pessoa física.
+
+Isso vale para as versões anteriores à Fase 1 e também para as da própria branch do PR, que ainda tinham nomes.
 Corrigir os arquivos atuais não basta, porque qualquer pessoa consegue abrir um commit antigo no GitHub.
 
 ## Como a limpeza funciona (`seguranca/limpar_historico.py`)
 
-É uma única reescrita com `git filter-repo`, em duas camadas:
+É uma única reescrita com `git filter-repo`:
 
-1. **Remoção dos shards antigos.** O commit de referência é o primeiro com "Fase 1 (P0)" na mensagem, que grava
-   os 30 shards já redigidos. Em **todo commit que não descende dele**, os arquivos `docs/prefeitura/dd/<ano>/s<N>.json`
-   são apagados. Isso inclui os commits anteriores e também os paralelos, como commits do bot feitos na main
-   enquanto o PR estava aberto. Então nenhuma versão antiga desses shards sobra, e com ela somem os nomes,
-   as listas de pessoas e os e-mails pessoais.
-   - `index.json` e `sl.json` **ficam**. Eles não têm histórico de empenho (texto livre) e não são regravados no commit de
-     referência. Apagar `docs/prefeitura/dd` inteiro dos commits antigos faria esses arquivos sumirem também da
-     versão atual do site.
-   - Commits antigos que só mexiam nos shards ficam vazios e o filter-repo os descarta (comportamento padrão).
-2. **Expressões em todos os blobs** (`--replace-text seguranca/expressoes_filter_repo.txt`, 11 expressões: CPF,
-   CNH, RG, BO, telefones e placas). Elas pegam o que sobra no próprio commit de referência: 2 telefones
-   no formato "e-47 9…" que a primeira versão da redação deixou passar e a revisão corrigiu.
+1. **Commit de referência:** o **commit de merge (ou squash) do PR na main**. É o único que grava de uma vez os 30
+   shards já redigidos; nenhum commit da branch grava todos. O script acha esse commit sozinho: é o mais recente da
+   linha principal cujo diff grava todos os shards atuais. Também dá para informar com `--ref`.
+   Antes de reescrever, o script **confere que os shards dele estão limpos**: zero CPF, CNH, telefone, placa e
+   listas, e zero nome de credor pessoa física (com `--csv-dir`). Se não estiverem, para sem mexer em nada.
+2. **Remoção dos shards antigos:** em todo commit que **não descende** da referência, os shards
+   `docs/prefeitura/dd/<ano>/s<N>.json` são apagados. Isso inclui os anteriores, os paralelos (bot) e os próprios
+   commits da branch do PR. Nenhuma versão antiga desses shards sobra.
+   - Também foram varridos, em todos os commits: `dd/*/index.json`, `dd/*/sl.json`, `docs/prefeitura/*.json`,
+     `dados/brutos/*.json` e o resto de `docs/` e `dados/`. **Deu zero em tudo**, então nenhum outro caminho precisa
+     sair (`EXTRA = []` no script). `index.json` e `sl.json` ficam porque não são regravados no merge: apagá-los dos
+     commits antigos faria o site atual perdê-los.
+3. **Expressões em todos os blobs:** `--replace-text seguranca/expressoes_filter_repo.txt`, 11 expressões (CPF, CNH,
+   RG, BO, telefones e placas) como segunda camada.
+4. **Prova de que o site atual não muda:** o script imprime o hash da árvore do último commit antes e depois, e sai
+   com erro se forem diferentes. As 11 expressões dão 0 ocorrências na versão atual.
 
-O script **para sem mexer em nada** se:
-- não achar o commit de referência;
-- o commit de referência não gravar todos os shards atuais;
-- houver alteração não commitada.
+**Use "Create a merge commit" ou "Squash and merge" no PR. "Rebase and merge" não serve** (o script para e avisa).
 
-## Prova (medida em 27/11/2026 com `seguranca/verificar_historico.py`, que só lê)
+## Prova (27/11/2026, `seguranca/verificar_historico.py`, que só lê)
 
-Varre todas as versões de todos os arquivos em `git rev-list --all`, em `docs/` e `dados/`, mais CPF formatado em
-qualquer arquivo:
+Todas as versões de todos os arquivos em `git rev-list --all`. Nomes de agentes públicos que o site publica de propósito
+(folha da Câmara, vereadores, assessores) não contam como nome de credor. Nos shards, nome de credor só conta no
+histórico: razão social de empresa é pública.
 
-| | Histórico hoje | Depois da limpeza (simulação `--simular`) |
+| Shards (`dd/*/s*.json`) | Histórico hoje | Depois da limpeza (`--simular --como-merge`) |
 |---|---|---|
-| CPF formatado (qualquer arquivo) | 41 | **0** |
 | CPF | 41 | **0** |
 | CNH | 28 | **0** |
 | Telefone | 423 | **0** |
 | Placa | 17.827 | **0** |
 | Listas de pessoas | 108 | **0** |
+| Nome de credor pessoa física | 1.219 | **0** |
 
-**A versão atual não muda:** as 11 expressões dão 0 ocorrências em todos os arquivos versionados da versão
-atual, e os shards atuais vêm do commit de referência ou de commits posteriores, que não são tocados. O script
-imprime o hash da árvore do último commit antes e depois e sai com erro se forem diferentes.
+Todos os outros grupos (`index.json`, `sl.json`, `docs/prefeitura/*.json`, `dados/brutos/*.json`, resto de
+`docs/` e `dados/`): **0 em todas as colunas, hoje e depois**. CPF formatado em qualquer arquivo, inclusive código:
+41 hoje, **0** depois.
+
+Limitação: o dicionário de nomes só tem os credores pessoa física dos CSVs que estão no PC (hoje, só 2026). No
+histórico isso não importa, porque os shards antigos saem inteiros. No site atual, um credor que só aparece em 2024 ou 2025
+só é pego depois que os CSVs desses anos forem salvos em `entrada\empenhos\processados\` e você rodar
+`python -m prefeitura.privacidade --aplicar 2024 2025`.
 
 ## Ordem (definida pelo dono)
 
-1. 🔒 **Merge** da branch `seguranca/correcoes-auditoria` na `main` por PR. Use "Create a merge commit" ou
-   "Rebase and merge". Squash também funciona: o script confere o commit de referência e para se algo não bater.
-2. **Desligar a tarefa agendada** (PowerShell como você mesmo, não precisa de admin):
-   ```powershell
-   Disable-ScheduledTask -TaskName 'Quem paga Indaial - atualizacao diaria'
-   ```
-   E no GitHub: Actions → cada workflow (Atualizar, Prefeitura, Vigia) → "…" → **Disable workflow**.
+1. 🔒 **Merge** do PR `seguranca/correcoes-auditoria` na `main`, com "Create a merge commit" ou "Squash and merge".
+2. **Desligar a tarefa agendada** (já feito em 27/11/2026) e, no GitHub, Actions → cada workflow → "…" → **Disable workflow**.
 3. 🔒 **Limpeza**, num clone novo:
    ```powershell
    pip install git-filter-repo==2.47.0
@@ -65,29 +71,31 @@ imprime o hash da árvore do último commit antes e depois e sai com erro se for
    ```powershell
    cd $env:USERPROFILE\Documents; git clone https://github.com/guilhermechimilouski/quem-paga-indaial.git qpi-limpeza; cd qpi-limpeza
    ```
+   Simulação (tem que dar tudo 0 antes de seguir):
    ```powershell
-   python seguranca/verificar_historico.py --simular
+   python seguranca/verificar_historico.py --simular --csv-dir $env:USERPROFILE\Documents\quem-paga-indaial\entrada\empenhos
    ```
-   (tem que dar tudo 0 antes de seguir)
+   Reescrita:
    ```powershell
-   git rev-parse "HEAD^{tree}" | Out-File -Encoding ascii ..\arvore_antes.txt; python seguranca/limpar_historico.py
+   git rev-parse "HEAD^{tree}" | Out-File -Encoding ascii ..\arvore_antes.txt; python seguranca/limpar_historico.py --csv-dir $env:USERPROFILE\Documents\quem-paga-indaial\entrada\empenhos
    ```
-   Verificação depois da reescrita (tudo tem que bater):
+   Verificação depois da reescrita (CPF, CNH, telefone, placa, listas e nomes = 0 em `git rev-list --all`):
    ```powershell
-   python seguranca/verificar_historico.py
+   python seguranca/verificar_historico.py --csv-dir $env:USERPROFILE\Documents\quem-paga-indaial\entrada\empenhos
    ```
-   (CPF, CNH, telefone, placa e listas = 0 em `git rev-list --all`)
+   Os dois hashes têm que ser iguais:
    ```powershell
    git rev-parse "HEAD^{tree}"; Get-Content ..\arvore_antes.txt
    ```
-   (os dois hashes têm que ser iguais)
    ```powershell
    python -m testes.test_coletor
    ```
-   🔒 Push (o filter-repo remove o `origin` de propósito):
+   🔒 **Push.** Antes, desative o ruleset: Settings → Rules → `proteger-main` → Enforcement status → **Disabled**.
+   O filter-repo remove o `origin` de propósito.
    ```powershell
    git remote add origin https://github.com/guilhermechimilouski/quem-paga-indaial.git; git push --force --all origin
    ```
+   Depois, volte o ruleset para **Active**.
 4. **Reclonar no PC.** Todos os hashes mudam, e a pasta atual fica incompatível. **Não** rode `git pull` nela.
    ```powershell
    cd $env:USERPROFILE\Documents; Rename-Item quem-paga-indaial quem-paga-indaial-ANTIGO
@@ -99,22 +107,22 @@ imprime o hash da árvore do último commit antes e depois e sai com erro se for
    ```powershell
    Copy-Item -Recurse quem-paga-indaial-ANTIGO\entrada quem-paga-indaial\; Copy-Item quem-paga-indaial-ANTIGO\.env quem-paga-indaial\; Copy-Item quem-paga-indaial-ANTIGO\dados\radar.db quem-paga-indaial\dados\
    ```
-   A tarefa agendada aponta para o caminho da pasta, que continua o mesmo, então não precisa recriá-la.
+   Refaça o passo A2 do `SEGURANCA_PASSOS_MANUAIS.md` (credencial só deste repositório) na pasta nova.
 5. **Religar a tarefa** depois de rodar o `ATUALIZAR_DIARIO.bat` uma vez à mão e conferir o log:
    ```powershell
    Enable-ScheduledTask -TaskName 'Quem paga Indaial - atualizacao diaria'
    ```
-   Reative também os workflows no GitHub (Actions → workflow → **Enable workflow**).
+   Reative os workflows no GitHub (Actions → workflow → **Enable workflow**).
 
 ## Checklist pós-limpeza
 
 - [ ] `main` no GitHub mostra os novos hashes, e o site abre normalmente.
+- [ ] Ruleset `proteger-main` de volta em **Active**.
 - [ ] Apagar a branch remota `seguranca/correcoes-auditoria`, se ainda existir: ela guarda os commits antigos.
 - [ ] **GitHub Support** (https://support.github.com/contact): pedir "remove cached views and dangling commits after
       a history rewrite (sensitive personal data)". Informe que o histórico foi reescrito com git filter-repo e cite
-      os números dos PRs fechados: o GitHub mantém `refs/pull/*` e commits antigos acessíveis pelo hash, e só o suporte remove.
-- [ ] **Forks**: https://github.com/guilhermechimilouski/quem-paga-indaial/forks. Se houver algum, ele guarda o histórico
-      antigo. Peça ao dono do fork para apagar e cite o fork no chamado.
+      o número do PR: o GitHub mantém `refs/pull/*` e commits antigos acessíveis pelo hash, e só o suporte remove.
+- [ ] **Forks**: https://github.com/guilhermechimilouski/quem-paga-indaial/forks. Se houver algum, ele guarda o histórico antigo.
 - [ ] Actions: apagar os artefatos de execuções antigas, se houver (execução → Artifacts → lixeira).
 - [ ] Apagar `quem-paga-indaial-ANTIGO` e `qpi-limpeza`: as duas pastas têm o histórico antigo.
 - [ ] Adicionar a entrada abaixo em `dados/correcoes.json` (aparece na página "Quem faz").
@@ -125,7 +133,7 @@ imprime o hash da árvore do último commit antes e depois e sai com erro se for
 [
   {
     "data": "AAAA-MM-DD (dia do force-push)",
-    "texto": "Removemos dados pessoais (CPF, CNH, RG, telefone, placa, nº de BO, e-mail e listas de nomes) que vinham no texto do histórico dos empenhos da Prefeitura, inclusive das versões antigas do repositório. Valores, datas, categorias e empresas não mudaram. Pessoas físicas aparecem só como totais, sem nome nem histórico."
+    "texto": "Removemos dados pessoais (CPF, CNH, RG, telefone, placa, nº de BO, e-mail, listas de nomes e nomes de pessoas físicas que receberam pagamento) que vinham no texto do histórico dos empenhos da Prefeitura, inclusive das versões antigas do repositório. Valores, datas, categorias e empresas não mudaram. Pessoas físicas aparecem só como totais, sem nome nem histórico."
   }
 ]
 ```

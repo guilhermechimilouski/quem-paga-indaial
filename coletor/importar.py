@@ -1,15 +1,31 @@
 """Importa as planilhas exportadas à mão do Portal da Transparência (que bloqueia robôs).
 
-dados/manual/folha/AAAA-MM.csv    folha de um mês: colunas Nome, Cargo, Proventos e 13º (o 13º é opcional)
-dados/manual/diarias/AAAA.csv     diárias do ano inteiro: colunas Nome e Valor
+Lê da caixa de entrada entrada/camara/novo/ (nunca do GitHub, nunca da pasta Downloads):
+  AAAA-MM.csv   folha de um mês: colunas Nome, Cargo, Proventos e 13º (o 13º é opcional)
+  AAAA.csv      diárias do ano inteiro: colunas Nome e Valor
+Depois de importado, o CSV vai para entrada/camara/processados/. Só o agregado (dados/brutos) é publicado.
 
-Aceita separador ; ou , e números no formato 1.234,56. Arquivos já importados são reimportados sem duplicar.
+Aceita separador ; ou , e números no formato 1.234,56. Reimportar o mesmo mês/ano substitui, sem duplicar.
 """
 import csv
 import io
 import re
+import shutil
+from datetime import datetime
 
-from .comum import BRUTOS, MANUAL, gravar, ler, up
+from . import comum
+from .comum import BRUTOS, gravar, ler, up
+
+
+def _caixa():
+    return comum.MANUAL  # lido na hora (os testes trocam a pasta)
+
+
+def _mover(arquivos):
+    proc = _caixa().parent / "processados"
+    proc.mkdir(parents=True, exist_ok=True)
+    for a in arquivos:
+        shutil.move(str(a), proc / f"{datetime.now():%Y%m%d-%H%M%S}_{a.name}")
 
 
 def numero(s):
@@ -45,7 +61,7 @@ def coluna(cab, *opcoes, obrigatoria=True):
 
 
 def importar_folha():
-    arquivos = sorted((MANUAL / "folha").glob("*.csv"))
+    arquivos = sorted(a for a in _caixa().glob("*.csv") if re.fullmatch(r"20\d{2}-\d{2}", a.stem))
     if not arquivos:
         return
     fa = ler(BRUTOS / "folha_agg.json")
@@ -92,10 +108,11 @@ def importar_folha():
     atual = ler(BRUTOS / "folha_ultimo.json")
     if ult and ult[0][3:] + ult[0][:2] >= atual["mes"][3:] + atual["mes"][:2]:
         gravar(BRUTOS / "folha_ultimo.json", dict(mes=ult[0], pessoas=ult[1]))
+    _mover(arquivos)
 
 
 def importar_diarias():
-    arquivos = sorted((MANUAL / "diarias").glob("*.csv"))
+    arquivos = sorted(a for a in _caixa().glob("*.csv") if re.fullmatch(r"20\d{2}", a.stem))
     if not arquivos:
         return
     hist = ler(BRUTOS / "diarias_hist.json")
@@ -117,8 +134,13 @@ def importar_diarias():
         print(f"Diárias {ano}: R$ {soma:,.2f}")
     gravar(BRUTOS / "diarias_hist.json", hist)
     gravar(BRUTOS / "diarias_vereador.json", porv)
+    _mover(arquivos)
 
 
 def tudo():
     importar_folha()
     importar_diarias()
+    sobra = [a.name for a in _caixa().glob("*.csv")] if _caixa().exists() else []
+    if sobra:
+        print(f"Atenção: {len(sobra)} CSV(s) em {_caixa()} com nome fora do padrão (folha: AAAA-MM.csv, diárias: AAAA.csv): "
+              + ", ".join(sobra))

@@ -40,8 +40,11 @@ jobs:
           DEPOIS: ${{ github.sha }}
           BASE_PR: ${{ github.event.pull_request.base.sha }}
           CABECA_PR: ${{ github.event.pull_request.head.sha }}
+        # O bot do PC commita com o e-mail noreply do dono; por isso é reconhecido pelo NOME do autor.
+        # Também valem o e-mail antigo do bot e o bot do GitHub Actions.
         run: |
           set -euo pipefail
+          NOME_BOT="Quem paga, Indaial? (atualização automática)"
           BOTS="quempagaindaial@gmail.com 41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$EVENTO" = "pull_request" ]; then
             RANGE="$BASE_PR..$CABECA_PR"
@@ -54,8 +57,9 @@ jobs:
           falhou=0
           for c in $(git rev-list "$RANGE"); do
             autor=$(git show -s --format=%ae "$c"); quem_commitou=$(git show -s --format=%ce "$c")
-            for b in $BOTS; do
-              if [ "$autor" = "$b" ] || [ "$quem_commitou" = "$b" ]; then
+            nome=$(git show -s --format=%an "$c"); nome_c=$(git show -s --format=%cn "$c")
+            for b in $BOTS "nome:$NOME_BOT"; do
+              if [ "$autor" = "$b" ] || [ "$quem_commitou" = "$b" ] || [ "nome:$nome" = "$b" ] || [ "nome:$nome_c" = "$b" ]; then
                 fora=$(git diff-tree --no-commit-id --name-only -r -m "$c" | grep -vE '^(docs|dados)/' || true)
                 if [ -n "$fora" ]; then
                   echo "::error::Commit ${c:0:12} do bot alterou arquivos fora de docs/ e dados/:"

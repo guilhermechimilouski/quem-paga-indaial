@@ -23,12 +23,20 @@
 ### C2. E-mail privado
 1. Abra https://github.com/settings/emails
 2. Marque **Keep my email addresses private**. Os commits feitos pelo site passam a usar `…@users.noreply.github.com`.
-3. **Cuidado com "Block command line pushes that expose my email".** Se o e-mail do bot (`quempagaindaial@gmail.com`)
-   estiver cadastrado nessa mesma lista de e-mails da sua conta, essa opção vai **recusar todos os pushes do
-   ATUALIZAR_DIARIO.bat**, que commita com esse e-mail. Então:
-   - se `quempagaindaial@gmail.com` **não** está na lista: pode marcar a opção;
-   - se **está**: deixe a opção desmarcada, ou me peça para trocar o e-mail do bot pelo endereço noreply.
-4. No PC, seus commits manuais já usam o endereço noreply (`git config --global user.email`). Nada a fazer.
+3. Na mesma página, logo abaixo de "Keep my email addresses private", o GitHub mostra o seu endereço noreply:
+   *"…we will use `ID+guilhermechimilouski@users.noreply.github.com` when performing web-based Git operations…"*.
+   O número antes do `+` é o seu **ID** de usuário. Também dá para ver o ID em
+   https://api.github.com/users/guilhermechimilouski (campo `"id"`).
+4. Os commits automáticos (`ATUALIZAR_DIARIO.bat` e `AGENDAR.bat`) passam a usar **esse mesmo endereço noreply**, com o
+   nome "Quem paga, Indaial? (atualização automática)". Confira se o endereço nos dois `.bat` é igual ao da página:
+   ```powershell
+   Select-String -Path ATUALIZAR_DIARIO.bat, AGENDAR.bat -Pattern 'users.noreply.github.com'
+   ```
+   ```powershell
+   git config --global user.email
+   ```
+5. Agora pode marcar também **Block command line pushes that expose my email**: nenhum commit automático usa mais o
+   Gmail do projeto.
 
 ---
 
@@ -98,52 +106,43 @@ item acima no Gerenciador de Credenciais e rode `git fetch origin` de novo para 
 
 ---
 
-## B) Ruleset na main
+## B) Ruleset na main (você trabalha sozinho: sem aprovação obrigatória)
 
-### O que proteger sempre (sem trade-off)
+Escolha: proteger a main contra **reescrita e apagamento**, sem exigir PR nem aprovação, sem bypass para ninguém. O
+workflow `guarda` roda em todo push como **alarme**: se falhar, o GitHub manda e-mail.
+
+### B1. Criar o ruleset
 1. Abra https://github.com/guilhermechimilouski/quem-paga-indaial/settings/rules → **New ruleset** → **New branch ruleset**.
 2. **Ruleset name:** `proteger-main`. **Enforcement status:** **Active**.
-3. **Target branches** → **Add target** → **Include default branch**.
-4. Marque:
+3. **Bypass list:** deixe **vazia** (não adicione ninguém, nem "Repository admin").
+4. **Target branches** → **Add target** → **Include default branch**.
+5. Em **Rules**, marque só:
    - **Restrict deletions**;
-   - **Block force pushes**;
-   - **Require status checks to pass** → **Add checks** → digite `guarda` e escolha o check.
-     Ele só aparece depois que o workflow `guarda` rodar uma vez, ou seja, depois do primeiro PR ou push com ele.
-     Marque também **Require branches to be up to date before merging**.
-5. **Create**.
+   - **Block force pushes**.
+
+   **Não** marque "Require a pull request before merging" nem "Require status checks to pass". Com eles, os pushes
+   diretos do `ATUALIZAR_DIARIO.bat` e dos workflows `atualizar.yml` e `prefeitura.yml` seriam recusados, e o site
+   pararia de atualizar.
+6. **Create**.
 
 > A limpeza do histórico precisa de **force push**. Na hora dela, mude o ruleset para **Disabled**, faça o push e
-> volte para **Active**. Isso está no checklist do `seguranca/LIMPEZA_HISTORICO.md`.
+> volte para **Active** (Settings → Rules → `proteger-main` → Enforcement status). Isso está no checklist do
+> `seguranca/LIMPEZA_HISTORICO.md`.
 
-### "PR obrigatório com 1 aprovação" e o bypass: o trade-off
-Marcar **Require a pull request before merging** com **Required approvals: 1** tem três consequências que você
-precisa decidir:
+### B2. Receber o alarme por e-mail
+1. Abra https://github.com/settings/notifications → seção **System** → **Actions**.
+2. Marque **Email** e **Only notify for failed workflows**.
+3. O e-mail chega quando falha uma execução **disparada por você**. Isso inclui os pushes do `.bat`, que usa o seu token.
 
-1. **O GitHub não deixa você aprovar o próprio PR.** Sozinho no projeto, com 1 aprovação obrigatória, nenhum PR seu
-   entra, a não ser que você esteja na lista de bypass ou convide outra pessoa como revisora.
-2. **O `ATUALIZAR_DIARIO.bat` empurra direto na main.** Com PR obrigatório, esse push é recusado e o site para
-   de atualizar. A mesma coisa acontece com os workflows `atualizar.yml` e `prefeitura.yml`, que também fazem `git push` na main.
-3. **Bypass para o coletor = bypass para você.** O token do PC age como a sua conta. Se você puser
-   "Repository admin" no bypass para o `.bat` funcionar, o token também passa por cima de tudo, inclusive para
-   empurrar código. A proteção fica só no papel. O check `guarda` continua avisando depois do push, mas não impede.
-   O GitHub Actions também pode não aparecer como opção de bypass em repositório pessoal. Se não aparecer, os dois
-   workflows citados no item 2 param.
+### O que essa opção NÃO protege
+1. O `guarda` só **avisa depois**: um push com código malicioso, ou com dado pessoal, já entra na main e no site antes do e-mail chegar.
+2. Quem tiver o seu token ou a sua conta pode empurrar qualquer coisa, inclusive código e workflows (o token do item A não tem permissão de workflow), e apagar o próprio alarme no mesmo push.
+3. Pushes feitos pelos workflows com o token interno do GitHub (`atualizar.yml`, `prefeitura.yml`) não disparam o `guarda`, porque o GitHub não roda workflows a partir deles. Esses dois ficam sem alarme.
 
-**Opção 1 (simples, recomendada agora):** PR obrigatório com **0 aprovações**, check `guarda` obrigatório,
-bypass **só** para "Repository admin" no modo **"For pull requests only"** (se a interface oferecer). O coletor
-continua funcionando e o `guarda` acusa qualquer commit do bot fora de `docs/` e `dados/`.
-Trade-off: a proteção contra um token roubado é limitada: o check detecta, mas não impede.
-
-**Opção 2 (mais forte, dá mais trabalho, faço se você pedir):** o coletor deixa de publicar na main.
-- O `.bat` e os workflows empurram numa branch **`dados`**, que não é protegida.
-- Um workflow novo, disparado por push na `dados`, roda o mesmo `guarda` (só `docs/` e `dados/`, testes,
-  sanidade) e, se passar, faz o merge na main usando um **GitHub App** seu (com Contents: write, chave guardada
-  como segredo do repositório).
-- **Só esse App** fica no bypass do ruleset. Você e o token do PC **não**.
-- A main passa a aceitar só PR (com 1 aprovação, se houver revisor) ou o App depois da validação.
-- Assim, um token do PC roubado só consegue escrever na branch `dados`, e o que chega à main passou pelo `guarda` antes.
+A alternativa mais forte, se um dia quiser: o coletor publica numa branch `dados`, um workflow valida e faz o merge
+usando um GitHub App, e só esse App fica no bypass de uma main com PR obrigatório.
 
 ---
 
 ## Depois de fazer
-Me diga quais passos fez (A, B opção 1 ou 2, C). Eu atualizo o README (Fase 5) só com o que de fato está ligado.
+Me diga quais passos fez (A, B, C). Eu atualizo o README (Fase 5) só com o que de fato está ligado.

@@ -13,3 +13,7 @@ entrada/
 PENDENTES_CAMARA.html
 prefeitura/vzgen_tmp.py
 *.antigo
+
+# Planilhas baixadas à mão têm nomes de pessoas: ficam em entrada/ (ignorada), nunca no repositório.
+dados/manual/**/*.csv
+dados/manual/**/*.xls*

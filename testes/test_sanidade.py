@@ -33,3 +33,53 @@ def teste_sanidade_variacao():
 def teste_sanidade_dado_pessoal_trava():
     from prefeitura.privacidade import contar
     assert contar('PAGO A ' + J(('000.111', '.222-33')))['cpf'] == 1  # a mesma função que a sanidade usa em docs/
+
+
+def _serie_folha(meses):
+    return [{'m': m, 'v': v} for m, v in meses]
+
+
+def _d_folha(meses, ant=()):
+    d = _data(folha=sum(v for _, v in meses))
+    d['camara']['folhaMensal'] = _serie_folha(meses)
+    d['camara']['folhaMensalAnt'] = _serie_folha(ant)
+    return d
+
+
+BASE_2025 = [(f'2025-{m:02d}', 400.0) for m in range(1, 12)]  # jan a nov/2025, folha estável
+
+
+def teste_sanidade_dezembro_13o():
+    cfg = S.config()
+    velho = _d_folha(BASE_2025)
+    f = S.Falhas(); S.checar_dados(f, velho, _d_folha(BASE_2025 + [('2025-12', 680.0)]), cfg); assert not f, f   # 13º: 1,7x
+    f = S.Falhas(); S.checar_dados(f, velho, _d_folha(BASE_2025 + [('2025-12', 1300.0)]), cfg); assert f       # 3,25x: erro
+    f = S.Falhas(); S.checar_dados(f, velho, _d_folha(BASE_2025 + [('2025-12', 20.0)]), cfg); assert f         # quase zero: erro
+
+
+def teste_sanidade_janeiro_ferias_e_ano_anterior():
+    cfg = S.config()
+    ate_dez = BASE_2025 + [('2025-12', 680.0)]
+    f = S.Falhas(); S.checar_dados(f, _d_folha(ate_dez), _d_folha(ate_dez + [('2026-01', 560.0)]), cfg); assert not f, f
+    # com o mesmo mês do ano anterior disponível, ele é a referência
+    ant = [('2025-01', 400.0)]
+    s25 = [(f'2025-{m:02d}', 400.0) for m in range(2, 13)]
+    f = S.Falhas(); S.checar_dados(f, _d_folha(s25, ant), _d_folha(s25 + [('2026-01', 470.0)], ant), cfg); assert not f, f
+    f = S.Falhas(); S.checar_dados(f, _d_folha(s25, ant), _d_folha(s25 + [('2026-01', 900.0)], ant), cfg); assert f
+    # começo de série (menos de 3 meses anteriores): sem base, não compara
+    f = S.Falhas(); S.checar_dados(f, _d_folha(BASE_2025[:2]), _d_folha(BASE_2025[:2] + [('2025-03', 400.0)]), cfg); assert not f
+    s = BASE_2025[:6]
+    f = S.Falhas(); S.checar_dados(f, _d_folha(s), _d_folha(s + [('2025-07', 700.0)]), cfg); assert not f, f   # julho: recesso
+    s = BASE_2025[:8]
+    f = S.Falhas(); S.checar_dados(f, _d_folha(s), _d_folha(s + [('2025-09', 700.0)]), cfg); assert f          # setembro 1,75x
+
+
+def teste_sanidade_empenhos_virada_do_ano():
+    from datetime import datetime
+    cfg = S.config()
+    velhos = {'2025': {'tot': 1000.0}}
+    novos = {'2025': {'tot': 1000.0}, '2026': {'tot': 3.0}}          # 2026 começa do zero: não compara
+    f = S.Falhas(); S.checar_empenhos(f, velhos, novos, cfg, datetime(2026, 1, 5)); assert not f, f
+    f = S.Falhas(); S.checar_empenhos(f, {'2026': {'tot': 3.0}}, {'2026': {'tot': 90.0}}, cfg, datetime(2026, 1, 20)); assert not f
+    f = S.Falhas(); S.checar_empenhos(f, velhos, {'2025': {'tot': 500.0}}, cfg, datetime(2026, 1, 5)); assert f  # ano fechado caiu
+    f = S.Falhas(); S.checar_empenhos(f, {'2026': {'tot': 100.0}}, {'2026': {'tot': 200.0}}, cfg, datetime(2026, 6, 1)); assert f

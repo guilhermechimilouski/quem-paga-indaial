@@ -24,8 +24,17 @@ from prefeitura.privacidade import varrer  # noqa: E402
 
 PADRAO = {
     'vereadores': 13,
-    'custo_vereador': {'subida_max': 0.15, 'queda_max': 0.02},
-    'folha_mandato': {'subida_max': 0.15, 'queda_max': 0.02},
+    # Folha da Câmara: cada mês NOVO é comparado com o mesmo mês do ano anterior; sem ele, com a mediana dos
+    # 6 meses anteriores. Meses sazonais (13º, férias, recesso) aceitam até fator_sazonal x a mediana.
+    'folha_mes': {'vs_ano_anterior': {'subida_max': 0.50, 'queda_max': 0.35},
+                  'vs_mediana_6m': {'subida_max': 0.40, 'queda_max': 0.40},
+                  'meses_sazonais': [1, 7, 11, 12], 'fator_sazonal': 2.2},
+    # Custo mensal de cada vereador (subsídio + gabinete): oscila com troca de assessor.
+    'custo_vereador_mes': {'vs_mediana_6m': {'subida_max': 0.80, 'queda_max': 0.60},
+                           'meses_sazonais': [1, 7, 11, 12], 'fator_sazonal': 2.6},
+    # Valores acumulados (mandato, ano) não podem cair.
+    'acumulado_queda_max': 0.02,
+    # Empenhos: ano novo começa do zero (pasta nova, sem comparação); subida só checada depois do mês indicado.
     'empenhos_ano': {'subida_max': 0.25, 'queda_max': 0.02, 'ignorar_subida_ate_mes': 3},
 }
 NUM = (int, float)
@@ -163,28 +172,100 @@ def variacao(f, nome, antes, agora, lim, ignorar_subida=False):
         f.add(f'variação: {nome} caiu {-v:.1%} (limite {lim["queda_max"]:.0%}): de {antes:,.2f} para {agora:,.2f}')
 
 
-def checar_variacao(f, d, base, cfg):
-    velho = ler_base(base, 'docs/data.json')
-    if velho:
-        va = {v.get('slug'): v for v in velho.get('vereadores', [])}
-        for v in d.get('vereadores', []):
-            a = va.get(v.get('slug'))
-            if a:
-                variacao(f, f'custo no mandato de {v.get("slug")}', a['custo']['mandato'].get('total'),
-                         v['custo']['mandato'].get('total'), cfg['custo_vereador'])
-        variacao(f, 'folha da Câmara no mandato', (velho.get('camara') or {}).get('folhaMandato'),
-                 (d.get('camara') or {}).get('folhaMandato'), cfg['folha_mandato'])
+def _mediana(xs):
+    xs = sorted(x for x in xs if isinstance(x, NUM) and x > 0)
+    if not xs:
+        return None
+    n = len(xs)
+    return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def checar_mes(f, nome, serie, mes, cfg, serie_ant=None):
+    """Confere o valor de um mês NOVO de uma série {'AAAA-MM': valor}. serie_ant: meses de outros anos/mandatos."""
+    v = serie.get(mes)
+    if not isinstance(v, NUM):
+        return
+    todos = dict(serie_ant or {}, **serie)
+    ano_ant = f'{int(mes[:4]) - 1}{mes[4:]}'
+    if 'vs_ano_anterior' in cfg and isinstance(todos.get(ano_ant), NUM) and todos[ano_ant] > 0:
+        variacao(f, f'{nome} {mes} contra {ano_ant}', todos[ano_ant], v, cfg['vs_ano_anterior'])
+        return
+    anteriores = [todos[k] for k in sorted(todos) if k < mes][-6:]
+    med = _mediana(anteriores)
+    if med is None or len(anteriores) < 3:
+        return  # começo de série: sem base para comparar
+    lim = dict(cfg['vs_mediana_6m'])
+    if int(mes[5:7]) in cfg.get('meses_sazonais', []):
+        lim['subida_max'] = max(lim['subida_max'], cfg.get('fator_sazonal', 1) - 1)
+    variacao(f, f'{nome} {mes} contra a mediana dos 6 meses anteriores', med, v, lim)
+
+
+def _serie(lista, campo=lambda x: x.get('v')):
+    return {x['m']: campo(x) for x in (lista or []) if isinstance(x, dict) and 'm' in x}
+
+
+def checar_dados(f, velho, d, cfg):
+    """Variação do data.json novo contra o publicado (velho). Função pura: usada pelos testes e pela simulação."""
+    if not velho:
+        return
+    acum = {'subida_max': float('inf'), 'queda_max': cfg['acumulado_queda_max']}
+    cv, cn = velho.get('camara') or {}, d.get('camara') or {}
+    variacao(f, 'folha da Câmara no mandato (acumulado)', cv.get('folhaMandato'), cn.get('folhaMandato'), acum)
+    fv, fn = _serie(cv.get('folhaMensal')), _serie(cn.get('folhaMensal'))
+    for mes in sorted(set(fn) - set(fv)):
+        checar_mes(f, 'folha da Câmara', fn, mes, cfg['folha_mes'], _serie(cn.get('folhaMensalAnt')))
+    va = {v.get('slug'): v for v in velho.get('vereadores', [])}
+    soma = lambda x: (x.get('v') or 0) + (x.get('a') or 0)  # noqa: E731
+    for v in d.get('vereadores', []):
+        a = va.get(v.get('slug'))
+        if not a:
+            continue
+        variacao(f, f'custo no mandato de {v.get("slug")} (acumulado)', a['custo']['mandato'].get('total'),
+                 v['custo']['mandato'].get('total'), acum)
+        sv, sn = _serie(a['custo'].get('serie'), soma), _serie(v['custo'].get('serie'), soma)
+        for mes in sorted(set(sn) - set(sv)):
+            checar_mes(f, f'custo mensal de {v.get("slug")}', sn, mes, cfg['custo_vereador_mes'])
+
+
+def checar_empenhos(f, velhos, novos, cfg, agora):
+    """velhos/novos: {ano: index.json}. Ano que não existia antes (virada do ano) não é comparado."""
     lim = cfg['empenhos_ano']
-    agora = datetime.now()
+    for ano, n in sorted(novos.items()):
+        a = velhos.get(ano)
+        if not a:
+            continue
+        cedo = ano == str(agora.year) and agora.month <= lim.get('ignorar_subida_ate_mes', 0)
+        variacao(f, f'total de empenhos {ano}', a.get('tot'), n.get('tot'), lim, ignorar_subida=cedo)
+
+
+def checar_variacao(f, d, base, cfg):
+    checar_dados(f, ler_base(base, 'docs/data.json'), d, cfg)
+    velhos, novos = {}, {}
     for pasta in sorted((RAIZ / 'docs' / 'prefeitura' / 'dd').glob('[0-9][0-9][0-9][0-9]')):
-        a = ler_base(base, f'docs/prefeitura/dd/{pasta.name}/index.json')
         try:
-            n = json.loads((pasta / 'index.json').read_text(encoding='utf-8'))
+            novos[pasta.name] = json.loads((pasta / 'index.json').read_text(encoding='utf-8'))
         except (OSError, ValueError):
             continue
+        a = ler_base(base, f'docs/prefeitura/dd/{pasta.name}/index.json')
         if a:
-            cedo = pasta.name == str(agora.year) and agora.month <= lim.get('ignorar_subida_ate_mes', 0)
-            variacao(f, f'total de empenhos {pasta.name}', a.get('tot'), n.get('tot'), lim, ignorar_subida=cedo)
+            velhos[pasta.name] = a
+    checar_empenhos(f, velhos, novos, cfg, datetime.now())
+
+
+def nomes_pf_no_site():
+    """Quantas vezes um nome de credor pessoa física (dos CSVs locais, nunca commitados) aparece nos históricos
+    publicados. None quando não há CSV local (ex.: no GitHub Actions)."""
+    from prefeitura.empenhos import nomes_pf_locais
+    rx = nomes_pf_locais()
+    if rx is None:
+        return None
+    n = 0
+    for p in sorted((RAIZ / 'docs' / 'prefeitura' / 'dd').glob('*/s[0-9].json')):
+        for pk in json.loads(p.read_text(encoding='utf-8')).values():
+            for z in pk.get('rows', []):
+                if len(z) > 3 and isinstance(z[3], str):
+                    n += len(rx.findall(z[3]))
+    return n
 
 
 def main(argv=None):
@@ -214,6 +295,11 @@ def main(argv=None):
     pessoais = varrer(RAIZ / 'docs')
     for arq, c in pessoais.items():
         f.add(f'dados pessoais em {arq}: {c}')  # só contagens
+    nomes = nomes_pf_no_site()
+    if nomes is None:
+        print('SANIDADE: sem CSV local de empenhos; checagem de nomes de credor pessoa física pulada (normal no GitHub).')
+    elif nomes:
+        f.add(f'nomes de credor pessoa física nos históricos publicados: {nomes} ocorrência(s)')
     if f:
         print(f'SANIDADE: FALHOU ({len(f)} problema(s)). Nada deve ser publicado.')
         for x in f[:50]:

@@ -14,7 +14,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from prefeitura.privacidade import _textos, contar, redigir
+from prefeitura.privacidade import _textos, compilar_nomes, contar, redigir
 
 RAIZ = Path(__file__).resolve().parent.parent
 DD = RAIZ / "docs" / "prefeitura" / "dd"
@@ -62,11 +62,31 @@ def grupo(desp):
     return 'Demais despesas'
 
 
+_NOMES = None  # regex com os nomes de credores pessoa física (montada em gerar(), a partir dos CSVs locais)
+
+
+def nomes_pf_locais(registros=()):
+    """Regex dos nomes de credores PESSOA FÍSICA: dos registros dados + todos os CSVs locais de empenhos
+    (entrada/empenhos/*.csv e processados/). A lista nunca é gravada nem commitada. None se não houver nenhum."""
+    pf, pj = set(), set()
+    fontes = [list(registros)]
+    for arq in sorted(set(ENTRADA.glob('*.csv')) | set(PROCESSADOS.glob('*.csv'))):
+        try:
+            fontes.append(ler_csv(arq)[0])
+        except (OSError, ValueError):
+            continue
+    for regs in fontes:
+        for x in regs:
+            (pj if '/' in x['doc'] else pf).add(x['credor'])
+    return compilar_nomes(pf, excluir=pj)
+
+
 def row(x):
     pj = '/' in x['doc']
     # Pessoa física: só data, valor e categoria (nada de nome, documento ou histórico).
-    # Pessoa jurídica: histórico passa pela redação de dados pessoais ANTES do corte em 400 caracteres.
-    hist = redigir(x['historico'])[:400] if pj else ''
+    # Pessoa jurídica: histórico passa pela redação de dados pessoais (inclusive nome de credor pessoa física)
+    # ANTES do corte em 400 caracteres.
+    hist = redigir(x['historico'], nomes=_NOMES)[:400] if pj else ''
     return [x['data'][:5], x['credor'].title() if pj else None, x['doc'] if pj else None, hist, round(x['liq'], 2), x['empenho'], x['despesa']]
 
 
@@ -92,6 +112,8 @@ def shard(i):
 
 
 def gerar(r, ano):
+    global _NOMES
+    _NOMES = nomes_pf_locais(r)
     det = {}
     idx = {'c': [], 'f': [], 'e': [], 'g': []}
     cats = collections.defaultdict(list)
@@ -145,6 +167,8 @@ def checar_privacidade(det):
     for t in _textos(det):
         for k, v in contar(t).items():
             tot[k] = tot.get(k, 0) + v
+    if _NOMES is not None:
+        tot['nome_pf'] = sum(len(_NOMES.findall(t)) for t in _textos(det))
     achados = {k: v for k, v in tot.items() if v}
     if achados:
         raise DadoPessoalError(f'dados pessoais no resultado (contagens): {achados}')

@@ -139,12 +139,40 @@ def _cortar_final(t):
     return t
 
 
-def redigir(texto, truncado=False):
+# ---------- nomes de credores pessoa física (dicionário vindo dos CSVs locais; nunca commitado) ----------
+NOME_REMOVIDO = '[nome removido]'
+_ACENTO = {'A': '[AÁÀÂÃaáàâã]', 'E': '[EÉÊeéê]', 'I': '[IÍií]', 'O': '[OÓÔÕoóôõ]', 'U': '[UÚÜuúü]', 'C': '[CÇcç]'}
+
+
+def _sem_acento(s):
+    import unicodedata
+    return unicodedata.normalize('NFD', s or '').encode('ascii', 'ignore').decode().upper()
+
+
+def compilar_nomes(nomes, excluir=()):
+    """Regex que acha qualquer um dos nomes (sem diferenciar acento, maiúscula ou espaço extra).
+    Só nomes com 2+ palavras e 10+ letras. 'excluir': razões sociais de PJ (MEI), que já são públicas."""
+    fora = {tuple(re.findall(r'[A-Z]+', _sem_acento(x))) for x in excluir}
+    toks = set()
+    for n in nomes:
+        t = tuple(re.findall(r'[A-Z]+', _sem_acento(n)))
+        if len(t) >= 2 and len(''.join(t)) >= 10 and t not in fora:
+            toks.add(t)
+    if not toks:
+        return None
+    letra = lambda c: _ACENTO.get(c, f'[{c}{c.lower()}]')  # noqa: E731
+    alts = sorted((r'\s+'.join(''.join(letra(c) for c in w) for w in t) for t in toks), key=len, reverse=True)
+    return re.compile(r'(?<![A-Za-zÀ-ÿ])(?:' + '|'.join(alts) + r')(?![A-Za-zÀ-ÿ])')
+
+
+def redigir(texto, truncado=False, nomes=None):
     """Devolve o texto sem dados pessoais. truncado=True: o texto foi cortado no fim e
-    um número pela metade no final é removido também."""
+    um número pela metade no final é removido também. nomes: regex de compilar_nomes()."""
     if not texto:
         return texto
     t = cortar_listas(texto)
+    if nomes is not None:
+        t = nomes.sub(NOME_REMOVIDO, t)
     for nome, p in PADROES:
         t = p.sub(_troca(nome), t)
     if truncado:
@@ -222,9 +250,12 @@ def varrer(pasta=RAIZ / 'docs', exts=('.json', '.html', '.js', '.txt', '.xml')):
     return achados
 
 
-def aplicar_em_pasta(dd=RAIZ / 'docs' / 'prefeitura' / 'dd', anos=None):
+def aplicar_em_pasta(dd=RAIZ / 'docs' / 'prefeitura' / 'dd', anos=None, nomes='locais'):
     """Redige o histórico (posição 3 de cada linha) dos s*.json já publicados. Devolve nº de históricos alterados.
     Usado para anos cujo CSV original não está mais no computador (o certo é regenerar pelo CSV)."""
+    if nomes == 'locais':
+        from prefeitura.empenhos import nomes_pf_locais
+        nomes = nomes_pf_locais()
     mud = 0
     for f in sorted(Path(dd).glob('*/s[0-9].json')):
         if anos and f.parent.name not in anos:
@@ -234,7 +265,7 @@ def aplicar_em_pasta(dd=RAIZ / 'docs' / 'prefeitura' / 'dd', anos=None):
         for p in d.values():
             for z in p.get('rows', []):
                 if len(z) > 3 and isinstance(z[3], str):
-                    novo = redigir(z[3], truncado=len(z[3]) >= 400)
+                    novo = redigir(z[3], truncado=len(z[3]) >= 400, nomes=nomes)
                     if novo != z[3]:
                         z[3] = novo
                         mud += 1
