@@ -155,129 +155,129 @@
    "conExec": 2,
    "nr": 17,
    "abs": 0,
-   "pres": 1687,
+   "pres": 1696,
    "sessoes": 121,
-   "semVoto": 4
+   "semVoto": 3
   },
   "Jonatas Mizael Rosenbrock": {
-   "fav": 1832,
+   "fav": 1841,
    "con": 24,
    "conExec": 3,
    "nr": 0,
    "abs": 0,
    "pres": 15,
    "sessoes": 121,
-   "semVoto": 2
+   "semVoto": 1
   },
   "Valmir Jordani": {
-   "fav": 1836,
+   "fav": 1845,
    "con": 23,
    "conExec": 4,
    "nr": 12,
    "abs": 0,
    "pres": 0,
    "sessoes": 121,
-   "semVoto": 3
+   "semVoto": 2
   },
   "Diogo de Pinho": {
-   "fav": 1834,
+   "fav": 1843,
    "con": 33,
    "conExec": 3,
    "nr": 2,
    "abs": 2,
    "pres": 0,
    "sessoes": 121,
-   "semVoto": 2
+   "semVoto": 1
   },
   "Carlos Eduardo Cunha": {
-   "fav": 1847,
+   "fav": 1856,
    "con": 24,
    "conExec": 16,
    "nr": 0,
    "abs": 0,
    "pres": 0,
    "sessoes": 121,
-   "semVoto": 2
+   "semVoto": 1
   },
   "Caroline Laís Bertoldi": {
-   "fav": 1849,
+   "fav": 1858,
    "con": 22,
    "conExec": 4,
    "nr": 0,
    "abs": 0,
    "pres": 0,
    "sessoes": 121,
-   "semVoto": 2
+   "semVoto": 1
   },
   "Elaine Pickler": {
-   "fav": 1802,
+   "fav": 1811,
    "con": 37,
    "conExec": 19,
    "nr": 32,
    "abs": 0,
    "pres": 0,
    "sessoes": 121,
-   "semVoto": 3
+   "semVoto": 2
   },
   "Elton Marcos Possamai": {
-   "fav": 1832,
+   "fav": 1841,
    "con": 39,
    "conExec": 25,
    "nr": 0,
    "abs": 0,
    "pres": 0,
    "sessoes": 121,
-   "semVoto": 2
+   "semVoto": 1
   },
   "Fernanda Jacobi dos Santos": {
-   "fav": 1235,
+   "fav": 1244,
    "con": 13,
    "conExec": 6,
    "nr": 622,
    "abs": 1,
    "pres": 0,
    "sessoes": 121,
-   "semVoto": 44
+   "semVoto": 43
   },
   "Flávio Augusto Ferri Molinari": {
-   "fav": 1763,
+   "fav": 1772,
    "con": 21,
    "conExec": 2,
    "nr": 87,
    "abs": 0,
    "pres": 0,
    "sessoes": 121,
-   "semVoto": 8
+   "semVoto": 7
   },
   "Henrique Fritz": {
-   "fav": 1500,
+   "fav": 1509,
    "con": 21,
    "conExec": 8,
    "nr": 350,
    "abs": 0,
    "pres": 0,
    "sessoes": 121,
-   "semVoto": 23
+   "semVoto": 22
   },
   "José Carlos Peixer": {
-   "fav": 1720,
+   "fav": 1729,
    "con": 25,
    "conExec": 5,
    "nr": 126,
    "abs": 0,
    "pres": 0,
    "sessoes": 121,
-   "semVoto": 15
+   "semVoto": 14
   },
   "Lucio Vanderlinde": {
-   "fav": 1789,
+   "fav": 1798,
    "con": 41,
    "conExec": 25,
    "nr": 41,
    "abs": 0,
    "pres": 0,
    "sessoes": 121,
-   "semVoto": 3
+   "semVoto": 2
   }
  },
  "contra": {
@@ -2101,94 +2101,94 @@
  ],
  "presenca": {
   "Valentim Blasius": {
-   "pres": 117,
+   "pres": 118,
    "just": 0,
    "semJust": 1,
-   "semAta": 3,
+   "semAta": 2,
    "licenca": 0
   },
   "Jonatas Mizael Rosenbrock": {
-   "pres": 119,
+   "pres": 120,
    "just": 0,
    "semJust": 0,
-   "semAta": 2,
+   "semAta": 1,
    "licenca": 0
   },
   "Valmir Jordani": {
-   "pres": 118,
+   "pres": 119,
    "just": 0,
    "semJust": 0,
-   "semAta": 3,
+   "semAta": 2,
    "licenca": 0
   },
   "Diogo de Pinho": {
-   "pres": 79,
+   "pres": 80,
    "just": 1,
    "semJust": 37,
-   "semAta": 2,
+   "semAta": 1,
    "licenca": 2
   },
   "Carlos Eduardo Cunha": {
-   "pres": 119,
+   "pres": 120,
    "just": 0,
    "semJust": 0,
-   "semAta": 2,
+   "semAta": 1,
    "licenca": 0
   },
   "Caroline Laís Bertoldi": {
-   "pres": 119,
+   "pres": 120,
    "just": 0,
    "semJust": 0,
-   "semAta": 2,
+   "semAta": 1,
    "licenca": 0
   },
   "Elaine Pickler": {
-   "pres": 118,
+   "pres": 119,
    "just": 0,
    "semJust": 1,
-   "semAta": 2,
+   "semAta": 1,
    "licenca": 0
   },
   "Elton Marcos Possamai": {
+   "pres": 120,
+   "just": 0,
+   "semJust": 0,
+   "semAta": 1,
+   "licenca": 0
+  },
+  "Fernanda Jacobi dos Santos": {
+   "pres": 81,
+   "just": 0,
+   "semJust": 11,
+   "semAta": 17,
+   "licenca": 12
+  },
+  "Flávio Augusto Ferri Molinari": {
+   "pres": 114,
+   "just": 0,
+   "semJust": 6,
+   "semAta": 1,
+   "licenca": 0
+  },
+  "Henrique Fritz": {
+   "pres": 101,
+   "just": 0,
+   "semJust": 19,
+   "semAta": 1,
+   "licenca": 0
+  },
+  "José Carlos Peixer": {
+   "pres": 107,
+   "just": 0,
+   "semJust": 5,
+   "semAta": 9,
+   "licenca": 0
+  },
+  "Lucio Vanderlinde": {
    "pres": 119,
    "just": 0,
    "semJust": 0,
    "semAta": 2,
-   "licenca": 0
-  },
-  "Fernanda Jacobi dos Santos": {
-   "pres": 80,
-   "just": 0,
-   "semJust": 11,
-   "semAta": 18,
-   "licenca": 12
-  },
-  "Flávio Augusto Ferri Molinari": {
-   "pres": 113,
-   "just": 0,
-   "semJust": 6,
-   "semAta": 2,
-   "licenca": 0
-  },
-  "Henrique Fritz": {
-   "pres": 100,
-   "just": 0,
-   "semJust": 19,
-   "semAta": 2,
-   "licenca": 0
-  },
-  "José Carlos Peixer": {
-   "pres": 106,
-   "just": 0,
-   "semJust": 5,
-   "semAta": 10,
-   "licenca": 0
-  },
-  "Lucio Vanderlinde": {
-   "pres": 118,
-   "just": 0,
-   "semJust": 0,
-   "semAta": 3,
    "licenca": 0
   }
  },
@@ -3296,13 +3296,13 @@
   "infTotal": 870
  },
  "camara": {
-  "votacoes": 1871,
+  "votacoes": 1880,
   "sessoes": 121,
   "rejeitadas": 19,
   "divididas": 91,
   "rejSemAta": 11,
   "divSemAta": 31,
-  "votSemAta": 440,
+  "votSemAta": 449,
   "propsTotal": 4810
  }
 }
