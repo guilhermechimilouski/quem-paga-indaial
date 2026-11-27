@@ -237,6 +237,7 @@ nav.tabs a[aria-current="page"]{border-color:var(--ink)}
 @media(max-width:640px){.hb a{grid-template-columns:96px 1fr 84px;gap:8px;font-size:13px}.hb b{font-size:11px}}
 .vzc{display:flex;align-items:flex-end;gap:10px;height:200px;padding-top:22px}.vzc div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.vzc i{display:block;width:100%;max-width:70px;border-radius:7px 7px 0 0;background:var(--accent)}.vzc i.g{background:#6c717b}.vzc s{text-decoration:none;font:600 11px var(--mono);margin-bottom:5px;white-space:nowrap}.vzc u{text-decoration:none;font:600 12px var(--mono);color:var(--muted);margin-top:6px}
 </style>
+<script src="apoio.js"></script>
 </head>
 <body>
 <div class="top">
@@ -618,7 +619,7 @@ function sobre(){
       <ul class="plain">
         <li>Os dados da Câmara são públicos, mas estão espalhados em PDFs, atas e consultas difíceis. Aqui eles ficam num lugar só.</li>
         <li>O site não dá nota, não faz campanha e não apoia partido ou candidato. Mostra números e de onde eles vêm.</li>
-        <li>Não recebe dinheiro de político, partido, empresa ou da Câmara. O custo é só o domínio, pago pelo responsável. Veja <a href="#quem-paga">Quem paga o Quem paga?</a></li>
+        <li>Não recebe dinheiro de político, partido, empresa ou da Câmara. O custo direto é só o domínio; os custos indiretos (ferramentas, internet, energia e computador) também são bancados pelo responsável. Veja <a href="#quem-paga">Quem paga o Quem paga?</a></li>
       </ul>
     </section>
   </div>
@@ -643,13 +644,10 @@ function quemPaga(){
     <section class="card">
       <h3>Quanto custa manter o site</h3>
       <div class="receipt">
-        <div class="line"><span>Domínio quempagaindaial.com.br<small>Registro.br, renovação anual</small></span><span class="v">R$ 40,00</span></div>
-        <div class="line"><span>Hospedagem do site<small>GitHub Pages</small></span><span class="v">R$ 0,00</span></div>
-        <div class="line"><span>Coleta automática dos dados<small>GitHub Actions</small></span><span class="v">R$ 0,00</span></div>
-        <div class="line"><span>E-mail contato@<small>plano gratuito</small></span><span class="v">R$ 0,00</span></div>
-        <div class="total"><span>Total por ano</span><span class="v">R$ 40,00</span></div>
+        <div class="line"><span>Por mês<small>estimativa</small></span><span class="v">R$ 339</span></div>
+        <div class="total"><span>Por ano</span><span class="v">R$ 4.070</span></div>
       </div>
-      <p class="note">Não entram na conta o tempo de trabalho, o computador e a internet do responsável.</p>
+      <p class="note">Estimativa que soma o domínio e os custos indiretos de manter o projeto funcionando (ferramentas, internet, energia e equipamento). O tempo de trabalho não entra na conta.</p>
     </section>
     <section class="card">
       <h3>Quem banca hoje</h3>
@@ -658,6 +656,7 @@ function quemPaga(){
         <li>Até agora, o site <b>não recebeu nenhum apoio</b> em dinheiro, de ninguém.</li>
         <li>Se um dia receber, esta página passa a mostrar quanto entrou, de quantas pessoas e para onde foi cada real.</li>
       </ul>
+      ${(window.QP_APOIO&&QP_APOIO.ativo)?`<p style="margin:14px 0 0"><a href="${QP_APOIO.url}" style="display:inline-block;background:#ff4d5a;color:#0f1013;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:12px" target="_blank" rel="noopener">Apoiar no Apoia.se</a></p>`:''}
     </section>
   </div>
   <section class="card">
