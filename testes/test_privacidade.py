@@ -46,12 +46,32 @@ def teste_priv_telefone():
                  ('CEL 47 ' + J(('99999', ' 0000')), J(('99999', ' 0000'))), ('TELEFONE 47' + J(('3333', '0000')), J(('3333', '0000'))),
                  ('LIGAR 47 ' + J(('3333', '-0000')), J(('3333', '-0000'))), ('(47)' + J(('3333', '-0000')), J(('3333', '-0000'))),
                  ('WHATSAPP ' + J(('9999', '90000')), J(('9999', '90000'))), ('ATENDIMENTO ' + J(('99999', '-0000')), J(('99999', '-0000'))),
-                 ('RESP. ' + J(('3333', '-0000')) + ' SETOR', J(('3333', '-0000'))), ('TEL. 47 9 ' + J(('9999', '-0000')), J(('9999', '-0000')))]:
+                 ('RESP. ' + J(('3333', '-0000')) + ' SETOR', J(('3333', '-0000'))), ('TEL. 47 9 ' + J(('9999', '-0000')), J(('9999', '-0000'))),
+                 ('OU e-' + J(('47 9', '9999 0000')), J(('9999', ' 0000')))]:
         _sem(t, x)
     # Não confundir temporada/ano com telefone
     assert '2025-2026' in redigir('TEMPORADA 2025-2026'), redigir('TEMPORADA 2025-2026')
     # CEP fica
     assert '89130-000' in redigir('RUA X, CEP 89130-000')
+
+
+def teste_priv_rastreabilidade_intacta():
+    # Número de NF, processo, empenho, protocolo, licitação e lei é rastreabilidade: nunca é removido.
+    for ok in ('NF 12345678', 'PROCESSO 12345678', 'NF ' + J(('1234', '-5678')), 'NOTA FISCAL Nº 12345678',
+               'EMPENHO 12345678', 'PROTOCOLO: 12345678', 'LICITAÇÃO 12345678', 'PREGÃO ELETRÔNICO ' + J(('1234', ' 5678')),
+               'LEI 12345678', 'PROCESSO ' + J(('47', '12345678')), 'NF-E ' + J(('00011', '122233')), 'CONTRATO ' + J(('91234', '5678'))):
+        assert redigir(ok) == ok, (ok, redigir(ok))
+        assert contar(ok)['telefone'] == 0, ok
+    # mas com contexto de veículo/documento o número de 8 dígitos com espaço sai
+    _sem('VEICULO ' + J(('1234', ' 5678')) + ' REVISAO', J(('1234', ' 5678')))
+    _sem('RENAVAM ' + J(('00011', '122233')), J(('00011', '122233')))
+    # e "#### ####" solto, sem contexto, fica (pode ser qualquer número)
+    assert J(('1234', ' 5678')) in redigir('ITEM ' + J(('1234', ' 5678')))
+
+
+def teste_priv_cnh_grudada():
+    _sem('CNH' + J(('01234', '567890')), J(('01234', '567890')))
+    assert contar('CNH' + J(('01234', '567890')))['cnh'] == 1
 
 
 def teste_priv_placa():
@@ -60,7 +80,7 @@ def teste_priv_placa():
     _sem('PLACAS: ' + J(('CCC ', '1D23')), J(('CCC ', '1D23')))
     assert contar(redigir('VEÍCULO ' + J(('AAA-', '0000')) + ' E ' + J(('BBB', '1C23'))))['placa'] == 0
     _sem('FROTA: ' + J(('ZZZ ', '0A00')) + ' 2015 / ' + J(('YYY ', '0000')) + ' 2018', J(('ZZZ ', '0A00')), J(('YYY ', '0000')))
-    for ok in ('CONFORME NBR-1234', 'LEI 1234/2020', 'ANO 2025', 'VEÍCULO GOL 2015', 'CI Nº 123/2025'):
+    for ok in ('CONFORME NBR-1234', 'LEI 1234/2020', 'ANO 2025', 'VEÍCULO GOL 2015', 'CI Nº 123/2025', 'OF 12- ' + J(('GAB-', '2024')) + ' ENCAMINHA'):
         assert ok in redigir(ok), (ok, redigir(ok))
     assert contar(J(('ZZZ ', '0A00')))['placa'] == 1 and contar('LEI 1234')['placa'] == 0
 
@@ -86,6 +106,10 @@ def teste_priv_truncado_e_vazio():
     r = redigir('SERVIÇO X REF 000.111.2', truncado=True)
     assert '000.111.2' not in r, r
     assert redigir('AQUISIÇÃO DE MATERIAL DE EXPEDIENTE') == 'AQUISIÇÃO DE MATERIAL DE EXPEDIENTE'
+    # texto cortado no fim: CNPJ pela metade, código colado e número de NF ficam
+    for ok in ('EMPRESA X, CNPJ Nº 12.345.', 'ITEM ARP25CIN00012', 'DANFE Nº 12345', 'REF 2025/12'):
+        assert redigir(ok, truncado=True) == ok, (ok, redigir(ok, truncado=True))
+    assert '9999' not in redigir('CONTATO 47 9999', truncado=True)
 
 
 def teste_priv_empenhos_pf():
@@ -97,3 +121,15 @@ def teste_priv_empenhos_pf():
     x.update(doc=CNPJ, credor='EMPRESA FICTICIA LTDA', historico='CONSERTO PLACA ' + J(('AAA-', '0000')) + ' FONE ' + J(('3333', '-0000')))
     z = empenhos.row(x)
     assert J(('AAA-', '0000')) not in z[3] and J(('3333', '-0000')) not in z[3] and z[2] == CNPJ, z
+
+
+def teste_priv_trava_antes_de_gravar():
+    from prefeitura import empenhos
+    det = {'c0': {'t': 'X', 'rows': [['01/01', 'EMPRESA', CNPJ, 'CONSERTO ' + J(('ZZZ', '0A00')), 1.0, '1', 'X']]}}
+    try:
+        empenhos.checar_privacidade(det)
+        raise AssertionError('deveria travar')
+    except empenhos.DadoPessoalError as e:
+        assert 'ZZZ' not in str(e)  # a mensagem só tem contagens
+    det['c0']['rows'][0][3] = 'CONSERTO [removido]'
+    empenhos.checar_privacidade(det)

@@ -40,15 +40,18 @@ PADROES = [
     # Telefone com rótulo
     ('telefone', re.compile(r'\b(?:FONE|TELEFONE|TEL\.?|CONTATO|CEL(?:ULAR)?\.?|WHATS(?:APP)?)' + _SEP + r'(?:\(?\+?55\)?\s*)?(?:\(?0?\d{2}\)?\s*)?9?\s?\d{4}[-.\s]?\d{4}(?!\d)', re.I)),
     # Telefone com DDD 47 (ou outro DDD entre parênteses)
-    ('telefone', re.compile(r'(?:\(\s*0?\d{2}\s*\)|(?<!\d)47)\s*9?\s?\d{4}[-.\s]?\d{4}(?!\d)')),
-    # Celular sem rótulo: 9dddd-dddd ou 9 dddd-dddd; fixo com hífen 3ddd-dddd (não ano-ano)
-    ('telefone', re.compile(r'(?<![\d./-])9\s?\d{4}[-.]\d{4}(?![\d/])')),
-    ('telefone', re.compile(r'(?<![\d./-])(?!(?:19|20)\d\d[- ](?:19|20)\d\d)[2-5]\d{3}[- ]\d{4}(?![\d/-])')),
-    ('telefone', re.compile(r'(?<![\d./-])9\s?\d{4} \d{4}(?![\d/])')),
+    ('telefone', re.compile(r'\(\s*0?\d{2}\s*\)\s*9?\s?\d{4}[-.\s]?\d{4}(?!\d)')),
+    ('telefone~', re.compile(r'(?<![\d./])(?<!\d-)47\s*9?\s?\d{4}[-.\s]?\d{4}(?!\d)')),
+    # ---- Números SEM rótulo (as regras abaixo nunca removem número de NF, empenho, processo etc.: ver _RASTREIO) ----
+    # Celular 9dddd-dddd ou 9 dddd-dddd; fixo com hífen 3ddd-dddd (não ano-ano)
+    ('telefone~', re.compile(r'(?<![\d./-])9\s?\d{4}[-.]\d{4}(?![\d/])')),
+    ('telefone~', re.compile(r'(?<![\d./-])(?!(?:19|20)\d\d-(?:19|20)\d\d)[2-5]\d{3}-\d{4}(?![\d/-])')),
+    # 8 dígitos separados por espaço: SÓ com contexto de veículo/documento pessoal (_PESSOAL)
+    ('telefone+', re.compile(r'(?<![\d./-])(?!(?:19|20)\d\d (?:19|20)\d\d)(?:9\s?)?\d{4} \d{4}(?![\d/-])')),
     # 11 dígitos soltos (CPF/NIS/celular com DDD sem formatação)
-    ('cpf', re.compile(r'(?<![\d./-])\d{11}(?![\d/-])')),
+    ('cpf~', re.compile(r'(?<![\d./-])\d{11}(?![\d/-])')),
     # 9 dígitos soltos começando com 9 (celular sem formatação)
-    ('telefone', re.compile(r'(?<![\d./-])9\d{8}(?![\d/-])')),
+    ('telefone~', re.compile(r'(?<![\d./-])9\d{8}(?![\d/-])')),
     # Placas: com rótulo, padrão antigo (3 letras + 4 dígitos) e Mercosul (3 letras, dígito, letra, 2 dígitos)
     ('placa', re.compile(r'\bPLACAS?' + _SEP + r'[A-Z]{3}\s?-?\s?\d[A-Z0-9]\d{2}\b', re.I)),
     ('placa', re.compile(r'\b[A-Z]{3}[\s-]?\d[A-Z]\d{2}\b')),
@@ -65,9 +68,45 @@ _NAO_PLACA = re.compile(
     r'|PRO|RFB|RRT|SES|SIR|VIP|VNS|VTR|SCC|UPA|UBS|CEI|EEB|EMEF|APA|CIN)(?![A-Z])', re.I)
 
 
+# Número logo depois destas palavras é de rastreabilidade (NF, empenho, processo...): nunca é removido
+# pelas regras sem rótulo. Olha só o trecho imediatamente antes do número.
+_RASTREIO = re.compile(
+    r'(?:\bN\.?\s?F\.?(?:\s?-?\s?E|S\s?-?\s?E|S)?|NOTAS? FISCA(?:L|IS)(?: ELETR[OÔ]NICAS?)?|\bNFC?-?E|DANFE|EMPENHOS?|PROCESSOS?(?: ADMINISTRATIVOS?| LICITAT[OÓ]RIOS?)?'
+    r'|\bPROC\.?|PROTOCOLOS?|LICITA[CÇ](?:[AÃ]O|[OÕ]ES)|PREG[AÃ]O(?: ELETR[OÔ]NICO| PRESENCIAL)?|\bLEIS?(?: COMPLEMENTAR| MUNICIPAL| FEDERAL)?'
+    r'|DECRETOS?|PORTARIAS?|CONTRATOS?|EDITAL|DISPENSA|INEXIGIBILIDADE|\bATAS?(?: DE REGISTRO DE PRE[CÇ]OS?)?|CONV[EÊ]NIOS?'
+    r'|FATURAS?|BOLETOS?|\bOF[IÍ]CIOS?|MEMORANDOS?|\bCI|AUTORIZA[CÇ][AÃ]O DE FORNECIMENTO|\bAF|ORDEM DE (?:SERVI[CÇ]O|COMPRA)'
+    r'|\bOS|TERMO(?: ADITIVO)?|RESOLU[CÇ][AÃ]O|INSTRU[CÇ][AÃ]O NORMATIVA|\bSEI|C[OÓ]DIGO|GUIA|UNIDADE CONSUMIDORA|\bUC|MATR[IÍ]CULA DO IM[OÓ]VEL'
+    r'|PEDIDO|REQUISI[CÇ][AÃ]O|PARECER|MANDADO|AUTOS|\bN[º°o.]+)'
+    r'\s*(?:N[º°o.]*\s*|NR\.?\s*|N[UÚ]MERO\s*)?[:\-–]?\s*$', re.I)
+# Contexto de veículo / documento pessoal (até 40 caracteres antes do número).
+_PESSOAL = re.compile(r'VE[IÍ]CULO|RENAVA[MN]|CHASSI|\bCNH\b|\bR\.?G\.?\b|PROPRIET|\bC\.?P\.?F\b|\bNIS\b|\bPIS\b|IDENTIDADE|HABILITA|PLACA', re.I)
+
+
+def _contexto(texto, inicio):
+    """'rastreio' se o número vem logo depois de NF/empenho/processo...; 'pessoal' se há contexto de veículo/doc."""
+    antes = texto[max(0, inicio - 40):inicio]
+    if _RASTREIO.search(antes[-30:]):
+        return 'rastreio'
+    return 'pessoal' if _PESSOAL.search(antes) else ''
+
+
+_REF_DOC = re.compile(r'\b(?:OF|OF[IÍ]CIO|MEMO(?:RANDO)?|CI|PROC|DOC)\.?\s*(?:N[º°o.]*\s*)?\d{1,5}\s*[-/]\s*$', re.I)
+
+
+def _ref_documento(texto, inicio, s):
+    """Ofício 'OF 12-<sigla>-<ano>': sigla de setor com 3 letras + ano numa referência de ofício/memorando, não é placa."""
+    return bool(re.fullmatch(r'[A-Z]{3}[-\s]?(?:19|20)\d\d', s)) and bool(_REF_DOC.search(texto[max(0, inicio - 20):inicio]))
+
+
 def _troca(nome):
     def f(m):
         s = m.group(0)
+        if nome == 'placa' and _ref_documento(m.string, m.start(), s):
+            return s
+        if nome.endswith('~') or nome.endswith('+'):
+            c = _contexto(m.string, m.start())
+            if c == 'rastreio' or (nome.endswith('+') and c != 'pessoal'):
+                return s
         if nome == 'email' and s.lower().endswith('.gov.br'):
             return s
         if nome == 'placa' and _NAO_PLACA.match(s) and not s.upper().startswith('PLACA'):
@@ -84,6 +123,22 @@ def cortar_listas(texto):
     return (antes + ' ' + LISTA_REMOVIDA).strip()
 
 
+def _cortar_final(t):
+    """Texto cortado em 400 caracteres: um número pela metade no final só sai se puder ser documento pessoal
+    (formato de início de CPF, ou depois de rótulo de telefone / contexto de veículo e documento).
+    Nunca mexe em CNPJ, NF/processo/etc. nem em código colado a letras."""
+    m = re.search(r'(?<![A-Za-zÀ-ÿ\d])\d[\d.\-/]{2,}$', t)
+    if not m:
+        return t
+    antes, num = t[:m.start()], m.group(0)
+    if re.search(r'CNPJ\W{0,10}$', antes, re.I) or _contexto(t, m.start()) == 'rastreio':
+        return t
+    if (re.fullmatch(r'\d{3}\.\d{0,3}(?:\.\d{0,3})?-?\d{0,2}', num) or _contexto(t, m.start()) == 'pessoal'
+            or re.search(r'(?:FONE|TEL|CEL|CONTATO|WHATS(?:APP)?)\W{0,12}(?:\(?\d{2}\)?\s*)?$', antes, re.I)):
+        return antes.rstrip(' :') + ' ' + REMOVIDO
+    return t
+
+
 def redigir(texto, truncado=False):
     """Devolve o texto sem dados pessoais. truncado=True: o texto foi cortado no fim e
     um número pela metade no final é removido também."""
@@ -93,16 +148,16 @@ def redigir(texto, truncado=False):
     for nome, p in PADROES:
         t = p.sub(_troca(nome), t)
     if truncado:
-        t = re.sub(r'[\s:]*[\d.\-/]{3,}$', ' ' + REMOVIDO, t).rstrip()
+        t = _cortar_final(t)
     t = re.sub(r'(?:\[removido\][\s,;/\-]*){2,}', REMOVIDO + ' ', t).strip()
-    return t
+    return texto if t == texto.strip() else t  # nada removido: devolve o original (nem espaço muda)
 
 
 # ---------- validação (usada também por coletor/sanidade.py) ----------
 VALIDACAO = {
     'cpf': re.compile(r'\b[0-9]{3}\.[0-9]{3}\.[0-9]{3}-[0-9]{2}\b'),
-    'cnh': re.compile(r'\bCNH\b\D{0,15}\d{5,}', re.I),
-    'telefone': re.compile(r'(?<![\d./-])(?:\(?\d{2}\)?\s?)?(?:9\s?\d{4}|[2-5]\d{3})[-.\s]\d{4}(?![\d/])'),
+    'cnh': re.compile(r'\bC\.?N\.?H\.?\D{0,15}\d{5,}', re.I),  # inclui CNH grudada no número, sem espaço
+    'telefone': re.compile(r'(?<![\d./])(?<!\d-)(?:\(?\d{2}\)?\s?)?(?:9\s?\d{4}|[2-5]\d{3})[-.\s]\d{4}(?![\d/])'),
     'placa': re.compile(r'\b[A-Z]{3}[\s-]?\d[A-Z0-9]\d{2}\b'),
 }
 # Falsos positivos legítimos fora dos históricos: datas/anos (2025-2026), CEP (89130-000) etc.
@@ -127,9 +182,15 @@ def contar(texto):
         n = 0
         for m in p.finditer(texto):
             s = m.group(0).strip()
-            if nome == 'telefone' and _ANO_ANO.match(s):
-                continue
-            if nome == 'placa' and _NAO_PLACA.match(s):
+            if nome == 'telefone':
+                if _ANO_ANO.match(s):
+                    continue
+                c_ = _contexto(texto, m.start())
+                if c_ == 'rastreio':  # NF/processo/empenho: não é telefone
+                    continue
+                if re.search(r'\d \d{4}$', s) and '(' not in s and c_ != 'pessoal':  # "#### ####" solto: mesma regra da redação
+                    continue
+            if nome == 'placa' and (_NAO_PLACA.match(s) or _ref_documento(texto, m.start(), s)):
                 continue
             n += 1
         c[nome] = n

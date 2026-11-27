@@ -14,7 +14,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from prefeitura.privacidade import redigir
+from prefeitura.privacidade import _textos, contar, redigir
 
 RAIZ = Path(__file__).resolve().parent.parent
 DD = RAIZ / "docs" / "prefeitura" / "dd"
@@ -134,7 +134,23 @@ def gerar(r, ano):
     return idx, det
 
 
+class DadoPessoalError(RuntimeError):
+    pass
+
+
+def checar_privacidade(det):
+    """Trava final: nenhum texto que vai para o site pode ter CPF, CNH, telefone ou placa. Só conta, nunca mostra."""
+    tot = {}
+    for t in _textos(det):
+        for k, v in contar(t).items():
+            tot[k] = tot.get(k, 0) + v
+    achados = {k: v for k, v in tot.items() if v}
+    if achados:
+        raise DadoPessoalError(f'dados pessoais no resultado (contagens): {achados}')
+
+
 def gravar(ano, idx, det):
+    checar_privacidade(det)  # falha ANTES de tocar em qualquer arquivo
     pasta = DD / ano
     antigo = pasta / 'index.json'
     if antigo.exists():
@@ -180,15 +196,16 @@ def achar_csv():
 def main():
     ENTRADA.mkdir(parents=True, exist_ok=True)
     marca = ENTRADA / 'ultimo.txt'
-    arq = Path(sys.argv[1]) if len(sys.argv) > 1 else achar_csv()
-    if len(sys.argv) == 1:
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    arq = Path(args[0]) if args else achar_csv()
+    if not args:
         (ENTRADA / 'ultima_leitura.txt').write_text(f'{time.time():.0f}', encoding='utf-8')
     print(f'Empenhos: início {datetime.now():%d/%m/%Y %H:%M}')
     if not arq:
         print('Empenhos: nenhum CSV de Empenho Emitido em Downloads. Nada a fazer.')
         return 0
     assinatura = f'{arq.name}|{arq.stat().st_mtime:.0f}|{arq.stat().st_size}'
-    if len(sys.argv) == 1 and marca.exists() and marca.read_text(encoding='utf-8').strip() == assinatura:
+    if not args and marca.exists() and marca.read_text(encoding='utf-8').strip() == assinatura:
         print(f'Empenhos: {arq.name} já processado. Exporte um novo para atualizar.')
         return 0
     r, ruins = ler_csv(arq)
@@ -197,6 +214,14 @@ def main():
         print('Empenhos: CSV sem linhas válidas.')
         return 1
     ano = anos.most_common(1)[0][0]
+    # Só regenera o ano corrente (e o anterior em janeiro, para fechar o ano). Anos antigos só com
+    # --permitir-ano-antigo, de propósito: os anos já publicados não devem ser refeitos sem revisão.
+    agora = datetime.now()
+    permitidos = {str(agora.year)} | ({str(agora.year - 1)} if agora.month == 1 else set())
+    if ano not in permitidos and '--permitir-ano-antigo' not in sys.argv:
+        print(f'Empenhos: PARADO. O CSV é de {ano}; só o ano corrente é atualizado automaticamente. '
+              f'Para refazer {ano} de propósito: python -m prefeitura.empenhos <arquivo.csv> --permitir-ano-antigo')
+        return 2
     r = [x for x in r if x['data'][6:] == ano]
     antigo = DD / ano / 'index.json'
     if antigo.exists():
@@ -205,7 +230,11 @@ def main():
             print(f'Empenhos: PARADO. O CSV tem {len(r)} empenhos e o site já tem {n_velho}. Exportação incompleta (filtro aplicado?).')
             return 2
     idx, det = gerar(r, ano)
-    gravar(ano, idx, det)
+    try:
+        gravar(ano, idx, det)
+    except DadoPessoalError as e:
+        print(f'Empenhos: PARADO, nada foi gravado: {e}. Ajuste prefeitura/privacidade.py e rode de novo.')
+        return 3
     shutil.copy2(arq, ENTRADA / f'{ano}.csv')
     marca.write_text(assinatura, encoding='utf-8')
     print(f'Empenhos {ano}: {idx["n"]} empenhos, R$ {idx["tot"] / 1e6:.1f} mi liquidados, até {idx["ate"]} ({ruins} linhas ignoradas)')
