@@ -7,7 +7,7 @@ Uso (na pasta do projeto):
   python -m coletor.coletar votacoes      -> PDFs de votação nominal das sessões
   python -m coletor.coletar atas          -> atas publicadas (presença e ausências)
   python -m coletor.coletar montar        -> só recalcula e gera docs/data.json com o que já existe
-  python -m coletor.coletar importar      -> importa planilhas manuais (folha e diárias) de dados/manual/
+  python -m coletor.coletar importar      -> importa planilhas manuais (folha e diárias) de entrada/camara/novo/
   python -m coletor.coletar resumo        -> mostra o que já foi coletado
 
 O token da API fica na variável de ambiente RADAR_TOKEN ou no arquivo .env (nunca no repositório).

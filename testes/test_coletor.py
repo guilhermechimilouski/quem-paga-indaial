@@ -84,8 +84,8 @@ def teste_agregar_e_montar():
         for m in (ag, mo, im, coletar):
             for nome in ("DADOS", "BRUTOS", "SITE", "DB", "MANUAL"):
                 if hasattr(m, nome):
-                    setattr(m, nome, getattr(comum, nome) if nome != "MANUAL" else tmp / "dados/manual")
-        comum.MANUAL = tmp / "dados/manual"
+                    setattr(m, nome, getattr(comum, nome) if nome != "MANUAL" else tmp / "entrada/camara/novo")
+        comum.MANUAL = tmp / "entrada/camara/novo"
         coletar.DB = tmp / "dados/radar.db"
         for f in ("radar.db", "brutos/coletado.json"):
             (tmp / "dados" / f).unlink(missing_ok=True)
@@ -116,12 +116,11 @@ def teste_agregar_e_montar():
         assert out["props"]["Executivo"] == {"pl_substantivo": 1}
         assert ag.agregar(con, minimo_sessoes=99) is None
 
-        (tmp / "dados/manual/folha").mkdir(parents=True, exist_ok=True)
+        (tmp / "entrada/camara/novo").mkdir(parents=True, exist_ok=True)
         linhas = ["Nome;Cargo;Proventos;13º Salário"]
         linhas += [f"{p[0]};{p[1]};{p[2]:.2f}".replace(".", ",") + ";0,00" for p in ler_ult(tmp).values()]
-        (tmp / "dados/manual/folha/2026-11.csv").write_text("\n".join(linhas), encoding="utf-8")
-        (tmp / "dados/manual/diarias").mkdir(parents=True, exist_ok=True)
-        (tmp / "dados/manual/diarias/2026.csv").write_text("Nome;Valor\nDiogo de Pinho;1.000,50\nFulano;99,50\n", encoding="utf-8")
+        (tmp / "entrada/camara/novo/2026-11.csv").write_text("\n".join(linhas), encoding="utf-8")
+        (tmp / "entrada/camara/novo/2026.csv").write_text("Nome;Valor\nDiogo de Pinho;1.000,50\nFulano;99,50\n", encoding="utf-8")
         im.tudo()
         d = mo.montar()
         assert d["ultimoMes"] == "nov/2026" and len(d["camara"]["folhaMensal"]) == 23
@@ -132,13 +131,16 @@ def teste_agregar_e_montar():
         assert d["atualizado"] == out["atualizado"]
     finally:
         comum.DADOS, comum.BRUTOS, comum.SITE, comum.DB = antigos
-        shutil.rmtree(tmp)
+        shutil.rmtree(tmp, ignore_errors=True)  # no Windows o radar.db pode seguir aberto
 
 
 def ler_ult(tmp):
     import json
     return json.loads((tmp / "dados/brutos/folha_ultimo.json").read_text(encoding="utf-8"))["pessoas"]
 
+
+from testes.test_privacidade import *  # noqa: E402,F401,F403  (roda os testes de privacidade junto)
+from testes.test_sanidade import *  # noqa: E402,F401,F403
 
 if __name__ == "__main__":
     for nome, f in list(globals().items()):

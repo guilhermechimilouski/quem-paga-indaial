@@ -6,7 +6,9 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 DADOS = RAIZ / "dados"
 BRUTOS = DADOS / "brutos"
-MANUAL = DADOS / "manual"
+# Caixa de entrada dos arquivos baixados à mão da Câmara (folha, diárias, PDFs de votação, atas).
+# Fica em entrada/, que nunca vai para o GitHub: só o resultado agregado é publicado.
+MANUAL = RAIZ / "entrada" / "camara" / "novo"
 SITE = RAIZ / "docs"
 DB = DADOS / "radar.db"
 

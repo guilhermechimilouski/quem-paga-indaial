@@ -7,5 +7,45 @@
  "patronal": 0.2,
  "naoVinculados": [
   "MIKAELA MENDES FERREIRA REITER"
- ]
+ ],
+ "sanidade": {
+  "_justificativa": "Limites da checagem antes de publicar (coletor/sanidade.py), calibrados com a série real jan/2025 a out/2026. Folha: cada mês novo é comparado com o mesmo mês do ano anterior (variação real de -17% a +33%); sem esse mês, com a mediana dos 6 meses anteriores (meses normais até +27%). Meses sazonais: janeiro e julho (férias e recesso), novembro e dezembro (13º); dez/2025 ficou em 1,63x a mediana. Custo mensal de cada vereador oscila com troca de assessor (de 0,65x a 1,60x em meses normais). Acumulados (mandato e ano) não podem cair mais de 2%. Empenhos: o ano novo começa numa pasta nova e não é comparado; a subida do ano corrente só é checada a partir de abril. Variação real e conferida: rodar à mão com --aceitar-variacao.",
+  "vereadores": 13,
+  "folha_mes": {
+   "vs_ano_anterior": {
+    "subida_max": 0.5,
+    "queda_max": 0.35
+   },
+   "vs_mediana_6m": {
+    "subida_max": 0.4,
+    "queda_max": 0.4
+   },
+   "meses_sazonais": [
+    1,
+    7,
+    11,
+    12
+   ],
+   "fator_sazonal": 2.2
+  },
+  "custo_vereador_mes": {
+   "vs_mediana_6m": {
+    "subida_max": 0.8,
+    "queda_max": 0.6
+   },
+   "meses_sazonais": [
+    1,
+    7,
+    11,
+    12
+   ],
+   "fator_sazonal": 2.6
+  },
+  "acumulado_queda_max": 0.02,
+  "empenhos_ano": {
+   "subida_max": 0.25,
+   "queda_max": 0.02,
+   "ignorar_subida_ate_mes": 3
+  }
+ }
 }

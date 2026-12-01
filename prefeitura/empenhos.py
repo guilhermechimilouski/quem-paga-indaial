@@ -1,8 +1,9 @@
 """Empenhos da Prefeitura: lê o CSV exportado do Atende.net e regera docs/prefeitura/dd/<ano>/.
 
-Uso: python -m prefeitura.empenhos [arquivo.csv]
-Sem argumento, procura em Downloads só os CSVs com nome Relatorio*.csv (nome que o Atende gera)
-baixados desde a última leitura (mínimo 2 dias) e usa o mais recente que tenha o cabeçalho de Empenho Emitido.
+Uso: python -m prefeitura.empenhos [arquivo.csv] [--permitir-ano-antigo]
+Sem argumento, lê SÓ a pasta entrada/empenhos/novo/ (nunca a pasta Downloads): usa o CSV mais recente que
+tenha o cabeçalho de Empenho Emitido e, depois de importar, move o arquivo para entrada/empenhos/processados/.
+Se a importação for PARADA (exportação incompleta, ano antigo, dado pessoal), o arquivo fica em novo/.
 """
 import collections
 import json
@@ -10,14 +11,16 @@ import os
 import re
 import shutil
 import sys
-import time
 from datetime import datetime
 from pathlib import Path
+
+from prefeitura.privacidade import _textos, compilar_nomes, contar, redigir
 
 RAIZ = Path(__file__).resolve().parent.parent
 DD = RAIZ / "docs" / "prefeitura" / "dd"
 ENTRADA = RAIZ / "entrada" / "empenhos"
-DOWNLOADS = Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Downloads"
+NOVO = ENTRADA / "novo"            # onde você salva a exportação do Atende.net
+PROCESSADOS = ENTRADA / "processados"  # para onde o arquivo vai depois de importado
 CABECALHO = '"Entidade";"Credor - Nome/Raz'
 SHARDS = 10
 
@@ -59,9 +62,32 @@ def grupo(desp):
     return 'Demais despesas'
 
 
+_NOMES = None  # regex com os nomes de credores pessoa física (montada em gerar(), a partir dos CSVs locais)
+
+
+def nomes_pf_locais(registros=()):
+    """Regex dos nomes de credores PESSOA FÍSICA: dos registros dados + todos os CSVs locais de empenhos
+    (entrada/empenhos/*.csv e processados/). A lista nunca é gravada nem commitada. None se não houver nenhum."""
+    pf, pj = set(), set()
+    fontes = [list(registros)]
+    for arq in sorted(set(ENTRADA.glob('*.csv')) | set(PROCESSADOS.glob('*.csv'))):
+        try:
+            fontes.append(ler_csv(arq)[0])
+        except (OSError, ValueError):
+            continue
+    for regs in fontes:
+        for x in regs:
+            (pj if '/' in x['doc'] else pf).add(x['credor'])
+    return compilar_nomes(pf, excluir=pj)
+
+
 def row(x):
     pj = '/' in x['doc']
-    return [x['data'][:5], x['credor'].title() if pj else None, x['doc'] if pj else None, x['historico'][:400], round(x['liq'], 2), x['empenho'], x['despesa']]
+    # Pessoa física: só data, valor e categoria (nada de nome, documento ou histórico).
+    # Pessoa jurídica: histórico passa pela redação de dados pessoais (inclusive nome de credor pessoa física)
+    # ANTES do corte em 400 caracteres.
+    hist = redigir(x['historico'], nomes=_NOMES)[:400] if pj else ''
+    return [x['data'][:5], x['credor'].title() if pj else None, x['doc'] if pj else None, hist, round(x['liq'], 2), x['empenho'], x['despesa']]
 
 
 def pack(xs, titulo, tipo):
@@ -86,6 +112,8 @@ def shard(i):
 
 
 def gerar(r, ano):
+    global _NOMES
+    _NOMES = nomes_pf_locais(r)
     det = {}
     idx = {'c': [], 'f': [], 'e': [], 'g': []}
     cats = collections.defaultdict(list)
@@ -129,7 +157,25 @@ def gerar(r, ano):
     return idx, det
 
 
+class DadoPessoalError(RuntimeError):
+    pass
+
+
+def checar_privacidade(det):
+    """Trava final: nenhum texto que vai para o site pode ter CPF, CNH, telefone ou placa. Só conta, nunca mostra."""
+    tot = {}
+    for t in _textos(det):
+        for k, v in contar(t).items():
+            tot[k] = tot.get(k, 0) + v
+    if _NOMES is not None:
+        tot['nome_pf'] = sum(len(_NOMES.findall(t)) for t in _textos(det))
+    achados = {k: v for k, v in tot.items() if v}
+    if achados:
+        raise DadoPessoalError(f'dados pessoais no resultado (contagens): {achados}')
+
+
 def gravar(ano, idx, det):
+    checar_privacidade(det)  # falha ANTES de tocar em qualquer arquivo
     pasta = DD / ano
     antigo = pasta / 'index.json'
     if antigo.exists():
@@ -153,45 +199,67 @@ def gravar(ano, idx, det):
     tmp.rmdir()
 
 
-def achar_csv():
-    cands = []
+def _rel(p):
     try:
-        ultima = float((ENTRADA / 'ultima_leitura.txt').read_text(encoding='utf-8').strip())
-        limite = min(time.time() - 2 * 86400, ultima - 86400)
-    except (OSError, ValueError):
-        limite = time.time() - 45 * 86400
-    for p in list(DOWNLOADS.glob('Relatorio*.csv')) + list(ENTRADA.glob('novo*.csv')):
+        return p.relative_to(RAIZ)
+    except ValueError:
+        return p
+
+
+def achar_csv():
+    """CSVs de Empenho Emitido em entrada/empenhos/novo/, do mais novo para o mais antigo."""
+    cands, outros = [], 0
+    for p in NOVO.glob('*.csv'):
         try:
-            if p.parent == DOWNLOADS and p.stat().st_mtime < limite:
-                continue
             with open(p, 'rb') as fh:
                 if fh.read(len(CABECALHO)).decode('latin1') == CABECALHO:
                     cands.append(p)
+                else:
+                    outros += 1
         except OSError:
-            pass
-    return max(cands, key=lambda p: p.stat().st_mtime) if cands else None
+            outros += 1
+    if outros:
+        print(f'Empenhos: {outros} arquivo(s) em {_rel(NOVO)} não são exportação de Empenho Emitido e foram ignorados.')
+    return sorted(cands, key=lambda p: p.stat().st_mtime, reverse=True)
+
+
+def mover_processado(arq, prefixo=''):
+    PROCESSADOS.mkdir(parents=True, exist_ok=True)
+    destino = PROCESSADOS / f'{datetime.now():%Y%m%d-%H%M%S}_{prefixo}{arq.name}'
+    shutil.move(str(arq), destino)
+    return destino
 
 
 def main():
-    ENTRADA.mkdir(parents=True, exist_ok=True)
-    marca = ENTRADA / 'ultimo.txt'
-    arq = Path(sys.argv[1]) if len(sys.argv) > 1 else achar_csv()
-    if len(sys.argv) == 1:
-        (ENTRADA / 'ultima_leitura.txt').write_text(f'{time.time():.0f}', encoding='utf-8')
+    for d in (ENTRADA, NOVO, PROCESSADOS):
+        d.mkdir(parents=True, exist_ok=True)
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
     print(f'Empenhos: início {datetime.now():%d/%m/%Y %H:%M}')
-    if not arq:
-        print('Empenhos: nenhum CSV de Empenho Emitido em Downloads. Nada a fazer.')
-        return 0
-    assinatura = f'{arq.name}|{arq.stat().st_mtime:.0f}|{arq.stat().st_size}'
-    if len(sys.argv) == 1 and marca.exists() and marca.read_text(encoding='utf-8').strip() == assinatura:
-        print(f'Empenhos: {arq.name} já processado. Exporte um novo para atualizar.')
-        return 0
+    if args:
+        arq, automatico = Path(args[0]), False
+    else:
+        cands = achar_csv()
+        if not cands:
+            print(f'Empenhos: nenhum CSV em {_rel(NOVO)}. Nada a fazer.')
+            return 0
+        arq, automatico = cands[0], True
+        for velho in cands[1:]:  # exportações mais antigas que a usada: não servem mais
+            print(f'Empenhos: {velho.name} é mais antigo que {arq.name}; movido para processados sem importar.')
+            mover_processado(velho, 'substituido_')
     r, ruins = ler_csv(arq)
     anos = collections.Counter(x['data'][6:] for x in r if len(x['data']) == 10)
     if not anos:
         print('Empenhos: CSV sem linhas válidas.')
         return 1
     ano = anos.most_common(1)[0][0]
+    # Só regenera o ano corrente (e o anterior em janeiro, para fechar o ano). Anos antigos só com
+    # --permitir-ano-antigo, de propósito: os anos já publicados não devem ser refeitos sem revisão.
+    agora = datetime.now()
+    permitidos = {str(agora.year)} | ({str(agora.year - 1)} if agora.month == 1 else set())
+    if ano not in permitidos and '--permitir-ano-antigo' not in sys.argv:
+        print(f'Empenhos: PARADO. O CSV é de {ano}; só o ano corrente é atualizado automaticamente. '
+              f'Para refazer {ano} de propósito: python -m prefeitura.empenhos <arquivo.csv> --permitir-ano-antigo')
+        return 2
     r = [x for x in r if x['data'][6:] == ano]
     antigo = DD / ano / 'index.json'
     if antigo.exists():
@@ -200,9 +268,16 @@ def main():
             print(f'Empenhos: PARADO. O CSV tem {len(r)} empenhos e o site já tem {n_velho}. Exportação incompleta (filtro aplicado?).')
             return 2
     idx, det = gerar(r, ano)
-    gravar(ano, idx, det)
-    shutil.copy2(arq, ENTRADA / f'{ano}.csv')
-    marca.write_text(assinatura, encoding='utf-8')
+    try:
+        gravar(ano, idx, det)
+    except DadoPessoalError as e:
+        print(f'Empenhos: PARADO, nada foi gravado: {e}. Ajuste prefeitura/privacidade.py e rode de novo.')
+        return 3
+    copia = ENTRADA / f'{ano}.csv'
+    if arq.resolve() != copia.resolve():
+        shutil.copy2(arq, copia)
+    if automatico:
+        print(f'Empenhos: {arq.name} importado e movido para {_rel(mover_processado(arq))}')
     print(f'Empenhos {ano}: {idx["n"]} empenhos, R$ {idx["tot"] / 1e6:.1f} mi liquidados, até {idx["ate"]} ({ruins} linhas ignoradas)')
     return 0
 
