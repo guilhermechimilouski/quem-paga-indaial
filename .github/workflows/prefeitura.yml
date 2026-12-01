@@ -34,10 +34,11 @@ jobs:
           key: brutos-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: brutos-
       - name: Coletar PNCP, SICONFI e RGF
-        # O script para o PNCP aos 70 min e segue para SICONFI, RGF e vizinhos; o timeout da etapa é a rede de segurança.
+        # O script para o PNCP aos 55 min e segue para SICONFI, RGF e vizinhos (~3 min com cache vazio; o resto é folga
+        # para falhas de rede). O timeout da etapa é a rede de segurança.
         timeout-minutes: 75
         env:
-          PREFEITURA_LIMITE_MIN: "70"
+          PREFEITURA_LIMITE_MIN: "55"
           PYTHONUNBUFFERED: "1"
         run: python -m prefeitura.coletar
       - name: Guardar coleta (cache incremental)

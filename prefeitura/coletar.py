@@ -9,8 +9,10 @@ Uso: python -m prefeitura.coletar   (incremental: só busca meses que ainda não
 Saída: prefeitura/brutos/*.json
 
 Limite de tempo: o PNCP é lento e, com a pasta brutos/ vazia, levaria horas. Passados PREFEITURA_LIMITE_MIN minutos
-(padrão 70) desde o início, o PNCP para no fim do órgão em andamento, descarta o mês incompleto (fica para a próxima
+(padrão 55) desde o início, o PNCP para no fim do órgão em andamento, descarta o mês incompleto (fica para a próxima
 execução) e a coleta segue para SICONFI, RGF e vizinhos. Com o cache do workflow, cada dia continua de onde parou.
+Os 55 min deixam ~20 min dos 75 da etapa no workflow: SICONFI + RGF levaram ~3 min com a pasta vazia (medido em
+01/12/2026), e a folga cobre requisições que falham, cada uma com até 6 tentativas de 90 s.
 """
 import json
 import os
@@ -34,7 +36,7 @@ log = []
 falhas = [0]
 interrompido = [False]  # vira True quando o PNCP para pelo limite de tempo
 INICIO_RELOGIO = time.monotonic()
-LIMITE_SEG = float(os.environ.get("PREFEITURA_LIMITE_MIN") or 70) * 60
+LIMITE_SEG = float(os.environ.get("PREFEITURA_LIMITE_MIN") or 55) * 60
 
 
 def tempo_esgotado():

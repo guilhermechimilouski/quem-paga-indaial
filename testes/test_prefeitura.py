@@ -1,5 +1,7 @@
 """Testes do coletor da Prefeitura sem rede: o limite de tempo do PNCP e a gravação atômica."""
 import json
+import os
+import re
 import tempfile
 from datetime import date
 from pathlib import Path
@@ -62,10 +64,21 @@ def teste_pncp_para_no_limite_e_nao_grava_mes_incompleto():
             _restaurar(orig)
 
 
+def teste_limite_padrao_55_min_e_workflow_igual():
+    # Sem a variável de ambiente, o padrão é 55 min: sobram ~20 min dos 75 da etapa para SICONFI, RGF e vizinhos.
+    if "PREFEITURA_LIMITE_MIN" not in os.environ:
+        assert pc.LIMITE_SEG == 55 * 60, pc.LIMITE_SEG
+    wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "prefeitura.yml").read_text(encoding="utf-8")
+    limite = int(re.search(r'PREFEITURA_LIMITE_MIN:\s*"(\d+)"', wf).group(1))
+    etapa = int(re.search(r"timeout-minutes:\s*(\d+)\s*\n\s*env:\s*\n\s*PREFEITURA_LIMITE_MIN", wf).group(1))
+    assert limite == 55 and etapa == 75, (limite, etapa)
+    assert etapa - limite >= 15, "pouca folga para SICONFI, RGF e vizinhos"
+
+
 def teste_pncp_sem_limite_coleta_tudo():
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d)
-        orig = _preparar(tmp, minutos_por_chamada=0, limite_min=70)
+        orig = _preparar(tmp, minutos_por_chamada=0, limite_min=55)
         try:
             contratos, _ = pc.coletar_pncp([{"cnpj": "1"}])
             hoje = date.today()
