@@ -141,6 +141,7 @@ def ler_ult(tmp):
 
 from testes.test_privacidade import *  # noqa: E402,F401,F403  (roda os testes de privacidade junto)
 from testes.test_sanidade import *  # noqa: E402,F401,F403
+from testes.test_prefeitura import *  # noqa: E402,F401,F403
 
 if __name__ == "__main__":
     for nome, f in list(globals().items()):
