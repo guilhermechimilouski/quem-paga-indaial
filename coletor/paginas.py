@@ -30,6 +30,21 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def url_ok(u):
+    """Link vindo de dados só vira href se começar com https:// (bloqueia javascript:, data: etc.)."""
+    return isinstance(u, str) and u.strip().lower().startswith("https://")
+
+
+def link(u, rot, extra=' rel="nofollow"'):
+    return f'<a href="{esc(u.strip())}"{extra}>{esc(rot)}</a>' if url_ok(u) else esc(rot)
+
+
+# Mesma política das páginas principais; a página do vereador não tem script executável (só JSON-LD).
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; "
+       "img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; "
+       "frame-src 'none'")
+
+
 def jsonld(obj):
     return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
 
@@ -58,7 +73,7 @@ def coleta(mapa, sem):
 
 
 def fonte(url, mapa, sem, rot="fonte"):
-    return f'<span class="mut"><a href="{esc(url)}" rel="nofollow">{esc(rot)}</a> · {esc(coleta(mapa, sem))}</span>'
+    return f'<span class="mut">{link(url, rot)} · {esc(coleta(mapa, sem))}</span>'
 
 
 def pagina(v, d):
@@ -107,15 +122,16 @@ def pagina(v, d):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
 <title>{esc(titulo)}</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{esc(url)}">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="{NOME_SITE}">
 <meta property="og:title" content="{esc(titulo)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{url}">
+<meta property="og:url" content="{esc(url)}">
 <meta property="og:image" content="{URL}/og-site.png">
 <meta property="og:image:alt" content="Quem paga, Indaial? Quanto custa cada vereador">
 <meta name="twitter:card" content="summary_large_image">
@@ -140,7 +156,7 @@ ul{{padding-left:20px}}
 <a class="logo" href="/">Quem paga, <span>Indaial?</span></a>
 <nav class="mut"><a href="/">Início</a> › <a href="/#vereadores">Vereadores</a> › {esc(nome)}</nav>
 <h1>{esc(nome)}</h1>
-<p class="mut">{esc(cargo(v))} · {esc(v['partido'])} · {v['votosEleicao']} votos em 2024 (<a href="{TRE_SC}" rel="nofollow">fonte: TRE-SC</a>) · <a href="{esc(v['perfil'])}" rel="nofollow">perfil oficial na Câmara</a></p>
+<p class="mut">{esc(cargo(v))} · {esc(v['partido'])} · {v['votosEleicao']} votos em 2024 (<a href="{TRE_SC}" rel="nofollow">fonte: TRE-SC</a>) · {link(v.get('perfil'), 'perfil oficial na Câmara')}</p>
 
 <div class="card">
 <div class="mut">Custo total no mandato ({esc(d['periodoFolha'])}), incluindo o INSS estimado</div>
