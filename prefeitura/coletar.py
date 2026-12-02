@@ -7,8 +7,15 @@
 
 Uso: python -m prefeitura.coletar   (incremental: só busca meses que ainda não tem, e refaz os 2 últimos)
 Saída: prefeitura/brutos/*.json
+
+Limite de tempo: o PNCP é lento e, com a pasta brutos/ vazia, levaria horas. Passados PREFEITURA_LIMITE_MIN minutos
+(padrão 55) desde o início, o PNCP para no fim do órgão em andamento, descarta o mês incompleto (fica para a próxima
+execução) e a coleta segue para SICONFI, RGF e vizinhos. Com o cache do workflow, cada dia continua de onde parou.
+Os 55 min deixam ~20 min dos 75 da etapa no workflow: SICONFI + RGF levaram ~3 min com a pasta vazia (medido em
+01/12/2026), e a folga cobre requisições que falham, cada uma com até 6 tentativas de 90 s.
 """
 import json
+import os
 import sys
 import time
 import urllib.parse
@@ -27,6 +34,13 @@ CIDADES = {4207502: "Indaial", 4218202: "Timbó", 4213203: "Pomerode", 4205902: 
            4214805: "Rio do Sul", 4215802: "São Bento do Sul", 4202404: "Blumenau"}
 log = []
 falhas = [0]
+interrompido = [False]  # vira True quando o PNCP para pelo limite de tempo
+INICIO_RELOGIO = time.monotonic()
+LIMITE_SEG = float(os.environ.get("PREFEITURA_LIMITE_MIN") or 55) * 60
+
+
+def tempo_esgotado():
+    return time.monotonic() - INICIO_RELOGIO >= LIMITE_SEG
 
 
 def get(url, params, tentativas=6):
@@ -71,6 +85,9 @@ def meses(desde):
 def paginado(endpoint, params):
     itens, pagina = [], 1
     while True:
+        if tempo_esgotado():
+            interrompido[0] = True
+            return itens
         j = get(f"{PNCP}/{endpoint}", {**params, "pagina": pagina, "tamanhoPagina": 50})
         if not j or not j.get("data"):
             return itens
@@ -87,7 +104,11 @@ def ler(nome, padrao):
 
 
 def gravar(nome, obj):
-    (PASTA / nome).write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+    # Grava num temporário e troca de uma vez: se o processo for morto no meio (timeout), o arquivo antigo fica inteiro.
+    destino = PASTA / nome
+    tmp = destino.with_name(destino.name + ".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, destino)
 
 
 def orgaos():
@@ -104,25 +125,42 @@ def coletar_pncp(orgs):
     compras = ler("pncp_contratacoes.json", {})
     todos = list(meses(INICIO))
     recentes = {k for k, _, _ in todos[-2:]}
+    feitos = set()
     for chave, ini, fim in todos:
         if chave in contratos and chave in compras and chave not in recentes:
             continue
+        if tempo_esgotado():
+            interrompido[0] = True
+            break
         c_mes, p_mes = [], []
         antes = falhas[0]
         for o in orgs:
+            if tempo_esgotado():
+                interrompido[0] = True
+                break
             c_mes += paginado("contratos", {"dataInicial": ini, "dataFinal": fim, "cnpjOrgao": o["cnpj"]})
             for cod in MODALIDADES:
                 p_mes += paginado("contratacoes/publicacao", {"dataInicial": ini, "dataFinal": fim,
                                                                "codigoModalidadeContratacao": cod, "cnpj": o["cnpj"]})
                 time.sleep(1.2)
             time.sleep(1.2)
+        if interrompido[0]:
+            break  # mês incompleto: não grava, fica para a próxima execução
         if falhas[0] > antes:
             print(f"  {chave}: falhou ({falhas[0] - antes} erros), fica para a próxima")
             continue
         contratos[chave], compras[chave] = c_mes, p_mes
+        feitos.add(chave)
         gravar("pncp_contratos.json", contratos)
         gravar("pncp_contratacoes.json", compras)
         print(f"  {chave}: {len(c_mes)} contratos, {len(p_mes)} contratações")
+    if interrompido[0]:
+        faltam = [k for k, _, _ in todos
+                  if k not in feitos and (k not in contratos or k not in compras or k in recentes)]
+        aviso = (f"PNCP parou pelo limite de {LIMITE_SEG / 60:.0f} min; meses ainda por buscar ou atualizar: "
+                 f"{len(faltam)} (continuam na próxima execução)")
+        print("  " + aviso)
+        log.append(aviso)
     return contratos, compras
 
 

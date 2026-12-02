@@ -3,11 +3,14 @@
 Lê prefeitura/brutos/pncp_contratacoes.json (gerado por prefeitura.coletar) e grava docs/prefeitura/dd/<ano>/sl.json.
 A página da Prefeitura usa o sl.json quando existe (senão, o bloco "sl" antigo do index.json).
 Valor: homologado ou, quando ainda não houver, o estimado. Emergencial = Lei 14.133, art. 75, VIII.
+Só regrava um ano quando todos os meses dele já estão no bruto: a coleta do PNCP pode parar no meio pelo limite de
+tempo, e um ano incompleto publicaria totais menores que os reais.
 
 Uso: python -m prefeitura.sem_licitacao
 """
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -42,12 +45,24 @@ def gerar(compras, ano):
             "emerg": [emerg[0], round(emerg[1])], "lista": lista[:LISTA]}
 
 
+def meses_faltando(compras, ano, hoje=None):
+    """Meses (AAAA-MM) do ano que ainda não estão no bruto. Para o ano corrente, conta até o mês atual."""
+    hoje = hoje or date.today()
+    ano_i = int(ano)
+    ultimo = 12 if ano_i < hoje.year else hoje.month
+    return [f"{ano}-{m:02d}" for m in range(1, ultimo + 1) if f"{ano}-{m:02d}" not in compras]
+
+
 def main():
     if not BRUTO.exists():
         print("Sem licitação: pncp_contratacoes.json não encontrado. Rode antes python -m prefeitura.coletar")
         return 1
     compras = json.loads(BRUTO.read_text(encoding="utf-8"))
     for pasta in sorted(p for p in DD.iterdir() if p.is_dir() and p.name.isdigit()):
+        faltam = meses_faltando(compras, pasta.name)
+        if faltam:
+            print(f"Sem licitação {pasta.name}: coleta do PNCP incompleta ({len(faltam)} meses faltando), mantido o que havia")
+            continue
         sl = gerar(compras, pasta.name)
         if not sl["disp"][0] and not sl["inex"][0]:
             print(f"Sem licitação {pasta.name}: nenhuma contratação no PNCP, mantido o que havia")
