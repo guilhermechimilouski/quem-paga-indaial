@@ -1,6 +1,10 @@
 [
  {
   "data": "02/12/2026",
-  "texto": "Presença de Diogo de Pinho: o leitor automático das atas contava como falta o nome do 2º secretário, que aparece na frase em que a ata registra a ausência de outros vereadores. Ele aparecia com 80 presenças e 37 faltas sem justificativa; o certo é 120 presenças em 121 sessões (votou em todas elas). Na mesma revisão, faltas justificadas e sem justificativa passaram a aparecer juntas até a conferência das atas."
+  "texto": "Presença de Diogo de Pinho (PL). O que estava errado: desde 16/11 o site mostrava 80 presenças e 37 faltas sem justificativa em 121 sessões. O certo: 120 presenças em 121 sessões (ele votou em todas elas; a única restante ainda não tem ata publicada). Por que acontecia: ele é o 2º secretário, e o nome dele aparece na mesma frase em que a ata registra a ausência de outros vereadores. O leitor automático das atas achava o nome nessa frase e contava falta para ele também. O que mudou: quem votou na sessão conta sempre como presente, e o nome dele deixa de ser lido como ausência. Os PDFs de votação da Câmara confirmam o novo número. Pedido de correção feito pelo próprio vereador."
+ },
+ {
+  "data": "02/12/2026",
+  "texto": "Faltas justificadas x sem justificativa (todos os vereadores). O que estava errado: desde 16/11 faltas que as atas registram como justificadas apareciam como sem justificativa (ex.: Henrique Fritz, Fernanda Jacobi dos Santos, Flávio Molinari, José Carlos Peixer, Valentim Blasius e Elaine Pickler). Por que acontecia: o mesmo erro de leitura acima fazia o motivo da falta ser lido no lugar errado da frase. O que mudou: até conferirmos as atas, o site mostra só \"falta registrada em ata\", sem separar justificada de sem justificativa. O número total de faltas de cada um não muda e bate com as sessões sem voto nos PDFs de votação; licenças continuam aparecendo à parte."
  }
 ]
