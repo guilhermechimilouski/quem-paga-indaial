@@ -18,11 +18,14 @@ const dtI=s=>/^\d{4}-\d{2}-\d{2}/.test(s||'')?s.slice(0,10).split('-').reverse()
 const SEMDATA_ARQ='data de coleta ainda não registrada neste arquivo';
 const src=(u,rot,c,sem=SEMDATA)=>`<span class="src">${lk(u,rot)} · ${c?'coletado em '+esc(dtI(c)):sem}</span>`;
 const ate=t=>`<span class="ate">dados até ${esc(t)}</span>`;
-const SRC={emp:()=>src(URL_EMP,'fonte: Portal da Transparência (Empenho Emitido)',I.coletado_em,SEMDATA_ARQ), sl:()=>src(URL_PNCP,'fonte: PNCP',I.sl&&I.sl.coletado_em,SEMDATA_ARQ)};
+// Um só botão "fonte" por bloco: abre a fonte e a data da coleta (docs/rastro.js). Linha discreta: "dados até" + "fonte".
+const fx=(...ls)=>{const u=[...new Set(ls.filter(Boolean))]; return u.length?`<span class="fx"><button type="button" class="fx-b" aria-expanded="false">fonte</button><span class="fx-p" role="group" aria-label="Fonte e data da coleta" hidden>${u.join('')}</span></span>`:''};
+const meta=(t,...ls)=>{const a=t?ate(t):'', f=fx(...ls); return a||f?`<span class="meta">${a}${f}</span>`:''};
+const SRC={emp:()=>src(URL_EMP,'Portal da Transparência (Empenho Emitido)',I.coletado_em,SEMDATA_ARQ), sl:()=>src(URL_PNCP,'PNCP',I.sl&&I.sl.coletado_em,SEMDATA_ARQ)};
 const ATE={emp:()=>I.ate?`${I.ate}/${ANO} (empenhos de ${ANO})`:`${ANO} (empenhos)`, sl:()=>I.sl&&I.sl.ate?`${MES[+I.sl.ate.slice(5,7)-1]}/${I.sl.ate.slice(0,4)} (PNCP)`:`${ANO} (PNCP; mês final não registrado)`};
 const AUTO_EVT='O site junta num evento os empenhos cujo texto cita o nome dele (ex.: FIMI, Natal em Indaial). Pode faltar ou sobrar algum pagamento.';
 const AUTO_CAT='O site agrupa as categorias de despesa do portal em tipos de gasto (Saúde, Dívida etc.) por palavras-chave. Pode haver erro de agrupamento.';
-const seloAuto=t=>`<span class="selo" title="${esc(t)}">classificação automática</span>`;
+const seloAuto=t=>`<button type="button" class="selo auto" data-tip="${esc('Classificação automática: '+t)}" aria-label="${esc('Classificação automática: '+t)}">A</button>`;
 const parcial=()=>ANO=='2026'?` (até ${esc(I.ate)})`:'';
 async function idx(a){if(!IX[a]){const[i,s]=await Promise.all([fetch('dd/'+a+'/index.json').then(r=>r.json()),fetch('dd/'+a+'/sl.json').then(r=>r.ok?r.json():null).catch(()=>null)]);if(s)i.sl=s;IX[a]=i}return IX[a]}
 function delta(nome,v){const p=IX[String(+ANO-1)];if(!p||ANO=='2026')return '';const g=p.g.find(x=>x[1]==nome);if(!g||!g[2])return '';const d=100*(v/g[2]-1);if(Math.abs(d)<1)return '';return `<span class="dl ${d>0?'up':'dn'}">${d>0?'+':''}${d.toFixed(0)}% vs ${+ANO-1}</span>`}
@@ -48,7 +51,7 @@ async function pessoal(){
   <div class="chart">${me.map(x=>`<div class="col"><div class="cv">${miC(x.dtp)}</div><div class="cb${x.p=='Q3'||x.p=='S2'?'':' gr'}" style="height:${(100*x.dtp/mx).toFixed(0)}%"></div><div class="cy">${esc(x.ano)}</div><div class="cy" style="margin-top:0">${pc(x)}%</div></div>`).join('')}</div>
   <h3 style="margin-top:26px">Indaial e os vizinhos</h3>
   <table><thead><tr><th>Cidade</th><th class="num">% da receita</th><th class="num">Por habitante</th></tr></thead><tbody>${viz.map(x=>`<tr class="${x.cidade=='Indaial'?'eu':''}"><td>${esc(x.cidade)}${x.ano<ult||x.p!=u.p?`<span class="em">${esc(PER[x.p]||x.p)} de ${esc(x.ano)}</span>`:''}</td><td class="num">${pc(x)}%</td><td class="num">${hab(x)}</td></tr>`).join('')}</tbody></table>
-  <p class="nota">Barra cinza: ano ainda em andamento (últimos 12 meses). Despesa total com pessoal do Poder Executivo pela regra do art. 18 da LRF. Por habitante: estimativa de população usada pelo Tesouro.</p>${src(URL_SIC,'fonte: SICONFI/Tesouro Nacional (RGF, Anexo 1)',PES.atualizado)}${ate(`${PER[u.p]||u.p} de ${u.ano} (RGF)`)}</section>`;
+  <p class="nota">Barra cinza: ano ainda em andamento (últimos 12 meses). Despesa total com pessoal do Poder Executivo pela regra do art. 18 da LRF. Por habitante: estimativa de população usada pelo Tesouro.</p>${meta(`${PER[u.p]||u.p} de ${u.ano} (RGF)`,src(URL_SIC,'SICONFI/Tesouro Nacional (RGF, Anexo 1)',PES.atualizado))}</section>`;
 }
 
 let VIN=null;
@@ -77,7 +80,7 @@ async function vinculos(){
   <p class="nota">Em média, os comissionados em chefia (CC) receberam ${rs(c.media_cc)} no mês. Os concursados, ${rs(est.media||0)}. Ou seja, a questão é quantos são e onde estão, não supersalários.</p></div></div>
   ${d.mesmo_cargo&&d.mesmo_cargo.length?`<h3 style="margin-top:26px">Temporário ganha menos?</h3><p class="sub" style="margin-bottom:8px">Não no mesmo cargo. A média geral dos temporários é menor porque os concursados têm tempo de casa e plano de carreira.</p>
   <table><thead><tr><th>Cargo</th><th class="num">Concursado</th><th class="num">Temporário</th></tr></thead><tbody>${d.mesmo_cargo.map(m=>`<tr><td>${esc(m.cargo)}</td><td class="num">${rs(m.concursado)}</td><td class="num">${rs(m.temporario)}</td></tr>`).join('')}</tbody></table>`:''}
-  <p class="nota">Fonte: Portal da Transparência de Indaial (Relação de Funcionários e Relação Funcionário x Salário de ${esc(mesTxt)}). Médias: salário bruto de quem trabalhou o mês inteiro, sem férias, afastamento, admissão ou rescisão no mês.</p>${src(URL_PORTAL,'fonte: Portal da Transparência de Indaial',VIN.atualizado)}${ate(mesTxt+' (servidores)')}</section>`;
+  <p class="nota">Fonte: Portal da Transparência de Indaial (Relação de Funcionários e Relação Funcionário x Salário de ${esc(mesTxt)}). Médias: salário bruto de quem trabalhou o mês inteiro, sem férias, afastamento, admissão ou rescisão no mês.</p>${meta(mesTxt+' (servidores)',src(URL_PORTAL,'Portal da Transparência de Indaial',VIN.atualizado))}</section>`;
 }
 
 const PAL=['#ff4d5a','#e8a94d','#5fc48f','#4da3ff','#b388ff','#ff8a65','#4dd0e1','#f06292','#aed581','#ffd54f'];
@@ -94,7 +97,7 @@ function pizzaGastos(){
 }
 function todas(){
   app.innerHTML=`<a class="back" href="#voltar">‹ Voltar</a><p><span class="tag">${ANO}${parcial()}</span></p><h1>Tudo o que a Prefeitura pagou em ${ANO}${parcial()}</h1>
-  <section class="card"><h2>Por tipo de gasto${seloAuto(AUTO_CAT)}</h2><p class="sub">Clique para ver o que compõe cada um.</p>${bars(I.g,I.g[0][2],true)}${SRC.emp()}${ate(ATE.emp())}</section>
+  <section class="card"><h2>Por tipo de gasto${seloAuto(AUTO_CAT)}</h2><p class="sub">Clique para ver o que compõe cada um.</p>${bars(I.g,I.g[0][2],true)}${meta(ATE.emp(),SRC.emp())}</section>
   <section class="card"><h2>Item por item</h2><p class="sub">As ${I.c.length} categorias de despesa. Busque por palavra: combustível, software, publicidade, diárias, flores...</p>
   <input id="busca" type="search" placeholder="Buscar categoria (ex.: expediente)"><table><thead><tr><th>Categoria</th><th class="num">Empenhos</th><th class="num">Total</th></tr></thead><tbody id="cat"></tbody></table></section>`;
   const q=document.getElementById('busca'),tb=document.getElementById('cat');
@@ -105,7 +108,7 @@ function semlic(tipo){
   const T={'sl-emerg':['Contratações emergenciais','Sem licitação por emergência (art. 75, VIII da Lei 14.133).',x=>x.emerg,I.sl.emerg],'sl-disp':['Dispensas de licitação','Contratações em que a lei permite dispensar a disputa entre empresas.',x=>x.mod=='Dispensa',I.sl.disp],'sl-inex':['Inexigibilidades','Usada quando só existe um fornecedor possível, como o hospital da cidade ou um show de um artista específico.',x=>x.mod=='Inexigibilidade',I.sl.inex]}[tipo];
   const L=I.sl.lista.filter(T[2]);
   app.innerHTML=`<a class="back" href="#voltar">‹ Voltar</a><p><span class="tag">Sem licitação · ${ANO}${parcial()}</span></p><h1>${T[0]}</h1><p class="lead">${T[1]} Dados do Portal Nacional de Contratações Públicas (PNCP).</p>
-  <div class="kpis"><div class="kpi hot"><span class="lab">Total</span><span class="n">${fm(T[3][1])}</span><span class="exp">${T[3][0]} contratações em ${ANO}</span>${SRC.sl()}</div></div>${ate(ATE.sl())}
+  <div class="kpis"><div class="kpi hot"><span class="lab">Total</span><span class="n">${fm(T[3][1])}</span><span class="exp">${T[3][0]} contratações em ${ANO}</span></div></div>${meta(ATE.sl(),SRC.sl())}
   <section class="card"><h2>${L.length<T[3][0]?`As ${L.length} maiores`:'Todas'}</h2><table><thead><tr><th>Mês</th><th>O quê</th><th class="num">Valor</th></tr></thead><tbody>${L.map(x=>`<tr><td class="num">${esc(x.mes)}</td><td>${x.emerg?'<span class="tag">emergencial</span> ':''}${esc(x.obj)}<span class="em">${esc(x.mod)} · ${esc(x.amp)} · ${esc(x.org)} · ${lk(x.link,'ver no PNCP')}</span></td><td class="num">${fm(x.v)}</td></tr>`).join('')||'<tr><td colspan=3>Nenhuma no ano.</td></tr>'}</tbody></table></section>`;
 }
 let VZ=null,VZA=null,VZM='t',VZF='';
@@ -113,7 +116,7 @@ async function vzLoad(){if(!VZ){try{VZ=await (await fetch('../vizinhos.json')).j
 const vzAnos=()=>Object.keys(VZ.anos||{}).sort();
 const vzCompleto=()=>{const a=vzAnos().filter(a=>Object.values(VZ.anos[a]).every(c=>c.p==6));return a[a.length-1]||vzAnos().slice(-1)[0]};
 const vzPer=(a)=>{const ps=Object.values(VZ.anos[a]).map(c=>c.p);const p=Math.min(...ps);return p==6?'':` (até ${MES[2*p-1]})`};
-const vzFonte=()=>{const a=vzAnos().slice(-1)[0]; const p=a?Math.min(...Object.values(VZ.anos[a]).map(c=>c.p)):0; return src(URL_SIC,'fonte: SICONFI/Tesouro Nacional (RREO, Anexo 2)',VZ.atualizado)+(a?ate(`${MES[2*p-1]}/${a} (SICONFI, ${p}º bimestre)`):'')};
+const vzFonte=()=>{const a=vzAnos().slice(-1)[0]; const p=a?Math.min(...Object.values(VZ.anos[a]).map(c=>c.p)):0; return meta(a?`${MES[2*p-1]}/${a} (SICONFI, ${p}º bimestre)`:'',src(URL_SIC,'SICONFI/Tesouro Nacional (RREO, Anexo 2)',VZ.atualizado))};
 function vzValor(c,f){return f?((c.f.find(x=>x[0]==f)||[0,0])[1]):c.tot}
 function vzBarras(a,f,m){
   const cs=Object.entries(VZ.anos[a]).map(([n,c])=>[n,m=='h'?vzValor(c,f)/c.pop:vzValor(c,f)]).sort((x,y)=>y[1]-x[1]), mx=Math.max(...cs.map(x=>x[1]),1);
@@ -168,22 +171,22 @@ async function inicio(){
   if(ue) document.getElementById('ultexec').textContent='Última execução da coleta: '+ue+'.';
   app.innerHTML=`<div class="anos">${ANOS.map(a=>`<button data-ano="${a}" class="${a==ANO?'on':''}">${a}${a=='2026'?' (parcial)':''}</button>`).join('')}</div>
   <h1>Para onde foi o dinheiro da Prefeitura em ${ANO}${parcial()}</h1>
-  <p class="lead">Cada real pago pela Prefeitura de Indaial e seus fundos, somado a partir dos ${I.n.toLocaleString('pt-BR')} empenhos publicados no Portal da Transparência. <b>Clique em qualquer item para ver os pagamentos um a um.</b></p>${ate(ATE.emp())}
-  <div class="kpis"><div class="kpi"><span class="lab">Total pago${parcial()}</span><span class="n">${mi(I.tot)}</span><span class="exp">${I.n.toLocaleString('pt-BR')} empenhos para ${I.credores.toLocaleString('pt-BR')} credores</span>${SRC.emp()}</div>
-  <div class="kpi hot"><span class="lab">Pago em dívida${seloAuto(AUTO_CAT)}</span><span class="n">${mi(dv)}</span><span class="exp">Juros e amortização de empréstimos. Em 2021 eram ${mi(DIV['2021'])} (Tesouro Nacional).</span>${SRC.emp()}</div>
-  <div class="kpi"><span class="lab">Eventos e festas${seloAuto(AUTO_EVT)}</span><span class="n">${mi(evt)}</span><span class="exp">FIMI, Torneio de Verão, Natal, Festa do Colono, Réveillon e Páscoa</span>${SRC.emp()}</div></div>
+  <p class="lead">Cada real pago pela Prefeitura de Indaial e seus fundos, somado a partir dos ${I.n.toLocaleString('pt-BR')} empenhos publicados no Portal da Transparência. <b>Clique em qualquer item para ver os pagamentos um a um.</b></p>${meta(ATE.emp(),SRC.emp())}
+  <div class="kpis"><div class="kpi"><span class="lab">Total pago${parcial()}</span><span class="n">${mi(I.tot)}</span><span class="exp">${I.n.toLocaleString('pt-BR')} empenhos para ${I.credores.toLocaleString('pt-BR')} credores</span></div>
+  <div class="kpi hot"><span class="lab">Pago em dívida${seloAuto(AUTO_CAT)}</span><span class="n">${mi(dv)}</span><span class="exp">Juros e amortização de empréstimos. Em 2021 eram ${mi(DIV['2021'])} (Tesouro Nacional).</span></div>
+  <div class="kpi"><span class="lab">Eventos e festas${seloAuto(AUTO_EVT)}</span><span class="n">${mi(evt)}</span><span class="exp">FIMI, Torneio de Verão, Natal, Festa do Colono, Réveillon e Páscoa</span></div></div>
   <div class="cps">${cards.map(([id,a,b,c])=>`<a class="cp" href="#${esc(id)}"><span class="cpn">${a}</span><span class="cpl">${esc(b)}</span><p>${esc(c)}</p><span class="go">Ver os pagamentos ›</span></a>`).join('')}</div>
-  <section class="card"><h2>Onde foi cada real${seloAuto(AUTO_CAT)}</h2><p class="sub">Total pago${parcial()} por tipo de gasto. Clique numa fatia para abrir.</p>${pizzaGastos()}<a class="btn" href="#todas">Ver tudo o que foi gasto, item por item ›</a>${SRC.emp()}${ate(ATE.emp())}</section>
-  <section class="card"><h2>A conta da dívida</h2><p class="sub">Juros e amortização pagos a cada ano, em milhões de reais (Tesouro Nacional).</p><div class="chart">${Object.entries(DIV).map(([a,v])=>`<div class="col"><div class="cv">${miC(v)}</div><div class="cb" style="height:${(100*v/mxd).toFixed(0)}%"></div><div class="cy">${esc(a)}</div></div>`).join('')}</div>${src(URL_SIC,'fonte: SICONFI/Tesouro Nacional',null)}${ate(Object.keys(DIV).sort().pop()+' (ano completo)')}</section>
+  <section class="card"><h2>Onde foi cada real${seloAuto(AUTO_CAT)}</h2><p class="sub">Total pago${parcial()} por tipo de gasto. Clique numa fatia para abrir.</p>${pizzaGastos()}<a class="btn" href="#todas">Ver tudo o que foi gasto, item por item ›</a>${meta(ATE.emp(),SRC.emp())}</section>
+  <section class="card"><h2>A conta da dívida</h2><p class="sub">Juros e amortização pagos a cada ano, em milhões de reais (Tesouro Nacional).</p><div class="chart">${Object.entries(DIV).map(([a,v])=>`<div class="col"><div class="cv">${miC(v)}</div><div class="cb" style="height:${(100*v/mxd).toFixed(0)}%"></div><div class="cy">${esc(a)}</div></div>`).join('')}</div>${meta(Object.keys(DIV).sort().pop()+' (ano completo)',src(URL_SIC,'SICONFI/Tesouro Nacional',null))}</section>
   ${pes}
   ${vin}
-  <section class="card"><h2>Eventos${seloAuto(AUTO_EVT)}</h2><p class="sub">Tudo o que foi pago para cada evento: shows, estrutura, som, decoração, premiação. Os pagamentos são ligados a cada evento pelo texto do empenho.</p><table><tbody>${I.e.filter(e=>e[2]>0).map(e=>`<tr class="cl" data-go="${esc(e[0])}"><td><b>${esc(e[1])}</b><span class="em">${e[3]} pagamentos${e[4]?' · maior credor: '+esc(e[4][0])+', '+fm(e[4][1]):''}</span></td><td class="num">${fm(e[2])} ›</td></tr>`).join('')}</tbody></table>${SRC.emp()}${ate(ATE.emp())}</section>
-  ${I.sl?`<section class="card"><h2>Sem licitação</h2><p class="sub">Contratações sem disputa entre empresas, publicadas no Portal Nacional de Contratações Públicas (PNCP). Valor homologado ou, quando ainda não houver, o estimado.</p>${SRC.sl()}${ate(ATE.sl())}
+  <section class="card"><h2>Eventos${seloAuto(AUTO_EVT)}</h2><p class="sub">Tudo o que foi pago para cada evento: shows, estrutura, som, decoração, premiação. Os pagamentos são ligados a cada evento pelo texto do empenho.</p><table><tbody>${I.e.filter(e=>e[2]>0).map(e=>`<tr class="cl" data-go="${esc(e[0])}"><td><b>${esc(e[1])}</b><span class="em">${e[3]} pagamentos${e[4]?' · maior credor: '+esc(e[4][0])+', '+fm(e[4][1]):''}</span></td><td class="num">${fm(e[2])} ›</td></tr>`).join('')}</tbody></table>${meta(ATE.emp(),SRC.emp())}</section>
+  ${I.sl?`<section class="card"><h2>Sem licitação</h2><p class="sub">Contratações sem disputa entre empresas, publicadas no Portal Nacional de Contratações Públicas (PNCP). Valor homologado ou, quando ainda não houver, o estimado.</p>${meta(ATE.sl(),SRC.sl())}
   <div class="kpis"><a class="kpi hot" href="#sl-emerg"><span class="lab">Emergenciais (art. 75, VIII)</span><span class="n">${fm(I.sl.emerg[1])}</span><span class="exp">${I.sl.emerg[0]} contratações sem licitação por emergência</span><span class="go">Ver quais ›</span></a>
   <a class="kpi" href="#sl-disp"><span class="lab">Dispensas (todas)</span><span class="n">${fm(I.sl.disp[1])}</span><span class="exp">${I.sl.disp[0]} contratações</span><span class="go">Ver quais ›</span></a>
   <a class="kpi" href="#sl-inex"><span class="lab">Inexigibilidades</span><span class="n">${fm(I.sl.inex[1])}</span><span class="exp">${I.sl.inex[0]} contratações. Quando só existe um fornecedor possível.</span><span class="go">Ver quais ›</span></a></div>
   </section>`:''}
-  <section class="card"><h2>Quem mais recebeu</h2><p class="sub">As 10 empresas e entidades privadas que mais receberam (sem órgãos públicos). Clique para ver os pagamentos.</p><table><thead><tr><th class="hm">#</th><th>Credor</th><th class="num hm">Pagamentos</th><th class="num">Total</th></tr></thead><tbody>${I.f.slice(0,10).map((f,i)=>`<tr class="cl" data-go="${esc(f[0])}"><td class="hm">${i+1}</td><td>${esc(f[1])}</td><td class="num hm">${f[3]}</td><td class="num">${fm(f[2])} ›</td></tr>`).join('')}</tbody></table>${SRC.emp()}${ate(ATE.emp())}</section>
+  <section class="card"><h2>Quem mais recebeu</h2><p class="sub">As 10 empresas e entidades privadas que mais receberam (sem órgãos públicos). Clique para ver os pagamentos.</p><table><thead><tr><th class="hm">#</th><th>Credor</th><th class="num hm">Pagamentos</th><th class="num">Total</th></tr></thead><tbody>${I.f.slice(0,10).map((f,i)=>`<tr class="cl" data-go="${esc(f[0])}"><td class="hm">${i+1}</td><td>${esc(f[1])}</td><td class="num hm">${f[3]}</td><td class="num">${fm(f[2])} ›</td></tr>`).join('')}</tbody></table>${meta(ATE.emp(),SRC.emp())}</section>
   
   ${vzc}`;
   app.querySelectorAll('[data-ano]').forEach(b=>b.addEventListener('click',async()=>{ANO=b.dataset.ano;I=await idx(ANO);pilha.length=0;render('inicio')}));
@@ -191,7 +194,7 @@ async function inicio(){
 }
 function grupo(id){
   const g=I.g.find(x=>x[0]==id), cs=I.c.filter(c=>c[5]==g[1]);
-  app.innerHTML=`<a class="back" href="#voltar">‹ Voltar</a><p><span class="tag">Tipo de gasto · ${ANO}${parcial()}</span></p><h1>${esc(g[1])}${seloAuto(AUTO_CAT)}</h1><div class="kpis"><div class="kpi hot"><span class="lab">Total pago em ${ANO}${parcial()}</span><span class="n">${mi(g[2])}</span><span class="exp">${(100*g[2]/I.tot).toFixed(1).replace('.',',')}% de tudo o que a Prefeitura pagou ${delta(g[1],g[2])}</span>${SRC.emp()}</div></div>${ate(ATE.emp())}
+  app.innerHTML=`<a class="back" href="#voltar">‹ Voltar</a><p><span class="tag">Tipo de gasto · ${ANO}${parcial()}</span></p><h1>${esc(g[1])}${seloAuto(AUTO_CAT)}</h1><div class="kpis"><div class="kpi hot"><span class="lab">Total pago em ${ANO}${parcial()}</span><span class="n">${mi(g[2])}</span><span class="exp">${(100*g[2]/I.tot).toFixed(1).replace('.',',')}% de tudo o que a Prefeitura pagou ${delta(g[1],g[2])}</span></div></div>${meta(ATE.emp(),SRC.emp())}
   <section class="card"><h2>O que compõe esse total</h2><p class="sub">Clique em uma categoria para ver cada pagamento.</p>${bars(cs.map(c=>[c[0],c[1],c[2]]),cs[0]?cs[0][2]:1)}</section>`;
 }
 async function det(id){
@@ -199,8 +202,8 @@ async function det(id){
   const sk=ANO+'/s'+([...id].reduce((s,c)=>s+c.charCodeAt(0),0)%10), sh_=cache[sk]||(cache[sk]=await (await fetch('dd/'+sk+'.json')).json()), d=sh_[id];
   const mxm=Math.max(...d.mes,1), yy=ANO.slice(2);
   app.innerHTML=`<a class="back" href="#voltar">‹ Voltar</a><p><span class="tag">${esc(d.tipo)} · ${ANO}${parcial()}</span></p><h1>${esc(d.t)}</h1>
-  <div class="kpis"><div class="kpi hot"><span class="lab">Total pago em ${ANO}${parcial()}</span><span class="n">${fm(d.tot)}</span><span class="exp">${d.n} empenhos${d.tipo==='Evento'?seloAuto(AUTO_EVT):''}</span>${SRC.emp()}</div>
-  ${d.pf_n?`<div class="kpi"><span class="lab">Pagos a pessoas físicas</span><span class="n">${fm(d.pf_v)}</span><span class="exp">${d.pf_n} pagamentos. Os nomes não são exibidos.</span></div>`:''}</div>
+  <div class="kpis"><div class="kpi hot"><span class="lab">Total pago em ${ANO}${parcial()}</span><span class="n">${fm(d.tot)}</span><span class="exp">${d.n} empenhos${d.tipo==='Evento'?seloAuto(AUTO_EVT):''}</span></div>
+  ${d.pf_n?`<div class="kpi"><span class="lab">Pagos a pessoas físicas</span><span class="n">${fm(d.pf_v)}</span><span class="exp">${d.pf_n} pagamentos. Os nomes não são exibidos.</span></div>`:''}</div>${meta(ATE.emp(),SRC.emp())}
   <section class="card"><h2>Mês a mês</h2><div class="mes">${d.mes.map((v,i)=>`<div title="${fm(v)}"><i style="height:${(100*v/mxm).toFixed(0)}%"></i><span>${MES[i]}</span></div>`).join('')}</div></section>
   ${d.cred.length>1?`<section class="card"><h2>Quem recebeu</h2><table><tbody>${d.cred.map(c=>{const f=I.f.find(x=>x[1]==c[0]);return `<tr ${f?`class="cl" data-go="${esc(f[0])}"`:''}><td>${esc(c[0])}</td><td class="num">${fm(c[1])}${f?' ›':''}</td></tr>`}).join('')}</tbody></table></section>`:''}
   ${d.cats?`<section class="card"><h2>Em que foi pago</h2><table><tbody>${d.cats.map(c=>`<tr class="cl" data-go="${esc(c[0])}"><td>${esc(c[1])}</td><td class="num">${fm(c[2])} ›</td></tr>`).join('')}</tbody></table></section>`:''}

@@ -39,7 +39,7 @@ def link(u, rot, extra=' rel="nofollow"'):
     return f'<a href="{esc(u.strip())}"{extra}>{esc(rot)}</a>' if url_ok(u) else esc(rot)
 
 
-# Mesma política das páginas principais; a página do vereador não tem script executável (só JSON-LD).
+# Mesma política das páginas principais; o único script executável é o /rastro.js (botão "fonte" e selos).
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; "
        "img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; "
        "frame-src 'none'")
@@ -73,7 +73,36 @@ def coleta(mapa, sem):
 
 
 def fonte(url, mapa, sem, rot="fonte"):
-    return f'<span class="mut">{link(url, rot)} · {esc(coleta(mapa, sem))}</span>'
+    return f'<span class="src">{link(url, rot)} · {esc(coleta(mapa, sem))}</span>'
+
+
+def fx(*linhas):
+    """Um só botão "fonte" por bloco; ao clicar, mostra as fontes do bloco (sem repetir) e a data da coleta."""
+    u = list(dict.fromkeys(x for x in linhas if x))
+    if not u:
+        return ""
+    return ('<span class="fx"><button type="button" class="fx-b" aria-expanded="false">fonte</button>'
+            f'<span class="fx-p" role="group" aria-label="Fonte e data da coleta" hidden>{"".join(u)}</span></span>')
+
+
+def meta(ate, *linhas):
+    """Linha discreta do bloco: "dados até ..." + botão "fonte"."""
+    a = f'<span class="ate">dados até {esc(ate)}</span>' if ate else ""
+    f = fx(*linhas)
+    return f'<span class="meta">{a}{f}</span>' if a or f else ""
+
+
+def selo(cls, ic, nome, texto):
+    t = esc(f"{nome}: {texto}")
+    return f'<button type="button" class="selo {cls}" data-tip="{t}" aria-label="{t}">{ic}</button>'
+
+
+SELO_EST = selo("est", "≈", "Estimado", "calculado pelo site, não publicado pela Câmara: 20% sobre os salários "
+                "(Lei 8.212/1991, art. 22, I). Não inclui RAT/FAP.")
+AUTO_PAINEL = selo("auto", "A", "Classificação automática", "em sessão sem ata publicada, a presença é inferida pelo voto "
+                   "no painel eletrônico: quem votou conta como presente.")
+AUTO_EXEC = selo("auto", "A", "Classificação automática", 'votação em que a autoria registrada no painel cita "Executivo" '
+                 'ou "Prefeito". Pode errar.')
 
 
 def pagina(v, d):
@@ -85,12 +114,13 @@ def pagina(v, d):
     sess = sorted(d.get("sessoes") or [], key=lambda s: s["data"])
     n_painel = sum(1 for s in sess if s.get("base") == "painel")
     ate_vot = dt(sess[-1]["data"]) if sess else "–"
-    f_folha = fonte(fo.get("url", ""), fo.get("coletado_em") or {"x": None}, sem, "fonte: folha da Câmara")
-    f_mes = fonte(fo.get("url", ""), {ult: (fo.get("coletado_em") or {}).get(ult)}, sem, "fonte: folha da Câmara")
+    f_folha = fonte(fo.get("url", ""), fo.get("coletado_em") or {"x": None}, sem, "Folha da Câmara (Portal da Transparência)")
+    f_mes = fonte(fo.get("url", ""), {ult: (fo.get("coletado_em") or {}).get(ult)}, sem,
+                  "Folha da Câmara, último mês (Portal da Transparência)")
     anos = sorted((d["camara"].get("diarias") or {}).keys())
-    f_diar = fonte(di.get("url", ""), {a: (di.get("coletado_em") or {}).get(a) for a in anos} or {"x": None}, sem, "fonte: diárias")
+    f_diar = fonte(di.get("url", ""), {a: (di.get("coletado_em") or {}).get(a) for a in anos} or {"x": None}, sem, "Diárias (Portal da Transparência)")
     f_vot = fonte(sess[-1].get("painel_url") if sess else "", {s["data"]: s.get("painel_coletado_em") for s in sess} or {"x": None},
-                  sem, "fonte: painel de votação (última sessão)")
+                  sem, "Painel de votação de cada sessão (link: a última)")
     url = f"{URL}/vereador/{slug}/"
     man, mes = v["custo"]["mandato"], v["custo"]["mesAtual"]
     p, vt, pr = v["presenca"], v["votos"], v["props"]
@@ -136,6 +166,7 @@ def pagina(v, d):
 <meta property="og:image:alt" content="Quem paga, Indaial? Quanto custa cada vereador">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#b3121f">
+<link rel="stylesheet" href="../../rastro.css">
 {jsonld(ld)}
 <style>
 body{{margin:0;background:#f2f1ed;color:#15171c;font:16px/1.55 "IBM Plex Sans","Segoe UI",Roboto,sans-serif}}
@@ -159,16 +190,16 @@ ul{{padding-left:20px}}
 <p class="mut">{esc(cargo(v))} · {esc(v['partido'])} · {v['votosEleicao']} votos em 2024 (<a href="{TRE_SC}" rel="nofollow">fonte: TRE-SC</a>) · {link(v.get('perfil'), 'perfil oficial na Câmara')}</p>
 
 <div class="card">
-<div class="mut">Custo total no mandato ({esc(d['periodoFolha'])}), incluindo o INSS estimado</div>
+<div class="mut">Custo total no mandato ({esc(d['periodoFolha'])}), com o INSS estimado{SELO_EST}</div>
 <div class="big">{brl(man['total'])}</div>
+<div class="mut">Sem o INSS estimado: <b>{brl(man['total'] - man['patronal'])}</b></div>
 <ul>
 <li>Salário do vereador: {brl(man['subsidio'])}</li>
 <li>Salários de assessores: {brl(man['assessores'])}</li>
 <li>Diárias: {brl(man['diarias'])}</li>
-<li>Total sem a estimativa: {brl(man['total'] - man['patronal'])}</li>
-<li>INSS pago pela Câmara [estimado: 20% sobre os salários, Lei 8.212/1991, art. 22, I]: {brl(man['patronal'])}</li>
+<li>INSS pago pela Câmara (estimado, 20% sobre os salários): {brl(man['patronal'])}</li>
 </ul>
-<p>{f_folha}<br>{f_diar}<br><span class="mut">dados até {esc(d['ultimoMes'])} (folha)</span></p>
+{meta(f"{d['ultimoMes']} (folha)", f_folha, f_diar)}
 </div>
 
 <h2>Quanto custa em {esc(d['ultimoMes'])}</h2>
@@ -176,29 +207,30 @@ ul{{padding-left:20px}}
 <p>Salário do vereador: <b>{brl(mes['subsidio'])}</b></p>
 <ul>{ass}</ul>
 <p>Total do gabinete no mês: <b>{brl(mes['total'])}</b></p>
-<p>{f_mes}</p>
+{meta(f"{d['ultimoMes']} (folha)", f_mes)}
 </div>
 
 <h2>Presença</h2>
 <div class="card">
 <p>Presente em <b>{p['pres']}</b> de {sessoes} sessões. Faltas registradas em ata: {p['just'] + p['semJust']}. Licenças: {p['licenca']}. {f"Sessões sem ata publicada e sem voto (fora da conta até a Câmara publicar a ata): {p['semAta']}." if p['semAta'] else ""}</p>
-{f'<p class="mut">[classificação automática] Em {n_painel} sessões sem ata publicada, a presença foi inferida pelo voto no painel eletrônico.</p>' if n_painel else ""}
-<p>{f_vot}<br><span class="mut">dados até {ate_vot} (última sessão lida)</span></p>
+{f'<p class="mut">Em {n_painel} sessões sem ata publicada, a presença foi inferida pelo voto no painel eletrônico.{AUTO_PAINEL}</p>' if n_painel else ""}
+{meta(f"{ate_vot} (última sessão lida)", f_vot)}
 </div>
 
 <h2>Como vota</h2>
 <div class="card">
-<ul><li>A favor: <b>{vt['fav']}</b></li><li>Contra: <b>{vt['con']}</b> (contra projetos da Prefeitura: {vt['conExec']} [classificação automática: autoria que cita Executivo ou Prefeito])</li>{f"<li>Abstenções: {vt['abs']}</li>" if vt['abs'] else ""}<li>Sem voto registrado: {vt['nr']}</li>{f"<li>Presidindo a sessão (não vota): {vt['pres']}</li>" if vt['pres'] else ""}</ul>
-<p>{f_vot}</p>
+<ul><li>A favor: <b>{vt['fav']}</b></li><li>Contra: <b>{vt['con']}</b> (contra projetos da Prefeitura: {vt['conExec']}{AUTO_EXEC})</li>{f"<li>Abstenções: {vt['abs']}</li>" if vt['abs'] else ""}<li>Sem voto registrado: {vt['nr']}</li>{f"<li>Presidindo a sessão (não vota): {vt['pres']}</li>" if vt['pres'] else ""}</ul>
+{meta(f"{ate_vot} (última sessão lida)", f_vot)}
 </div>
 
 <h2>O que propõe</h2>
 <div class="card"><ul>{lp}</ul>
-<p>{fonte((F.get('proposicoes') or {}).get('url', ''), {'p': (F.get('proposicoes') or {}).get('coletado_em')}, sem, 'fonte: dados abertos da Câmara')}</p></div>
+{meta('', fonte((F.get('proposicoes') or {}).get('url', ''), {'p': (F.get('proposicoes') or {}).get('coletado_em')}, sem, 'Proposições (dados abertos da Câmara)'))}</div>
 
 <p><a class="btn" href="/#v-{esc(slug)}">Ver a página completa, com gráficos e cada votação</a></p>
 <p class="mut">Última execução da coleta: {esc(d['atualizado'])}. Fontes: Portal da Transparência da Câmara de Indaial, API de dados abertos, relatórios do painel de votação e atas oficiais. O site não dá nota nem apoia partido. Encontrou um erro? <a href="/#sobre">Veja como pedir correção</a>.</p>
 </div>
+<script src="../../rastro.js"></script>
 </body>
 </html>
 """

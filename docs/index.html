@@ -81,13 +81,18 @@ h3{font-family:var(--display);font-weight:700;font-size:17px;margin:0}
 .avatar.big{width:72px;height:72px;font-size:26px;border-radius:18px}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
 .vcard{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
-.vcard:hover{transform:translateY(-2px);border-color:var(--ink)}
-.vhead{display:flex;gap:12px;align-items:center;min-width:0}
-.vname{font-weight:600;line-height:1.2}
-.vmeta{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.vcard:hover,.vcard:focus-within{transform:translateY(-2px);border-color:var(--ink)}
+.vcard{position:relative;color:var(--ink)}
+.vcard .vname{display:block;color:var(--ink);text-decoration:none}.vcard .vname::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.vcard .vname:focus-visible{outline:none}.vcard:has(.vname:focus-visible){outline:2px solid var(--accent);outline-offset:2px}.vcard .selo{z-index:1}
 .vstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .vstats div{background:var(--paper);border-radius:10px;padding:8px;font-size:11px;color:var(--muted);line-height:1.2}
 .vstats b{display:block;font-family:var(--mono);font-size:14px;color:var(--ink);font-weight:600;margin-bottom:2px}
+.vstats small{display:block;margin-top:3px;font-size:10px;color:var(--muted)}
+.vstats .selo{margin-left:3px;width:14px;height:14px}
+.vhead{display:flex;gap:12px;align-items:center;min-width:0}
+.vname{font-weight:600;line-height:1.2}
+.vmeta{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .rank-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .rank-tabs button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .rank-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -238,13 +243,9 @@ nav.tabs a[aria-current="page"]{border-color:var(--ink)}
 @media(max-width:640px){.hb a{grid-template-columns:96px 1fr 84px;gap:8px;font-size:13px}.hb b{font-size:11px}}
 .vzc{display:flex;align-items:flex-end;gap:10px;height:200px;padding-top:22px}.vzc div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.vzc i{display:block;width:100%;max-width:70px;border-radius:7px 7px 0 0;background:var(--accent)}.vzc i.g{background:#6c717b}.vzc s{text-decoration:none;font:600 11px var(--mono);margin-bottom:5px;white-space:nowrap}.vzc u{text-decoration:none;font:600 12px var(--mono);color:var(--muted);margin-top:6px}
 .qp-info{display:flex;gap:8px;flex-wrap:wrap;width:100%}.qp-info a{font:700 13px var(--display);text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--surface2);white-space:nowrap}.qp-info a:hover{border-color:var(--accent)}.qp-info a.qp-pay{background:var(--accent);border-color:var(--accent);color:#0f1013}.qp-info a.qp-pay:hover{filter:brightness(1.1)}
-/* rastreabilidade: fonte, data da coleta, "dados até" e selos */
-.src{display:block;font:11px/1.4 var(--mono);color:var(--muted);margin-top:2px}.src a{color:var(--muted)}.src a:hover{color:var(--ink)}
-.ate{display:block;font:12px var(--mono);color:var(--muted);margin-top:2px}
-.selo{display:inline-block;font:600 10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:0 6px;border-radius:4px;border:1px solid var(--warn);color:var(--warn);vertical-align:middle;margin-left:6px;white-space:nowrap;cursor:help}
-.selo.auto{border-color:var(--grey);color:var(--muted)}
 .rrow .val small{display:block;font-size:11px;color:var(--muted)}
 </style>
+<link rel="stylesheet" href="rastro.css">
 <script src="apoio.js"></script>
 </head>
 <body>
@@ -269,6 +270,7 @@ nav.tabs a[aria-current="page"]{border-color:var(--ink)}
 <footer class="wrap">
   Fontes: <a href="https://www.camaraindaial.sc.gov.br/dadosabertos">API de dados abertos da Câmara de Indaial</a>, relatórios do painel eletrônico de votação, atas publicadas no site da Câmara e <a href="https://portalcamaraindaial.atende.net/transparencia/">Portal da Transparência da Câmara</a>. Projeto independente, sem vínculo partidário e sem opinião: só números com fonte. <a href="#sobre">Quem faz e como corrigir um erro</a>. <a href="#quem-paga">Quem paga o Quem paga?</a> <span id="ultexec"></span>
 </footer>
+<script src="rastro.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

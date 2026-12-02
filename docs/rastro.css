@@ -1,0 +1,27 @@
+/* Rastreabilidade discreta: uma linha pequena por bloco ("dados até" + botão "fonte") e selos em ícone.
+   Usado pela Câmara, pela Prefeitura e pelas páginas de vereador (estas sem as variáveis: valem os padrões). */
+.meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:10px;font:12px/1.5 var(--body,inherit);color:var(--muted,#61656e)}
+.card .meta,.callout .meta{justify-content:flex-end;text-align:right}
+.sec-head .meta{margin-top:4px}
+.meta .ate{display:inline;font:inherit;color:inherit;margin:0}
+.meta .ate+.fx::before{content:"·";margin-right:8px}
+
+.fx-b{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.fx-b:hover,.fx-b[aria-expanded="true"]{color:var(--ink,#15171c)}
+.fx-p{position:fixed;z-index:60;width:max-content;max-width:min(360px,calc(100vw - 16px));background:var(--surface2,#fff);color:var(--ink,#15171c);border:1px solid var(--line,#e1dfd9);border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:12px/1.5 var(--body,inherit);text-align:left}
+.fx-p[hidden]{display:none}
+.fx-p .src{display:block;margin:0;font:inherit;color:var(--muted,#61656e)}
+.fx-p .src+.src{margin-top:6px}
+.fx-p a{color:var(--ink,#15171c)}
+
+/* links próprios de uma linha de tabela (painel, proposição, pauta): pequenos, sem data repetida */
+.src{display:block;font:11px/1.4 var(--body,inherit);color:var(--muted,#61656e);margin-top:2px}
+.src a{color:var(--muted,#61656e)}.src a:hover{color:var(--ink,#15171c)}
+
+.selo{appearance:none;-webkit-appearance:none;position:relative;display:inline-grid;place-items:center;width:16px;height:16px;padding:0;margin:0 0 0 6px;border-radius:50%;border:1px solid var(--grey,#8a8d94);background:none;color:var(--muted,#61656e);font:600 10px/1 var(--body,inherit);text-transform:none;letter-spacing:0;vertical-align:middle;cursor:help}
+.selo::after{content:"";position:absolute;inset:-8px}
+.selo.est{border-color:var(--warn,#a5630b);color:var(--warn,#a5630b);font-size:12px}
+.fx-b:focus-visible,.selo:focus-visible{outline:2px solid var(--accent,#b3121f);outline-offset:2px}
+#qp-tip{position:fixed;z-index:70;max-width:min(300px,calc(100vw - 16px));background:var(--ink,#15171c);color:var(--paper,#fff);padding:8px 10px;border-radius:8px;font:12px/1.45 var(--body,inherit);box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:none}
+#qp-tip[hidden]{display:none}
+.selo.info{font:italic 700 11px/1 Georgia,"Times New Roman",serif}

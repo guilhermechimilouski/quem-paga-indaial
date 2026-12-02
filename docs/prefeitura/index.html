@@ -83,11 +83,8 @@ a.kpi{display:block;text-decoration:none;color:var(--ink);transition:border-colo
 @media(max-width:640px){.hb a{grid-template-columns:96px 1fr 84px;gap:8px;font-size:13px}.hb b{font-size:11px}}
 details.sf summary{cursor:pointer;list-style:none}details.sf summary::-webkit-details-marker{display:none}details.sf .subs{padding:4px 0 10px 18px;font-size:13px;color:var(--muted)}details.sf .subs div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
 .qp-info{display:flex;gap:8px;flex-wrap:wrap;width:100%}.qp-info a{font:700 13px var(--display);text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--surface2);white-space:nowrap}.qp-info a:hover{border-color:var(--accent)}.qp-info a.qp-pay{background:var(--accent);border-color:var(--accent);color:#0f1013}.qp-info a.qp-pay:hover{filter:brightness(1.1)}
-.src{display:block;font:11px/1.4 var(--mono);color:var(--muted);margin-top:4px}.src a{color:var(--muted)}.src a:hover{color:var(--ink)}
-.ate{display:block;font:12px var(--mono);color:var(--muted);margin-top:2px}
-.selo{display:inline-block;font:600 10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:0 6px;border-radius:4px;border:1px solid var(--grey);color:var(--muted);vertical-align:middle;margin-left:6px;white-space:nowrap;cursor:help}
 .metodo{margin-top:28px}.metodo ul{padding-left:20px;line-height:1.6}.metodo li{margin:0 0 8px}
-</style><script src="../apoio.js"></script>
+</style><link rel="stylesheet" href="../rastro.css"><script src="../apoio.js"></script>
 </head><body>
 <header class="qp-top"><div class="qp-bar"><a class="logo" href="/">Quem paga, <span>Indaial?</span></a>
 <nav class="qp-switch" aria-label="Escolha o que ver"><a class="" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10m4 11V10m6 11V10m4 11V10M2 10h20L12 3 2 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><b>Câmara</b><small>Vereadores</small></span></a><a class="on" href="/prefeitura/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V8l6-4 6 4v13M10 21v-5h4v5M9 11h.01M15 11h.01M12 1v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Prefeitura</b><small>Gastos</small></span></a></nav></div>
@@ -101,12 +98,12 @@ details.sf summary{cursor:pointer;list-style:none}details.sf summary::-webkit-de
 <li><b>Folha e limite da LRF:</b> Relatório de Gestão Fiscal (Anexo 1) enviado pela Prefeitura ao Tesouro Nacional (SICONFI): despesa com pessoal dos últimos 12 meses, em % da receita corrente líquida. Limite de alerta 48,6% e limite máximo 54%.</li>
 <li><b>Servidores por vínculo:</b> Relação de Funcionários do Portal da Transparência, mês a mês. O site publica só totais por vínculo, cargo e secretaria, sem nomes e sem salários individuais.</li>
 <li><b>Dívida e comparação com vizinhos:</b> relatórios fiscais publicados no Tesouro Nacional (SICONFI), com os mesmos critérios para todas as cidades.</li>
-<li><b>Classificação automática:</b> os tipos de gasto (Saúde, Dívida etc.) juntam as categorias de despesa do portal por palavras-chave, e o gasto por evento (FIMI, Natal, Festa do Colono…) é montado pelo site a partir do texto de cada empenho. Os dois levam o selo "classificação automática" e podem ter algum pagamento a mais ou a menos.</li>
+<li><b>Classificação automática:</b> os tipos de gasto (Saúde, Dívida etc.) juntam as categorias de despesa do portal por palavras-chave, e o gasto por evento (FIMI, Natal, Festa do Colono…) é montado pelo site a partir do texto de cada empenho. Os dois levam o ícone A ("classificação automática"; a explicação abre ao passar o mouse ou tocar) e podem ter algum pagamento a mais ou a menos.</li>
 <li><b>Cargos em comissão:</b> a Constituição Federal, art. 37, V, reserva os cargos em comissão às atribuições de direção, chefia e assessoramento. O site mostra quantos são e em que cargos estão; não avalia as atribuições de cada um.</li>
 </ul>
 <h3 style="margin:18px 0 8px">Como conferir</h3>
 <ul>
-<li>Cada bloco mostra a <b>fonte</b>, a data da coleta e até quando vão os dados. Onde a data não foi guardada, aparece "data de coleta não registrada (anterior a 02/12/2026)" ou, nos arquivos regerados todo dia que ainda não trazem a data, "data de coleta ainda não registrada neste arquivo".</li>
+<li>Cada bloco tem, no canto, até quando vão os dados e um botão <b>fonte</b>: ao clicar ou tocar, ele mostra o link da fonte e a data da coleta. Onde a data não foi guardada, aparece "data de coleta não registrada (anterior a 02/12/2026)" ou, nos arquivos regerados todo dia que ainda não trazem a data, "data de coleta ainda não registrada neste arquivo".</li>
 <li><b>Empenhos:</b> no Portal da Transparência, item Empenho Emitido, filtre o mesmo ano e procure o número do empenho mostrado em cada linha.</li>
 <li><b>Sem licitação:</b> cada contratação tem o link "ver no PNCP".</li>
 <li><b>Folha, dívida e vizinhos:</b> no SICONFI, abra o relatório (RGF ou RREO) do mesmo município e período.</li>
@@ -114,4 +111,4 @@ details.sf summary{cursor:pointer;list-style:none}details.sf summary::-webkit-de
 </ul>
 <p class="nota">Encontrou um erro? Veja <a href="/#sobre">como pedir correção</a>. Todo número aqui pode ser conferido na fonte.</p></section></section>
 <footer class="wrap">Fontes: Portal da Transparência da Prefeitura de Indaial (Empenhos Emitidos 2025, valores liquidados, incluindo fundos municipais e o instituto de previdência) e Tesouro Nacional/SICONFI. Pessoas físicas não são identificadas. Projeto independente, sem vínculo partidário e sem opinião: só números com fonte. <span id="ultexec"></span></footer>
-<script src="prefeitura.js"></script></body></html>
+<script src="../rastro.js"></script><script src="prefeitura.js"></script></body></html>
