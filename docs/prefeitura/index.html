@@ -100,7 +100,7 @@ details.sf summary{cursor:pointer;list-style:none}details.sf summary::-webkit-de
 <li><b>Folha e limite da LRF:</b> Relatório de Gestão Fiscal (Anexo 1) enviado pela Prefeitura ao Tesouro Nacional (SICONFI): despesa com pessoal dos últimos 12 meses, em % da receita corrente líquida. Limite de alerta 48,6% e limite máximo 54%.</li>
 <li><b>Servidores por vínculo:</b> Relação de Funcionários do Portal da Transparência, mês a mês. O site publica só totais por vínculo, cargo e secretaria, sem nomes e sem salários individuais.</li>
 <li><b>Dívida e comparação com vizinhos:</b> relatórios fiscais publicados no Tesouro Nacional (SICONFI), com os mesmos critérios para todas as cidades.</li>
-<li><b>Classificação automática:</b> o gasto por evento (FIMI, Natal, Festa do Colono…) é montado pelo site a partir do texto de cada empenho e leva o selo "classificação automática". Pode faltar ou sobrar algum pagamento.</li>
+<li><b>Classificação automática:</b> os tipos de gasto (Saúde, Dívida etc.) juntam as categorias de despesa do portal por palavras-chave, e o gasto por evento (FIMI, Natal, Festa do Colono…) é montado pelo site a partir do texto de cada empenho. Os dois levam o selo "classificação automática" e podem ter algum pagamento a mais ou a menos.</li>
 <li><b>Cargos em comissão:</b> a Constituição Federal, art. 37, V, reserva os cargos em comissão às atribuições de direção, chefia e assessoramento. O site mostra quantos são e em que cargos estão; não avalia as atribuições de cada um.</li>
 </ul>
 <h3 style="margin:18px 0 8px">Como conferir</h3>
@@ -135,6 +135,7 @@ const ate=t=>`<span class="ate">dados até ${t}</span>`;
 const SRC={emp:()=>src(URL_EMP,'fonte: Portal da Transparência (Empenho Emitido)',I.coletado_em,SEMDATA_ARQ), sl:()=>src(URL_PNCP,'fonte: PNCP',I.sl&&I.sl.coletado_em,SEMDATA_ARQ)};
 const ATE={emp:()=>I.ate?`${I.ate}/${ANO} (empenhos de ${ANO})`:`${ANO} (empenhos)`, sl:()=>I.sl&&I.sl.ate?`${MES[+I.sl.ate.slice(5,7)-1]}/${I.sl.ate.slice(0,4)} (PNCP)`:`${ANO} (PNCP; mês final não registrado)`};
 const AUTO_EVT='O site junta num evento os empenhos cujo texto cita o nome dele (ex.: FIMI, Natal em Indaial). Pode faltar ou sobrar algum pagamento.';
+const AUTO_CAT='O site agrupa as categorias de despesa do portal em tipos de gasto (Saúde, Dívida etc.) por palavras-chave. Pode haver erro de agrupamento.';
 const seloAuto=t=>`<span class="selo" title="${esc(t)}">classificação automática</span>`;
 const parcial=()=>ANO=='2026'?` (até ${I.ate})`:'';
 async function idx(a){if(!IX[a]){const[i,s]=await Promise.all([fetch('dd/'+a+'/index.json').then(r=>r.json()),fetch('dd/'+a+'/sl.json').then(r=>r.ok?r.json():null).catch(()=>null)]);if(s)i.sl=s;IX[a]=i}return IX[a]}
@@ -207,7 +208,7 @@ function pizzaGastos(){
 }
 function todas(){
   app.innerHTML=`<a class="back" href="#voltar">‹ Voltar</a><p><span class="tag">${ANO}${parcial()}</span></p><h1>Tudo o que a Prefeitura pagou em ${ANO}${parcial()}</h1>
-  <section class="card"><h2>Por tipo de gasto</h2><p class="sub">Clique para ver o que compõe cada um.</p>${bars(I.g,I.g[0][2],true)}${SRC.emp()}${ate(ATE.emp())}</section>
+  <section class="card"><h2>Por tipo de gasto${seloAuto(AUTO_CAT)}</h2><p class="sub">Clique para ver o que compõe cada um.</p>${bars(I.g,I.g[0][2],true)}${SRC.emp()}${ate(ATE.emp())}</section>
   <section class="card"><h2>Item por item</h2><p class="sub">As ${I.c.length} categorias de despesa. Busque por palavra: combustível, software, publicidade, diárias, flores...</p>
   <input id="busca" type="search" placeholder="Buscar categoria (ex.: expediente)"><table><thead><tr><th>Categoria</th><th class="num">Empenhos</th><th class="num">Total</th></tr></thead><tbody id="cat"></tbody></table></section>`;
   const q=document.getElementById('busca'),tb=document.getElementById('cat');
@@ -283,10 +284,10 @@ async function inicio(){
   <h1>Para onde foi o dinheiro da Prefeitura em ${ANO}${parcial()}</h1>
   <p class="lead">Cada real pago pela Prefeitura de Indaial e seus fundos, somado a partir dos ${I.n.toLocaleString('pt-BR')} empenhos publicados no Portal da Transparência. <b>Clique em qualquer item para ver os pagamentos um a um.</b></p>${ate(ATE.emp())}
   <div class="kpis"><div class="kpi"><span class="lab">Total pago${parcial()}</span><span class="n">${mi(I.tot)}</span><span class="exp">${I.n.toLocaleString('pt-BR')} empenhos para ${I.credores.toLocaleString('pt-BR')} credores</span>${SRC.emp()}</div>
-  <div class="kpi hot"><span class="lab">Pago em dívida</span><span class="n">${mi(dv)}</span><span class="exp">Juros e amortização de empréstimos. Em 2021 eram ${mi(DIV['2021'])} (Tesouro Nacional).</span>${SRC.emp()}</div>
+  <div class="kpi hot"><span class="lab">Pago em dívida${seloAuto(AUTO_CAT)}</span><span class="n">${mi(dv)}</span><span class="exp">Juros e amortização de empréstimos. Em 2021 eram ${mi(DIV['2021'])} (Tesouro Nacional).</span>${SRC.emp()}</div>
   <div class="kpi"><span class="lab">Eventos e festas${seloAuto(AUTO_EVT)}</span><span class="n">${mi(evt)}</span><span class="exp">FIMI, Torneio de Verão, Natal, Festa do Colono, Réveillon e Páscoa</span>${SRC.emp()}</div></div>
   <div class="cps">${cards.map(([id,a,b,c])=>`<a class="cp" href="#${id}"><span class="cpn">${a}</span><span class="cpl">${esc(b)}</span><p>${esc(c)}</p><span class="go">Ver os pagamentos ›</span></a>`).join('')}</div>
-  <section class="card"><h2>Onde foi cada real</h2><p class="sub">Total pago${parcial()} por tipo de gasto. Clique numa fatia para abrir.</p>${pizzaGastos()}<a class="btn" href="#todas">Ver tudo o que foi gasto, item por item ›</a>${SRC.emp()}${ate(ATE.emp())}</section>
+  <section class="card"><h2>Onde foi cada real${seloAuto(AUTO_CAT)}</h2><p class="sub">Total pago${parcial()} por tipo de gasto. Clique numa fatia para abrir.</p>${pizzaGastos()}<a class="btn" href="#todas">Ver tudo o que foi gasto, item por item ›</a>${SRC.emp()}${ate(ATE.emp())}</section>
   <section class="card"><h2>A conta da dívida</h2><p class="sub">Juros e amortização pagos a cada ano, em milhões de reais (Tesouro Nacional).</p><div class="chart">${Object.entries(DIV).map(([a,v])=>`<div class="col"><div class="cv">${miC(v)}</div><div class="cb" style="height:${(100*v/mxd).toFixed(0)}%"></div><div class="cy">${a}</div></div>`).join('')}</div>${src(URL_SIC,'fonte: SICONFI/Tesouro Nacional',null)}${ate(Object.keys(DIV).sort().pop()+' (ano completo)')}</section>
   ${pes}
   ${vin}
@@ -304,7 +305,7 @@ async function inicio(){
 }
 function grupo(id){
   const g=I.g.find(x=>x[0]==id), cs=I.c.filter(c=>c[5]==g[1]);
-  app.innerHTML=`<a class="back" href="#voltar">‹ Voltar</a><p><span class="tag">Tipo de gasto · ${ANO}${parcial()}</span></p><h1>${esc(g[1])}</h1><div class="kpis"><div class="kpi hot"><span class="lab">Total pago em ${ANO}${parcial()}</span><span class="n">${mi(g[2])}</span><span class="exp">${(100*g[2]/I.tot).toFixed(1).replace('.',',')}% de tudo o que a Prefeitura pagou ${delta(g[1],g[2])}</span>${SRC.emp()}</div></div>${ate(ATE.emp())}
+  app.innerHTML=`<a class="back" href="#voltar">‹ Voltar</a><p><span class="tag">Tipo de gasto · ${ANO}${parcial()}</span></p><h1>${esc(g[1])}${seloAuto(AUTO_CAT)}</h1><div class="kpis"><div class="kpi hot"><span class="lab">Total pago em ${ANO}${parcial()}</span><span class="n">${mi(g[2])}</span><span class="exp">${(100*g[2]/I.tot).toFixed(1).replace('.',',')}% de tudo o que a Prefeitura pagou ${delta(g[1],g[2])}</span>${SRC.emp()}</div></div>${ate(ATE.emp())}
   <section class="card"><h2>O que compõe esse total</h2><p class="sub">Clique em uma categoria para ver cada pagamento.</p>${bars(cs.map(c=>[c[0],c[1],c[2]]),cs[0]?cs[0][2]:1)}</section>`;
 }
 async function det(id){

@@ -293,8 +293,10 @@ function coleta(mapa){ // {referência: data ISO da coleta ou null}
   const a=dt(com[0]), b=dt(com[com.length-1]), txt=a===b?`coletado em ${a}`:`coletado entre ${a} e ${b}`;
   return com.length===e.length?txt:`${txt} (${com.length} de ${e.length}); demais: ${SEMDATA()}`;
 }
-const fonte=(url,mapa,rot='fonte')=>`<span class="src"><a href="${esc(url)}" target="_blank" rel="noopener">${rot}</a> · ${esc(coleta(mapa))}</span>`;
-const ate=t=>`<span class="ate">dados até ${t}</span>`;
+// data.json antigo (sem o bloco fontes): não mostra fonte nem coleta, em vez de afirmar uma data que não sabe.
+const TEMF=()=>!!(D&&D.fontes);
+const fonte=(url,mapa,rot='fonte')=>!TEMF()?'':`<span class="src"><a href="${esc(url)}" target="_blank" rel="noopener">${rot}</a> · ${esc(coleta(mapa))}</span>`;
+const ate=t=>{const s=String(t).split(' · ').filter(x=>x&&x!=='–').join(' · '); return s?`<span class="ate">dados até ${s}</span>`:''};
 const pick=(o,ks)=>Object.fromEntries(ks.map(k=>[k,(o||{})[k]??null]));
 const SESS=()=>(D.sessoes||[]).slice().sort((a,b)=>a.data.localeCompare(b.data));
 const ultSessao=()=>{const s=SESS(); return s.length?s[s.length-1]:null};
@@ -305,18 +307,18 @@ const FT={
   diarias:anos=>fonte((F().diarias||{}).url||PORTAL,pick((F().diarias||{}).coletado_em,anos)),
   despesas:()=>fonte((F().despesas||{}).url||PORTAL,{d:(F().despesas||{}).coletado_em||null}),
   votacoes:()=>{const u=ultSessao(); return fonte(u&&u.painel_url||'https://www.camaraindaial.sc.gov.br/',Object.fromEntries(SESS().map(s=>[s.data,s.painel_coletado_em||null])),'fonte (painel de votação de cada sessão; link: a última)')},
-  presenca:()=>{const u=ultSessao(); return `<span class="src"><a href="${esc(u&&(u.ata_url||u.painel_url)||'https://www.camaraindaial.sc.gov.br/')}" target="_blank" rel="noopener">fonte (atas; sem ata, o painel)</a> · ${esc(coleta(Object.fromEntries(SESS().map(s=>[s.data,(s.base==='ata'?s.ata_coletada_em:s.painel_coletado_em)||null]))))}</span>`},
+  presenca:()=>{const u=ultSessao(); if(!TEMF()) return ''; return `<span class="src"><a href="${esc(u&&(u.ata_url||u.painel_url)||'https://www.camaraindaial.sc.gov.br/')}" target="_blank" rel="noopener">fonte (atas; sem ata, o painel)</a> · ${esc(coleta(Object.fromEntries(SESS().map(s=>[s.data,(s.base==='ata'?s.ata_coletada_em:s.painel_coletado_em)||null]))))}</span>`},
   props:()=>fonte((F().proposicoes||{}).url||'https://www.camaraindaial.sc.gov.br/dadosabertos',{p:(F().proposicoes||{}).coletado_em||null})
 };
 const ATE={
   folha:()=>D.ultimoMes+' (folha)',
-  diarias:a=>{const c=((F().diarias||{}).coletado_em||{})[a]; return c?`${dt(c)} (exportação das diárias de ${a})`:`${a} (diárias, ${SEMDATA()})`},
+  diarias:a=>{const c=((F().diarias||{}).coletado_em||{})[a]; if(!TEMF()) return a+' (diárias)'; return c?`${dt(c)} (exportação das diárias de ${a})`:`${a} (diárias, ${SEMDATA()})`},
   despesas:()=>esc(C.despesas.periodo)+' (despesas)',
   votacoes:()=>{const u=ultSessao(); return u?dt(u.data)+' (última sessão lida)':'–'},
-  props:()=>{const c=(F().proposicoes||{}).coletado_em; return c?dt(c)+' (proposições)':'a última coleta das proposições ('+SEMDATA()+')'}
+  props:()=>{const c=(F().proposicoes||{}).coletado_em; if(!TEMF()) return '–'; return c?dt(c)+' (proposições)':'a última coleta das proposições ('+SEMDATA()+')'}
 };
 const lk=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
-const linksVot=d=>`<span class="src">${d.fonte_url?lk(d.fonte_url,'fonte: painel'):'fonte: painel (link não registrado)'}${d.proposicao_url?' · '+lk(d.proposicao_url,'proposição'):''} · ${esc(coleta({x:d.coletado_em||null}))}</span>`;
+const linksVot=d=>!TEMF()?'':`<span class="src">${d.fonte_url?lk(d.fonte_url,'fonte: painel'):'fonte: painel (link não registrado)'}${d.proposicao_url?' · '+lk(d.proposicao_url,'proposição'):''} · ${esc(coleta({x:d.coletado_em||null}))}</span>`;
 const nPainel=()=>SESS().filter(s=>s.base==='painel').length;
 const SELO_EST='<span class="selo" title="Calculado pelo site, não publicado pela Câmara: 20% sobre os salários (Lei 8.212/1991, art. 22, I). Não inclui RAT/FAP.">estimado</span>';
 const seloAuto=t=>`<span class="selo auto" title="${esc(t)}">classificação automática</span>`;
