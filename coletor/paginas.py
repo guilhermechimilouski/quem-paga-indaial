@@ -44,7 +44,7 @@ def pagina(v, d):
     url = f"{URL}/vereador/{slug}/"
     man, mes = v["custo"]["mandato"], v["custo"]["mesAtual"]
     p, vt, pr = v["presenca"], v["votos"], v["props"]
-    sessoes = p["pres"] + p["just"] + p["semJust"] + p["licenca"] + p["semAta"]
+    sessoes = p["pres"] + p["just"] + p["semJust"] + p["licenca"]
     titulo = f"Quanto ganha e quanto custa o vereador {nome} | Indaial"
     desc = (f"{nome} ({v['partido']}) custou {brl0(man['total'])} aos cofres de Indaial no mandato "
             f"({d['periodoFolha']}): salário, assessores, diárias e encargos. Veja presença, votos e pedidos, com fonte oficial.")
@@ -127,7 +127,7 @@ ul{{padding-left:20px}}
 
 <h2>Presença</h2>
 <div class="card">
-<p>Presente em <b>{p['pres']}</b> de {sessoes} sessões. Faltas registradas em ata: {p['just'] + p['semJust']}. Licenças: {p['licenca']}. Sessões ainda sem ata: {p['semAta']}.</p>
+<p>Presente em <b>{p['pres']}</b> de {sessoes} sessões. Faltas registradas em ata: {p['just'] + p['semJust']}. Licenças: {p['licenca']}. {f"Sessões sem ata publicada e sem voto (fora da conta até a Câmara publicar a ata): {p['semAta']}." if p['semAta'] else ""}</p>
 </div>
 
 <h2>Como vota</h2>

@@ -276,7 +276,7 @@ const tcase=s=>s.replace(/\b([a-zà-ú])([a-zà-ú]*)/g,(m,a,b)=>(['de','da','do
 const sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
 function delta(cur,prev,label){ if(!prev) return ''; const d=100*(cur-prev)/prev; const cls=Math.abs(d)<1?'flat':d>0?'up':'down'; return `<span class="delta ${cls}">${d>0?'▲':d<0?'▼':'•'} ${Math.abs(d).toLocaleString('pt-BR',{maximumFractionDigits:0})}% ${label}</span>`; }
 
-const presTot=p=>p.pres+p.just+p.licenca+p.semJust+p.semAta;
+const presTot=p=>p.pres+p.just+p.licenca+p.semJust;
 const presPct=v=>100*v.presenca.pres/presTot(v.presenca);
 const plTot=p=>(p.pl_substantivo||0)+(p.pl_rua||0)+(p.pl_homenagem||0);
 
@@ -417,7 +417,7 @@ function home(){
 function vereador(v){
   const vt=v.votos, pr=v.presenca, p=v.props, c=v.custo, m=c.mandato, pd=v.pedidos;
   const pt=presTot(pr);
-  const segs=[{l:'Presente',v:pr.pres,c:'var(--ok)'},{l:'Licença registrada em ata',v:pr.licenca,c:'var(--grey)'},{l:'Falta registrada em ata',v:pr.just+pr.semJust,c:'var(--warn)'},{l:'Sem voto, ata não publicada',v:pr.semAta,c:'var(--line)'}];
+  const segs=[{l:'Presente',v:pr.pres,c:'var(--ok)'},{l:'Licença registrada em ata',v:pr.licenca,c:'var(--grey)'},{l:'Falta registrada em ata',v:pr.just+pr.semJust,c:'var(--warn)'}];
   const ass=c.mesAtual.assessores.map(a=>`<div class="line"><span>${esc(a.cargo)}<small>${esc(tcase(a.nome.toLowerCase()))}</small></span><span class="v">${brl(a.bruto)}</span></div>`).join('');
   const contra=v.contra.map(i=>D.divididas[i]);
   const rep=(pd.selfTop||[]).map(([k,n])=>{const [t,r]=k.split('|'); return `<div class="line"><span>${esc(tcase(r))}<small>${esc(t)}</small></span><span class="v">${n}×</span></div>`}).join('');
@@ -431,7 +431,7 @@ function vereador(v){
   </section>
   <div class="kpis">
     <div class="kpi hot"><span class="lab">Custo no mandato</span><span class="n">${mil(m.total)}</span><span class="exp">Vereador + gabinete + diárias, de ${D.periodoFolha}.</span></div>
-    <div class="kpi"><span class="lab">Presença</span><span class="n">${pct(pr.pres,pt)}</span><span class="exp">${pr.pres} de ${pt} sessões.</span></div>
+    <div class="kpi"><span class="lab">Presença</span><span class="n">${pct(pr.pres,pt)}</span><span class="exp">${pr.pres} de ${pt} sessões.${pr.semAta?` ${pr.semAta} sem ata publicada e sem voto não entra${pr.semAta>1?'m':''} na conta.`:''}</span></div>
     <div class="kpi"><span class="lab">Pedidos de informação</span><span class="n">${p.req_info||0}</span><span class="exp">Requerimentos de fiscalização à Prefeitura.</span></div>
     <div class="kpi"><span class="lab">Votos contra</span><span class="n">${vt.con}</span><span class="exp">Em ${num(tot)} votações.</span></div>
   </div>
@@ -470,7 +470,7 @@ function vereador(v){
       <div class="donut-wrap">${donut(segs)}
         <div class="legend">${segs.filter(s=>s.v>0).map(s=>`<span style="--c:${s.c}">${s.l}<b>${s.v}</b></span>`).join('')}</div>
       </div>
-      <p class="note">Baseado nas atas (quem é citado como ausente e por quê) e no painel eletrônico. "Sem voto, ata não publicada": o vereador não registrou nenhum voto na sessão e a ata ainda não saiu, então não dá para saber se faltou.</p>
+      <p class="note">Baseado nas atas (quem é citado como ausente e por quê) e no painel eletrônico. Sessão sem ata publicada em que o vereador não votou fica fora da conta (nem presença, nem falta): sem a ata, não dá para saber se faltou.</p>
     </section>
     <section class="card">
       <h3>Como vota</h3>
@@ -590,7 +590,7 @@ function metodo(){
       <li><b>Custos:</b> folha de pagamento mês a mês do Portal da Transparência da Câmara (${D.periodoFolha}), somando salário bruto, 13º e férias. O assessor de cada vereador vem da biografia oficial no site da Câmara. Diárias de viagem do mesmo portal. A comparação com a legislatura passada usa os mesmos meses de 2021–2022.</li>
       <li><b>Encargos e benefícios:</b> o INSS que a Câmara paga sobre cada salário é estimado em 20% (alíquota patronal do INSS). Auxílio-alimentação, fundo de saúde e previdência própria aparecem nas despesas da Câmara como um todo, porque o portal não os separa por pessoa. Pelo que o portal mostra, o auxílio-alimentação é pago aos servidores.</li>
       <li><b>Limites:</b> o vínculo assessor ↔ vereador usa o assessor citado hoje na biografia oficial. Ex-assessores ainda não foram ligados aos gabinetes. Passagens aéreas não estão separadas por pessoa.</li>
-      <li><b>Presença:</b> cada sessão em plenário desde jan/2025. Ausente é quem a ata cita como ausente e não votou na sessão; quem votou conta como presente. Licença vem do texto da ata; a separação entre falta justificada e sem justificativa está em conferência e, por enquanto, não é mostrada. Quando a ata não foi publicada, usamos o painel: sem nenhum voto na sessão.</li>
+      <li><b>Presença:</b> cada sessão em plenário desde jan/2025. Ausente é quem a ata cita como ausente e não votou na sessão; quem votou conta como presente. Licença vem do texto da ata; a separação entre falta justificada e sem justificativa está em conferência e, por enquanto, não é mostrada. Quando a ata não foi publicada, vale o voto: quem votou conta como presente; quem não votou fica de fora da conta (nem presença, nem falta) até a Câmara publicar a ata.</li>
       <li><b>Votos:</b> ${num(C.votacoes)} votações nominais lidas dos relatórios do painel eletrônico, sessão por sessão.</li>
       <li><b>Pedidos:</b> ${num(C.propsTotal)} proposições da API de dados abertos. Temas definidos por palavras-chave no texto da ementa (ex.: "roçada", "buraco", "lâmpada"). "Repetido" é o mesmo tema na mesma rua mais de uma vez.</li>
       <li><b>Fotos:</b> este protótipo não reproduz fotos. A foto oficial de cada vereador está no link "perfil oficial".</li>

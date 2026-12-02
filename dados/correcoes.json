@@ -6,5 +6,9 @@
  {
   "data": "02/12/2026",
   "texto": "Faltas justificadas x sem justificativa (todos os vereadores). O que estava errado: desde 16/11 faltas que as atas registram como justificadas apareciam como sem justificativa (ex.: Henrique Fritz, Fernanda Jacobi dos Santos, Flávio Molinari, José Carlos Peixer, Valentim Blasius e Elaine Pickler). Por que acontecia: o mesmo erro de leitura acima fazia o motivo da falta ser lido no lugar errado da frase. O que mudou: até conferirmos as atas, o site mostra só \"falta registrada em ata\", sem separar justificada de sem justificativa. O número total de faltas de cada um não muda e bate com as sessões sem voto nos PDFs de votação; licenças continuam aparecendo à parte."
+ },
+ {
+  "data": "02/12/2026",
+  "texto": "Cálculo da presença (todos os vereadores). O que mudou: sessão em que a Câmara ainda não publicou a ata e o vereador não registrou voto deixou de contar na porcentagem de presença. Por quê: sem a ata, não dá para saber se ele faltou, então essa sessão não pode pesar contra ninguém. Ela fica fora da conta até a ata sair. Exemplo: Diogo de Pinho passou de 120 presenças em 121 sessões (99%) para 120 em 120 (100%)."
  }
 ]
