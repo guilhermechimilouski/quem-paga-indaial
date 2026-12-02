@@ -2,6 +2,10 @@
 from datetime import date
 
 PORTAL_CAMARA = "https://portalcamaraindaial.atende.net/transparencia/"
+# Páginas exatas dos relatórios exportados à mão (conferidas pelo responsável em 02/12/2026).
+PORTAL_FOLHA = PORTAL_CAMARA + "item/relacao-funcionario-x-salario"
+PORTAL_DIARIAS = PORTAL_CAMARA + "item/despesas-com-diarias"
+SEM_DATA = "data de coleta não registrada (anterior a 02/12/2026)"
 DADOS_ABERTOS = "https://www.camaraindaial.sc.gov.br/dadosabertos"
 
 
@@ -20,13 +24,14 @@ def fontes(col, mand, coleta_manual, anos_diarias):
         proposicoes=dict(nome="API de dados abertos da Câmara de Indaial (link de cada proposição no site da Câmara)",
                          url=DADOS_ABERTOS, coletado_em=(col.get("pedidos") or {}).get("coletado_em"),
                          itens="pedidos.top[].fontes[].fonte_url e divididas[].proposicao_url"),
-        folha=dict(nome="Portal da Transparência da Câmara: Pessoal > Folha de pagamento (exportação manual em CSV)",
-                   url=PORTAL_CAMARA, referencia=[iso(m) for m in mand],
+        folha=dict(nome="Portal da Transparência da Câmara: Relação Funcionário x Salário (exportação manual em CSV)",
+                   url=PORTAL_FOLHA, referencia=[iso(m) for m in mand],
                    coletado_em={iso(m): folha.get(m) for m in mand}),
-        diarias=dict(nome="Portal da Transparência da Câmara: Diárias (exportação manual em CSV, ano inteiro)",
-                     url=PORTAL_CAMARA, referencia=anos_diarias,
+        diarias=dict(nome="Portal da Transparência da Câmara: Despesas com Diárias (exportação manual em CSV, ano inteiro)",
+                     url=PORTAL_DIARIAS, referencia=anos_diarias,
                      coletado_em={a: diar.get(a) for a in anos_diarias}),
-        observacao="coletado_em null: coletado antes de 02/12/2026, quando a data da coleta ainda não era guardada.")
+        observacao="coletado_em null: coletado antes de 02/12/2026, quando a data da coleta ainda não era guardada.",
+        texto_sem_data=SEM_DATA)  # o site mostra este texto onde coletado_em for null; nunca uma data estimada
 
 from .comum import BRUTOS, SITE, gravar, ler, up
 

@@ -174,7 +174,10 @@ def teste_agregar_e_montar():
         # Importação manual registra a data (só mês/ano e data; nada do conteúdo do CSV).
         f = d["fontes"]
         assert f["folha"]["coletado_em"]["2026-11"] and f["folha"]["coletado_em"]["2025-01"] is None
-        assert f["diarias"]["coletado_em"]["2026"] and f["folha"]["url"].startswith("https://portalcamaraindaial.atende.net/")
+        assert f["diarias"]["coletado_em"]["2026"]
+        assert f["folha"]["url"] == "https://portalcamaraindaial.atende.net/transparencia/item/relacao-funcionario-x-salario"
+        assert f["diarias"]["url"] == "https://portalcamaraindaial.atende.net/transparencia/item/despesas-com-diarias"
+        assert f["texto_sem_data"] == "data de coleta não registrada (anterior a 02/12/2026)"
         assert d["sessoes"] == out["sessoes"] and d["pedidos"]["coletado_em"] == out["pedidos"]["coletado_em"]
     finally:
         comum.DADOS, comum.BRUTOS, comum.SITE, comum.DB = antigos
