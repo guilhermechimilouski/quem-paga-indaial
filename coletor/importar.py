@@ -66,7 +66,7 @@ def importar_folha():
     if not arquivos:
         return
     fa = ler(BRUTOS / "folha_agg.json")
-    gab = ler("gabinetes.json")
+    gab = {k: v for k, v in ler("gabinetes.json").items() if not k.startswith("_")}  # "_fontes" não é gabinete
     ult = None
     for arq in arquivos:
         m = re.match(r"(20\d{2})-(\d{2})", arq.stem)
