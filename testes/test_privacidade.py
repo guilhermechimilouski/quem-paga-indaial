@@ -1,5 +1,6 @@
 """Testes da redação de dados pessoais. Todos os valores são SINTÉTICOS (inventados, não pertencem a ninguém).
 Rode junto com os demais: python -m testes.test_coletor"""
+import json
 from prefeitura.privacidade import LISTA_REMOVIDA, REMOVIDO, contar, redigir
 
 CNPJ = '12.345.678/0001-90'  # fictício
@@ -147,9 +148,12 @@ def teste_empenhos_le_so_pasta_novo():
     from datetime import datetime
     from pathlib import Path
     from prefeitura import empenhos as e
+    from coletor import comum
     tmp = Path(tempfile.mkdtemp())
     antigos = (e.ENTRADA, e.NOVO, e.PROCESSADOS, e.DD, sys.argv)
+    dados_antigo = comum.DADOS
     try:
+        comum.DADOS = tmp / 'dados'  # o manifesto (dados/fontes.json) não pode receber registro de teste
         e.ENTRADA = tmp / 'entrada'; e.NOVO = e.ENTRADA / 'novo'; e.PROCESSADOS = e.ENTRADA / 'processados'; e.DD = tmp / 'dd'
         sys.argv = ['empenhos']
         assert e.main() == 0  # pasta vazia: nada a fazer
@@ -166,7 +170,12 @@ def teste_empenhos_le_so_pasta_novo():
         # ano antigo: PARADO e o arquivo fica em novo/
         _csv_sintetico(e.NOVO / 'Relatorio2.csv', '2019')
         assert e.main() == 2 and (e.NOVO / 'Relatorio2.csv').exists()
+        # manifesto: o CSV importado ficou registrado, com SHA-256, e o de 2019 (PARADO) não
+        regs = json.loads((tmp / 'dados' / 'fontes.json').read_text(encoding='utf-8'))
+        assert [(r['tipo'], r['referencia'], r['arquivo']) for r in regs] == [('empenhos', ano, 'Relatorio.csv')], regs
+        assert len(regs[0]['sha256']) == 64 and regs[0]['url'].endswith('/item/empenho-emitido')
     finally:
+        comum.DADOS = dados_antigo
         e.ENTRADA, e.NOVO, e.PROCESSADOS, e.DD, sys.argv = antigos
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -175,8 +184,9 @@ def teste_manual_camara_le_so_pasta_novo():
     import sqlite3, tempfile, shutil
     from pathlib import Path
     from coletor import comum, manual_camara as mc
-    tmp = Path(tempfile.mkdtemp()); antigo = comum.MANUAL
+    tmp = Path(tempfile.mkdtemp()); antigo, dados_antigo = comum.MANUAL, comum.DADOS
     try:
+        comum.DADOS = tmp / 'dados'  # o manifesto não pode receber registro de teste
         comum.MANUAL = tmp / 'entrada' / 'camara' / 'novo'; comum.MANUAL.mkdir(parents=True)
         con = sqlite3.connect(':memory:')
         con.execute('CREATE TABLE atas (ano INTEGER, numero INTEGER, data TEXT, link TEXT, texto TEXT, PRIMARY KEY (ano, numero))')
@@ -189,8 +199,10 @@ def teste_manual_camara_le_so_pasta_novo():
         proc = sorted(p.name for p in (comum.MANUAL.parent / 'processados').iterdir())
         assert proc == ['ata_2026_007.html', 'ignorado_nada.pdf', 'ignorado_outra.html'], proc
         assert con.execute('SELECT ano, numero FROM atas').fetchall() == [(2026, 7)]
+        regs = json.loads((tmp / 'dados' / 'fontes.json').read_text(encoding='utf-8'))
+        assert [(r['tipo'], r['referencia'], r['arquivo']) for r in regs] == [('ata', '2026-7', 'ata.html')], regs
     finally:
-        comum.MANUAL = antigo
+        comum.MANUAL, comum.DADOS = antigo, dados_antigo
         shutil.rmtree(tmp, ignore_errors=True)
 
 

@@ -3,7 +3,8 @@
 Lê da caixa de entrada entrada/camara/novo/ (nunca do GitHub, nunca da pasta Downloads):
   AAAA-MM.csv   folha de um mês: colunas Nome, Cargo, Proventos e 13º (o 13º é opcional)
   AAAA.csv      diárias do ano inteiro: colunas Nome e Valor
-Depois de importado, o CSV vai para entrada/camara/processados/. Só o agregado (dados/brutos) é publicado.
+Depois de importado, o CSV vai para entrada/camara/processados/. Só o agregado (dados/brutos) é publicado, e cada
+arquivo importado fica registrado no manifesto dados/fontes.json (portal, data e SHA-256; nunca o conteúdo).
 
 Aceita separador ; ou , e números no formato 1.234,56. Reimportar o mesmo mês/ano substitui, sem duplicar.
 """
@@ -13,23 +14,12 @@ import re
 import shutil
 from datetime import datetime
 
-from . import comum
+from . import comum, manifesto
 from .comum import BRUTOS, gravar, ler, up
 
 
 def _caixa():
     return comum.MANUAL  # lido na hora (os testes trocam a pasta)
-
-
-COLETA_MANUAL = "coleta_manual.json"  # em dados/brutos: quando cada mês de folha e cada ano de diárias foi importado
-
-
-def registrar_coleta(tipo, chave):
-    """Guarda a data e hora (ISO 8601) da importação. Só a chave (mês ou ano) e a data: nada do conteúdo do CSV."""
-    from .coletar import agora_iso
-    reg = ler(BRUTOS / COLETA_MANUAL, {}) or {}
-    reg.setdefault(tipo, {})[chave] = agora_iso()
-    gravar(BRUTOS / COLETA_MANUAL, reg)
 
 
 def _mover(arquivos):
@@ -111,7 +101,7 @@ def importar_folha():
                     serie.insert(i, ponto)
         if ult is None or mes[3:] + mes[:2] > ult[0][3:] + ult[0][:2]:
             ult = (mes, pessoas)
-        registrar_coleta("folha", mes)
+        manifesto.registrar("folha", arq.stem, arq)  # dados/fontes.json: portal, data, SHA-256 (nunca o CSV)
         print(f"Folha {mes}: {len(pessoas)} pessoas, R$ {fa['tot'][mes][1]:,.2f}")
     for f in fa["v"].values():
         f["sub"] = round(sum(s[0] for s in f["s"]), 2)
@@ -143,7 +133,7 @@ def importar_diarias():
         hist[ano] = round(soma, 2)
         for k in porv:
             porv[k][ano] = round(por.get(k, 0.0), 2)
-        registrar_coleta("diarias", ano)
+        manifesto.registrar("diarias", ano, arq)
         print(f"Diárias {ano}: R$ {soma:,.2f}")
     gravar(BRUTOS / "diarias_hist.json", hist)
     gravar(BRUTOS / "diarias_vereador.json", porv)

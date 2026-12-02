@@ -9,12 +9,11 @@ SEM_DATA = "data de coleta não registrada (anterior a 02/12/2026)"
 DADOS_ABERTOS = "https://www.camaraindaial.sc.gov.br/dadosabertos"
 
 
-def fontes(col, mand, coleta_manual, anos_diarias):
+def fontes(col, mand, anos_diarias):
     """De onde vem cada bloco do data.json. Os itens (votações, sessões, pedidos) trazem a própria fonte_url;
     aqui fica a fonte dos números agregados (folha, diárias, totais)."""
     from .coletar import VOTACAO_PDF
-    folha = coleta_manual.get("folha", {})
-    diar = coleta_manual.get("diarias", {})
+    from .manifesto import importado_em
     return dict(
         votacoes=dict(nome="Relatório do painel eletrônico de votação da Câmara (PDF por sessão)",
                       url_modelo=VOTACAO_PDF + "?data=<data e hora da sessão>",
@@ -26,10 +25,10 @@ def fontes(col, mand, coleta_manual, anos_diarias):
                          itens="pedidos.top[].fontes[].fonte_url e divididas[].proposicao_url"),
         folha=dict(nome="Portal da Transparência da Câmara: Relação Funcionário x Salário (exportação manual em CSV)",
                    url=PORTAL_FOLHA, referencia=[iso(m) for m in mand],
-                   coletado_em={iso(m): folha.get(m) for m in mand}),
+                   coletado_em={iso(m): importado_em("folha", iso(m)) for m in mand}, manifesto="dados/fontes.json"),
         diarias=dict(nome="Portal da Transparência da Câmara: Despesas com Diárias (exportação manual em CSV, ano inteiro)",
                      url=PORTAL_DIARIAS, referencia=anos_diarias,
-                     coletado_em={a: diar.get(a) for a in anos_diarias}),
+                     coletado_em={a: importado_em("diarias", a) for a in anos_diarias}, manifesto="dados/fontes.json"),
         observacao="coletado_em null: coletado antes de 02/12/2026, quando a data da coleta ainda não era guardada.",
         texto_sem_data=SEM_DATA)  # o site mostra este texto onde coletado_em for null; nunca uma data estimada
 
@@ -58,7 +57,6 @@ def montar():
     dh = ler(BRUTOS / "diarias_hist.json")
     dv = ler(BRUTOS / "diarias_vereador.json")
     desp = ler(BRUTOS / "despesas2026.json")
-    coleta_manual = ler(BRUTOS / "coleta_manual.json", {}) or {}
     seedv = {v["nome"]: v for v in seed["vereadores"]}
     col = col or {}
     tem = lambda k: k in col
@@ -122,7 +120,7 @@ def montar():
                 pedidos={x: ped.get(x) for x in ("top", "indT", "infT", "repGrupos", "repPedidos", "indTotal", "infTotal",
                                                  "coletado_em")},
                 sessoes=col.get("sessoes", []),
-                fontes=fontes(col, mand, coleta_manual, sorted(dh)),
+                fontes=fontes(col, mand, sorted(dh)),
                 repo=cfg.get("repo", ""), correcoes=ler("correcoes.json", []))
     gravar(SITE / "data.json", data, compacto=True)
     from . import paginas

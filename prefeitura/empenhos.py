@@ -273,6 +273,8 @@ def main():
     except DadoPessoalError as e:
         print(f'Empenhos: PARADO, nada foi gravado: {e}. Ajuste prefeitura/privacidade.py e rode de novo.')
         return 3
+    from coletor import manifesto
+    manifesto.registrar('empenhos', ano, arq)  # dados/fontes.json: portal, data e SHA-256 (o CSV nunca é publicado)
     copia = ENTRADA / f'{ano}.csv'
     if arq.resolve() != copia.resolve():
         shutil.copy2(arq, copia)

@@ -85,6 +85,56 @@ def teste_url_ata_manual():
     assert _url_ata("<html>sem endereço</html>", 2026) is None
 
 
+def teste_manifesto():
+    import json
+    from coletor import manifesto
+    assert manifesto.nome_seguro("2026-11.csv") == "2026-11.csv"
+    assert manifesto.nome_seguro("Relatorio (1).csv") == "Relatorio (1).csv"
+    assert manifesto.nome_seguro("votação 30-11.pdf") == "votação 30-11.pdf"
+    assert manifesto.nome_seguro("Relação Funcionário x Salário.csv") == "Relação Funcionário x Salário.csv"
+    assert manifesto.nome_seguro("folha joao silva.csv") is None  # palavra fora da lista: pode ser nome de pessoa
+    assert manifesto.nome_seguro("2026-11.xlsx") is None
+    tmp = Path(tempfile.mkdtemp())
+    antigo = comum.DADOS
+    try:
+        comum.DADOS = tmp
+        arq = tmp / "2026-11.csv"
+        arq.write_text("Nome;Cargo;Proventos" + chr(10) + "Fulano;X;1,00" + chr(10), encoding="utf-8")
+        r1 = manifesto.registrar("folha", "2026-11", arq)
+        assert r1["sha256"] == manifesto.sha256(arq) and r1["url"].endswith("/item/relacao-funcionario-x-salario")
+        assert r1["arquivo"] == "2026-11.csv" and r1["tamanho_bytes"] == arq.stat().st_size
+        assert r1["importado_em"][:2] == "20" and r1["importado_em"][-6] in "+-"  # ISO 8601 com fuso
+        texto = (tmp / "fontes.json").read_text(encoding="utf-8")
+        assert "Fulano" not in texto  # o conteúdo do CSV nunca entra no manifesto
+        # mesmo arquivo de novo: nada muda (evita commit diário à toa)
+        assert manifesto.registrar("folha", "2026-11", arq, importado_em="2099-01-01T00:00:00-03:00") == r1
+        # arquivo diferente para a mesma referência: substitui
+        arq.write_text("Nome;Cargo;Proventos" + chr(10) + "Fulano;X;2,00" + chr(10), encoding="utf-8")
+        manifesto.registrar("folha", "2026-11", arq)
+        regs = json.loads((tmp / "fontes.json").read_text(encoding="utf-8"))
+        assert len(regs) == 1 and regs[0]["sha256"] != r1["sha256"]
+        assert manifesto.importado_em("folha", "2026-11") == regs[0]["importado_em"]
+        # carimbo do nome em processados/ vira a data da importação
+        assert manifesto._carimbo("20261202-145430_2026-11.csv")[1] == "2026-11.csv"
+        assert manifesto._carimbo("20261202-145430_2026-11.csv")[0].startswith("2026-12-02T14:54:30")
+        # sanidade: o manifesto publicado só aceita campos previstos e nomes de arquivo filtrados
+        from coletor import sanidade
+        raiz_antiga = sanidade.RAIZ
+        try:
+            (tmp / "dados").mkdir()
+            sanidade.RAIZ = tmp
+            (tmp / "dados" / "fontes.json").write_text(json.dumps(regs), encoding="utf-8")
+            f = sanidade.Falhas(); sanidade.checar_manifesto(f); assert not f, list(f)
+            ruim = [dict(regs[0], arquivo="folha joao silva.csv", cpf="x")]
+            (tmp / "dados" / "fontes.json").write_text(json.dumps(ruim), encoding="utf-8")
+            f = sanidade.Falhas(); sanidade.checar_manifesto(f); assert len(f) == 2, list(f)
+        finally:
+            sanidade.RAIZ = raiz_antiga
+    finally:
+        comum.DADOS = antigo
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def teste_classificar():
     assert classificar.tema("Operação tapa-buraco na Rua Mal. Floriano Peixoto, bairro Centro") == "Buracos, asfalto e manutenção de ruas"
     assert classificar.rua("Operação tapa-buraco na Rua Mal. Floriano Peixoto, bairro Centro") == "rua marechal floriano peixoto"

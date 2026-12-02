@@ -99,6 +99,9 @@ def importar_votacoes(con):
             print(f"  Votação manual: {p.name} é de {dia}, mas não há sessão plenária nessa data; ignorado")
             continue
         _gravar_votacoes(con, ses[0], vts)
+        from . import manifesto
+        from .coletar import url_painel
+        manifesto.registrar("votacao_pdf", dia, p, url=url_painel(ses[0]))
         print(f"  Votação manual: {ses[1]} ({dia}): {len(vts)} votações [arquivo: {p.name}]")
         _arquivar(p, f"votacao_{dia}.pdf")
         n += 1
@@ -145,8 +148,10 @@ def importar_atas(con):
         data = data_por_extenso(m.group(0) + " " + corpo[:600]) or data_por_extenso(corpo)
         con.execute("INSERT OR REPLACE INTO atas VALUES (?,?,?,?,?)",
                     (ano, num, data, _url_ata(bruto, ano) or f"{BASE}/atas/sessao_ordinaria/{ano}/1/0", corpo[:60000]))
+        from . import manifesto
         from .coletar import marcar_coleta
         marcar_coleta(con, "ata", f"{ano}-{num}")
+        manifesto.registrar("ata", f"{ano}-{num}", p, url=_url_ata(bruto, ano) or f"{BASE}/atas/sessao_ordinaria/{ano}/1/0")
         _arquivar(p, f"ata_{ano}_{num:03d}{p.suffix.lower()}")
         n += 1
         print(f"  Ata manual: {num}ª Sessão Ordinária de {ano} ({data})")

@@ -46,6 +46,14 @@ em `novo\` e é tentada de novo na rodada seguinte.
    `python -m prefeitura.empenhos entrada\empenhos\processados\<arquivo>.csv --permitir-ano-antigo`
 4. No site só aparecem os dados já redigidos (sem CPF, telefone, placa e afins).
 
+## Manifesto das fontes (dados/fontes.json)
+Cada arquivo importado fica registrado em `dados/fontes.json`, que é publicado: tipo, mês ou ano de referência, portal
+e URL de onde veio, quando o arquivo foi salvo e quando foi importado, tamanho e **SHA-256**. Quem exportar o mesmo
+relatório do portal pode calcular o SHA-256 (`Get-FileHash arquivo.csv` no PowerShell) e conferir se é o mesmo
+arquivo. O conteúdo dos CSVs **nunca** vai para o manifesto. O nome do arquivo só aparece se tiver apenas palavras
+previsíveis (relatório, votação, datas...): salve com nomes assim, nunca com o nome de uma pessoa.
+Para registrar o que já está em `processados\` (uma vez): `python -m coletor.manifesto --processados`.
+
 ## Antes de publicar
 O `ATUALIZAR_DIARIO.bat` roda os testes e a checagem `python -m coletor.sanidade` antes de qualquer commit.
 Se algum falhar, nada é enviado e o `atualizacao_log.txt` mostra **PUBLICACAO BLOQUEADA** e o motivo.
