@@ -21,6 +21,17 @@ def _caixa():
     return comum.MANUAL  # lido na hora (os testes trocam a pasta)
 
 
+COLETA_MANUAL = "coleta_manual.json"  # em dados/brutos: quando cada mês de folha e cada ano de diárias foi importado
+
+
+def registrar_coleta(tipo, chave):
+    """Guarda a data e hora (ISO 8601) da importação. Só a chave (mês ou ano) e a data: nada do conteúdo do CSV."""
+    from .coletar import agora_iso
+    reg = ler(BRUTOS / COLETA_MANUAL, {}) or {}
+    reg.setdefault(tipo, {})[chave] = agora_iso()
+    gravar(BRUTOS / COLETA_MANUAL, reg)
+
+
 def _mover(arquivos):
     proc = _caixa().parent / "processados"
     proc.mkdir(parents=True, exist_ok=True)
@@ -100,6 +111,7 @@ def importar_folha():
                     serie.insert(i, ponto)
         if ult is None or mes[3:] + mes[:2] > ult[0][3:] + ult[0][:2]:
             ult = (mes, pessoas)
+        registrar_coleta("folha", mes)
         print(f"Folha {mes}: {len(pessoas)} pessoas, R$ {fa['tot'][mes][1]:,.2f}")
     for f in fa["v"].values():
         f["sub"] = round(sum(s[0] for s in f["s"]), 2)
@@ -131,6 +143,7 @@ def importar_diarias():
         hist[ano] = round(soma, 2)
         for k in porv:
             porv[k][ano] = round(por.get(k, 0.0), 2)
+        registrar_coleta("diarias", ano)
         print(f"Diárias {ano}: R$ {soma:,.2f}")
     gravar(BRUTOS / "diarias_hist.json", hist)
     gravar(BRUTOS / "diarias_vereador.json", porv)

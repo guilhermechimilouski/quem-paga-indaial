@@ -65,6 +65,26 @@ def teste_lista_atas():
     assert "47ª Sessão" in rotulo and coletar.data_por_extenso(rotulo) == "2026-10-13"
 
 
+def teste_proposicao_da_votacao():
+    from coletor.agregar import proposicao_da_votacao
+    from coletor.comum import up
+    tit = {up(t): (t, "u" + t[-7:]) for t in ("Projeto de Lei Ordinária nº 16/2025", "Projeto de Lei Ordinária nº 6/2025",
+                                             "Substitutivo nº 1 ao Projeto de Lei Ordinária nº 16/2025")}
+    assert proposicao_da_votacao("Projeto de Lei Ordinária nº 16/2025", tit)[0] == "Projeto de Lei Ordinária nº 16/2025"
+    assert proposicao_da_votacao("Projeto de Lei Ordinária nº 16/2025 - Pedido de Vista", tit)[0] == "Projeto de Lei Ordinária nº 16/2025"
+    assert proposicao_da_votacao("Emenda nº 2 ao Substitutivo nº 1 ao Projeto de Lei Ordinária nº 16/2025", tit)[0].startswith("Substitutivo")
+    assert proposicao_da_votacao("Emenda Verbal nº 1 ao Projeto de Lei nº 16/2025", tit) is None  # sem o tipo: não chuta
+    assert proposicao_da_votacao("Projeto de Lei Ordinária nº 116/2025", tit) is None  # 6/2025 não casa com 116/2025
+
+
+def teste_url_ata_manual():
+    from coletor.manual_camara import _url_ata
+    u = "https://www.camaraindaial.sc.gov.br/atas/sessao_ordinaria/2026/2/0/2324"
+    assert _url_ata(f"<!-- saved from url=(0070){u} --><html>", 2026) == u
+    assert _url_ata(f"Snapshot-Content-Location: {u}", 2025) is None  # ano diferente
+    assert _url_ata("<html>sem endereço</html>", 2026) is None
+
+
 def teste_classificar():
     assert classificar.tema("Operação tapa-buraco na Rua Mal. Floriano Peixoto, bairro Centro") == "Buracos, asfalto e manutenção de ruas"
     assert classificar.rua("Operação tapa-buraco na Rua Mal. Floriano Peixoto, bairro Centro") == "rua marechal floriano peixoto"
@@ -101,10 +121,14 @@ def teste_agregar_e_montar():
                               "VALUES ('2026-03-03 19:00:00',?,?,?,?,?,?,?) RETURNING id",
                               (v["materia"], v["ementa"], v["autoria"], v["data_votacao"], v["destino"], v["resultado"], v["tipo_votacao"])).fetchone()[0]
             con.executemany("INSERT INTO votos VALUES (?,?,?)", [(vid, n, x) for n, x in v["votos"]])
-        con.execute("INSERT INTO atas VALUES (2026,7,'2026-03-03','',?)", (ATA,))
+        con.execute("INSERT INTO atas VALUES (2026,7,'2026-03-03','https://www.camaraindaial.sc.gov.br/atas/sessao_ordinaria/2026/1/0/2300',?)", (ATA,))
+        coletar.marcar_coleta(con, "votacao", "2026-03-03 19:00:00", "2026-03-04T08:00:00-03:00")
+        coletar.marcar_coleta(con, "ata", "2026-7", "2026-03-20T08:00:00-03:00")
+        coletar.marcar_coleta(con, "proposicao", "Ind 2/2026", "2026-03-02T08:00:00-03:00")
         con.executemany("INSERT INTO proposicoes VALUES (?,?,?,?,?,?)", [
-            ("Ind 1/2026", "Indicações", "2026-02-01", "Tapa-buraco na Rua Bagé", "Carlos Eduardo Cunha", ""),
-            ("Ind 2/2026", "Indicações", "2026-03-01", "Operação tapa buraco na Rua Bagé, nº 10", "Carlos Eduardo Cunha;Elaine Pickler", ""),
+            ("Ind 1/2026", "Indicações", "2026-02-01", "Tapa-buraco na Rua Bagé", "Carlos Eduardo Cunha", "https://x/p/1"),
+            ("Ind 2/2026", "Indicações", "2026-03-01", "Operação tapa buraco na Rua Bagé, nº 10", "Carlos Eduardo Cunha;Elaine Pickler",
+             "https://x/p/2"),
             ("Req 3/2026", "Requerimentos", "2026-03-01", "Solicita informações sobre o transporte escolar", "Lucio Vanderlinde", ""),
             ("PL 4/2026", "Projetos de Lei Ordinária", "2026-03-01", "Dispõe sobre o orçamento", "Prefeito Municipal", ""),
         ])
@@ -114,7 +138,21 @@ def teste_agregar_e_montar():
         assert out["votos"]["Carlos Eduardo Cunha"]["con"] == 1 and out["votos"]["Caroline Laís Bertoldi"]["conExec"] == 1
         assert out["presenca"]["Henrique Fritz"] == dict(pres=0, just=1, semJust=0, semAta=1, licenca=0), out["presenca"]["Henrique Fritz"]
         assert out["presenca"]["Carlos Eduardo Cunha"]["pres"] == 1 and out["presenca"]["Carlos Eduardo Cunha"]["semAta"] == 1
-        assert out["atas"] == [dict(num=8, ano=2026, data="2026-03-10")]
+        a8 = out["atas"][0]
+        assert len(out["atas"]) == 1 and {k: a8[k] for k in ("num", "ano", "data")} == dict(num=8, ano=2026, data="2026-03-10")
+        assert a8["fonte_url"] == coletar.VOTACAO_PDF + "?data=2026-03-10%2019%3A00%3A00" and a8["coletado_em"] is None
+        # Rastreabilidade: cada votação dividida aponta para o PDF do painel e traz a data da coleta (null se não houver).
+        d0 = out["divididas"][0]
+        assert d0["fonte_url"] == coletar.VOTACAO_PDF + "?data=2026-03-03%2019%3A00%3A00"
+        assert d0["coletado_em"] == "2026-03-04T08:00:00-03:00"
+        # Presença: sessão com ata tem base "ata" e o link da ata; sem ata, base "painel".
+        s = {x["data"]: x for x in out["sessoes"]}
+        assert s["2026-03-03"]["base"] == "ata" and s["2026-03-03"]["ata_url"].endswith("/2300")
+        assert s["2026-03-03"]["ata_coletada_em"] == "2026-03-20T08:00:00-03:00"
+        assert s["2026-03-10"]["base"] == "painel" and s["2026-03-10"]["ata_url"] is None
+        g = out["pedidos"]["top"][0]["fontes"]
+        assert [x["fonte_url"] for x in g] == ["https://x/p/1", "https://x/p/2"] and g[1]["coletado_em"] == "2026-03-02T08:00:00-03:00"
+        assert out["pedidos"]["coletado_em"] == "2026-03-02T08:00:00-03:00"
         assert out["pedidos"]["per"]["Carlos Eduardo Cunha"]["selfRep"] == 2
         assert out["pedidos"]["repGrupos"] == 1 and out["pedidos"]["top"][0]["rua"] == "rua bage"
         assert out["props"]["Executivo"] == {"pl_substantivo": 1}
@@ -133,6 +171,11 @@ def teste_agregar_e_montar():
         dio = next(v for v in d["vereadores"] if v["nome"] == "Diogo de Pinho")
         assert abs(dio["custo"]["mandato"]["diarias"] - (33944.43 * 0 + dio["custo"]["mandato"]["diarias"])) < 1
         assert d["atualizado"] == out["atualizado"]
+        # Importação manual registra a data (só mês/ano e data; nada do conteúdo do CSV).
+        f = d["fontes"]
+        assert f["folha"]["coletado_em"]["2026-11"] and f["folha"]["coletado_em"]["2025-01"] is None
+        assert f["diarias"]["coletado_em"]["2026"] and f["folha"]["url"].startswith("https://portalcamaraindaial.atende.net/")
+        assert d["sessoes"] == out["sessoes"] and d["pedidos"]["coletado_em"] == out["pedidos"]["coletado_em"]
     finally:
         comum.DADOS, comum.BRUTOS, comum.SITE, comum.DB = antigos
         shutil.rmtree(tmp, ignore_errors=True)  # no Windows o radar.db pode seguir aberto

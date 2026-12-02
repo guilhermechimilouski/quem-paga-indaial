@@ -69,6 +69,8 @@ def _gravar_votacoes(con, data_sessao, vts):
                               v["resultado"], v["tipo_votacao"])).fetchone()[0]
         con.executemany("INSERT OR REPLACE INTO votos VALUES (?,?,?)", [(vid, n, x) for n, x in v["votos"]])
     con.execute("UPDATE sessoes SET votacao_coletada=1, qtd_votacoes=? WHERE data=?", (len(vts), data_sessao))
+    from .coletar import marcar_coleta
+    marcar_coleta(con, "votacao", data_sessao)
 
 
 def importar_votacoes(con):
@@ -103,6 +105,18 @@ def importar_votacoes(con):
     return n
 
 
+RE_URL_ATA = re.compile(r"https?://www\.camaraindaial\.sc\.gov\.br/atas/sessao_ordinaria/(20\d{2})/\d+/0/\d+")
+
+
+def _url_ata(bruto, ano):
+    """Endereço exato da ata, quando o arquivo salvo o traz (Snapshot-Content-Location do .mhtml, comentário
+    "saved from url", link canonical/og:url). Sem ele, None: aí só se sabe a lista de atas do ano."""
+    for m in RE_URL_ATA.finditer(bruto[:200000]):
+        if int(m.group(1)) == ano:
+            return m.group(0)
+    return None
+
+
 def _texto_ata(p):
     from .coletar import limpar_html
     bruto = p.read_bytes().decode("utf-8", errors="ignore")
@@ -111,7 +125,7 @@ def _texto_ata(p):
         bruto = quopri.decodestring(bruto.encode("latin-1", errors="ignore")).decode("utf-8", errors="ignore")
     m = re.search(r"(?is)<title>(.*?)</title>", bruto)
     titulo = limpar_html(m.group(1)) if m else ""
-    return titulo, limpar_html(bruto)
+    return titulo, limpar_html(bruto), bruto
 
 
 def importar_atas(con):
@@ -119,7 +133,7 @@ def importar_atas(con):
     n = 0
     for p in _recentes({".html", ".htm", ".mhtml"}):
         try:
-            titulo, txt = _texto_ata(p)
+            titulo, txt, bruto = _texto_ata(p)
         except OSError:
             continue
         m = RE_TITULO_ATA.search(titulo) or RE_TITULO_ATA.search(txt[:20000])
@@ -130,7 +144,9 @@ def importar_atas(con):
         corpo = txt[txt.find(m.group(0)):] if m.group(0) in txt else txt
         data = data_por_extenso(m.group(0) + " " + corpo[:600]) or data_por_extenso(corpo)
         con.execute("INSERT OR REPLACE INTO atas VALUES (?,?,?,?,?)",
-                    (ano, num, data, f"{BASE}/atas/sessao_ordinaria/{ano}/1/0", corpo[:60000]))
+                    (ano, num, data, _url_ata(bruto, ano) or f"{BASE}/atas/sessao_ordinaria/{ano}/1/0", corpo[:60000]))
+        from .coletar import marcar_coleta
+        marcar_coleta(con, "ata", f"{ano}-{num}")
         _arquivar(p, f"ata_{ano}_{num:03d}{p.suffix.lower()}")
         n += 1
         print(f"  Ata manual: {num}ª Sessão Ordinária de {ano} ({data})")

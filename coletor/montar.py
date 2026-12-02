@@ -1,6 +1,33 @@
 """Junta tudo em docs/data.json, o único arquivo que o site lê."""
 from datetime import date
 
+PORTAL_CAMARA = "https://portalcamaraindaial.atende.net/transparencia/"
+DADOS_ABERTOS = "https://www.camaraindaial.sc.gov.br/dadosabertos"
+
+
+def fontes(col, mand, coleta_manual, anos_diarias):
+    """De onde vem cada bloco do data.json. Os itens (votações, sessões, pedidos) trazem a própria fonte_url;
+    aqui fica a fonte dos números agregados (folha, diárias, totais)."""
+    from .coletar import VOTACAO_PDF
+    folha = coleta_manual.get("folha", {})
+    diar = coleta_manual.get("diarias", {})
+    return dict(
+        votacoes=dict(nome="Relatório do painel eletrônico de votação da Câmara (PDF por sessão)",
+                      url_modelo=VOTACAO_PDF + "?data=<data e hora da sessão>",
+                      itens="divididas[].fonte_url e sessoes[].painel_url"),
+        presenca=dict(nome="Atas das sessões ordinárias publicadas no site da Câmara; sem ata, o painel de votação",
+                      itens="sessoes[].base ('ata' ou 'painel'), sessoes[].ata_url e sessoes[].painel_url"),
+        proposicoes=dict(nome="API de dados abertos da Câmara de Indaial (link de cada proposição no site da Câmara)",
+                         url=DADOS_ABERTOS, coletado_em=(col.get("pedidos") or {}).get("coletado_em"),
+                         itens="pedidos.top[].fontes[].fonte_url e divididas[].proposicao_url"),
+        folha=dict(nome="Portal da Transparência da Câmara: Pessoal > Folha de pagamento (exportação manual em CSV)",
+                   url=PORTAL_CAMARA, referencia=[iso(m) for m in mand],
+                   coletado_em={iso(m): folha.get(m) for m in mand}),
+        diarias=dict(nome="Portal da Transparência da Câmara: Diárias (exportação manual em CSV, ano inteiro)",
+                     url=PORTAL_CAMARA, referencia=anos_diarias,
+                     coletado_em={a: diar.get(a) for a in anos_diarias}),
+        observacao="coletado_em null: coletado antes de 02/12/2026, quando a data da coleta ainda não era guardada.")
+
 from .comum import BRUTOS, SITE, gravar, ler, up
 
 MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
@@ -26,6 +53,7 @@ def montar():
     dh = ler(BRUTOS / "diarias_hist.json")
     dv = ler(BRUTOS / "diarias_vereador.json")
     desp = ler(BRUTOS / "despesas2026.json")
+    coleta_manual = ler(BRUTOS / "coleta_manual.json", {}) or {}
     seedv = {v["nome"]: v for v in seed["vereadores"]}
     col = col or {}
     tem = lambda k: k in col
@@ -86,7 +114,10 @@ def montar():
                 camara=cam, vereadores=V,
                 divididas=col["divididas"] if tem("divididas") else seed["divididas"],
                 atas=col["atas"] if tem("atas") else seed["atas"],
-                pedidos={x: ped[x] for x in ("top", "indT", "infT", "repGrupos", "repPedidos", "indTotal", "infTotal")},
+                pedidos={x: ped.get(x) for x in ("top", "indT", "infT", "repGrupos", "repPedidos", "indTotal", "infTotal",
+                                                 "coletado_em")},
+                sessoes=col.get("sessoes", []),
+                fontes=fontes(col, mand, coleta_manual, sorted(dh)),
                 repo=cfg.get("repo", ""), correcoes=ler("correcoes.json", []))
     gravar(SITE / "data.json", data, compacto=True)
     from . import paginas

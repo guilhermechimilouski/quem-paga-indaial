@@ -1,4 +1,9 @@
-"""Transforma o banco coletado (dados/radar.db) nos números que o site usa (dados/brutos/coletado.json)."""
+"""Transforma o banco coletado (dados/radar.db) nos números que o site usa (dados/brutos/coletado.json).
+
+Rastreabilidade: cada votação dividida, sessão e grupo de pedidos leva a URL da fonte oficial (fonte_url) e a data
+da coleta (coletado_em, ISO 8601). coletado_em é null para o que foi coletado antes de 02/12/2026, quando a data
+ainda não era guardada.
+"""
 import collections
 import re
 from datetime import date
@@ -41,13 +46,40 @@ def ausencias(texto, lista, votaram=()):
     return saida
 
 
+def _coletas(con, tipo):
+    try:
+        return dict(con.execute("SELECT chave, coletado_em FROM coletas WHERE tipo=?", (tipo,)))
+    except Exception:  # banco antigo, sem a tabela coletas
+        return {}
+
+
+def _prop_campos(achado):
+    return dict(proposicao_titulo=achado[0], proposicao_url=achado[1]) if achado else dict(proposicao_titulo=None,
+                                                                                            proposicao_url=None)
+
+
+def proposicao_da_votacao(materia, titulos):
+    """Proposição oficial citada no texto da votação: o título exato ou, em votações de pedido (urgência, vista,
+    adiamento) e de emendas, o título mais longo que aparece dentro do texto. None quando nenhum bate.
+    titulos: {título normalizado: (título, link)}."""
+    m = up(materia)
+    if m in titulos:
+        return titulos[m]
+    achados = [k for k in titulos if k in m]
+    return titulos[max(achados, key=len)] if achados else None
+
+
 def proposicoes(con, lista, nomes):
     props = {n: collections.Counter() for n in nomes + ["Executivo"]}
     ind_t, inf_t = collections.Counter(), collections.Counter()
     per = {n: dict(ind=collections.Counter(), inf=collections.Counter(), grupos=collections.Counter()) for n in nomes}
-    grupos = collections.defaultdict(lambda: dict(n=0, de="9999", ate="0000", aut=collections.Counter()))
-    total_props = 0
-    for tipo, data, ementa, autoria in con.execute("SELECT tipo, data, ementa, autoria FROM proposicoes WHERE data >= '2025-01-01'"):
+    grupos = collections.defaultdict(lambda: dict(n=0, de="9999", ate="0000", aut=collections.Counter(), fontes=[]))
+    quando = _coletas(con, "proposicao")
+    total_props, ultima_coleta = 0, None
+    for titulo, tipo, data, ementa, autoria, link in con.execute(
+            "SELECT titulo, tipo, data, ementa, autoria, link FROM proposicoes WHERE data >= '2025-01-01'"):
+        if quando.get(titulo) and (ultima_coleta is None or quando[titulo] > ultima_coleta):
+            ultima_coleta = quando[titulo]
         total_props += 1
         classe = tipo_prop(tipo, ementa)
         autores = [x for x in (autoria or "").split(";") if x.strip()]
@@ -71,6 +103,7 @@ def proposicoes(con, lista, nomes):
             g = grupos[(tm, r)]
             g["n"] += 1
             g["de"], g["ate"] = min(g["de"], data[:10]), max(g["ate"], data[:10])
+            g["fontes"].append(dict(titulo=titulo, fonte_url=link or None, coletado_em=quando.get(titulo)))
             for n in quem & set(nomes):
                 g["aut"][n] += 1
 
@@ -80,11 +113,12 @@ def proposicoes(con, lista, nomes):
         per={n: dict(ind=dict(per[n]["ind"]), inf=dict(per[n]["inf"]),
                      selfRep=sum(c for c in per[n]["grupos"].values() if c > 1),
                      selfTop=[[k, c] for k, c in per[n]["grupos"].most_common(5) if c > 1]) for n in nomes},
-        top=[dict(tema=k[0], rua=k[1], n=g["n"], de=g["de"], ate=g["ate"], aut=dict(g["aut"])) for k, g in top],
+        top=[dict(tema=k[0], rua=k[1], n=g["n"], de=g["de"], ate=g["ate"], aut=dict(g["aut"]), fontes=g["fontes"]) for k, g in top],
         indT=dict(ind_t), infT=dict(inf_t), repGrupos=len(rep), repPedidos=sum(g["n"] for g in rep),
         indTotal=sum(ind_t.values()), infTotal=sum(inf_t.values()))
 
     props = {n: {c: props[n][c] for c in CLASSES if props[n][c]} for n in props}
+    pedidos["coletado_em"] = ultima_coleta
     return props, pedidos, total_props
 
 
@@ -95,7 +129,7 @@ def agregar(con, minimo_sessoes=None):
     seed = ler(BRUTOS / "base_v1.json", {})
     minimo = minimo_sessoes if minimo_sessoes is not None else seed.get("camara", {}).get("sessoes", 0)
 
-    sess = con.execute("SELECT data, tipo, numero, ano FROM sessoes WHERE tipo IN (?,?) AND data >= '2025-01-01' AND data <= ? "
+    sess = con.execute("SELECT data, tipo, numero, ano, link FROM sessoes WHERE tipo IN (?,?) AND data >= '2025-01-01' AND data <= ? "
                        "AND votacao_coletada = 1 ORDER BY data", (*PLENARIO, hoje + " 23:59")).fetchall()
     if len(sess) < minimo:
         print(f"Votações e presença NÃO atualizadas: só {len(sess)} sessões com votação lida (o site já tem {minimo}). "
@@ -109,7 +143,10 @@ def agregar(con, minimo_sessoes=None):
         gravar(BRUTOS / "coletado.json", anterior)
         return None
 
-    atas = {(a, n): (d, t) for a, n, d, t in con.execute("SELECT ano, numero, data, texto FROM atas")}
+    atas = {(a, n): (d, t, link) for a, n, d, t, link in con.execute("SELECT ano, numero, data, texto, link FROM atas")}
+    from .coletar import url_painel
+    q_vot, q_ata = _coletas(con, "votacao"), _coletas(con, "ata")
+    titulos_props = {up(t): (t, l) for t, l in con.execute("SELECT titulo, link FROM proposicoes") if t and l}
     vot = con.execute("SELECT id, sessao_data, materia, ementa, autoria, resultado, tipo_votacao FROM votacoes "
                       "WHERE sessao_data >= '2025-01-01' ORDER BY sessao_data, data_votacao").fetchall()
     votos = collections.defaultdict(dict)
@@ -119,7 +156,8 @@ def agregar(con, minimo_sessoes=None):
             votos[vid][n] = up(voto)
 
     # sessões sem ata (só ordinárias têm ata publicada nessa página)
-    sem_ata = [dict(num=n, ano=a, data=d[:10]) for d, t, n, a in sess if t == "Sessão Ordinária" and n and (a, n) not in atas]
+    sem_ata = [dict(num=n, ano=a, data=d[:10], fonte_url=url_painel(d), pauta_url=link or None, coletado_em=q_vot.get(d))
+               for d, t, n, a, link in sess if t == "Sessão Ordinária" and n and (a, n) not in atas]
     sem_ata_datas = {x["data"] for x in sem_ata}
 
     # votos e votações divididas
@@ -157,14 +195,22 @@ def agregar(con, minimo_sessoes=None):
             div.append(dict(data=d, materia=materia.strip(), ementa=(ementa or "").strip().rstrip(".").capitalize()
                             if (ementa or "").isupper() else (ementa or "").strip(),
                             autoria="Prefeitura" if exec_ else (autoria or "").strip(), rejeitada=rejeitada,
-                            resultado=res, contra=contra, semAta=d in sem_ata_datas))
+                            resultado=res, contra=contra, semAta=d in sem_ata_datas,
+                            fonte_url=url_painel(sdata), coletado_em=q_vot.get(sdata),
+                            **_prop_campos(proposicao_da_votacao(materia.strip(), titulos_props))))
     contra_idx = {n: [i for i, x in enumerate(div) if n in x["contra"]] for n in nomes}
 
     # presença
+    # Cada sessão diz de onde veio a presença: "ata" (ausências lidas na ata publicada) ou "painel" (sem ata:
+    # presente quem votou no painel eletrônico; é inferência, e quem não votou fica como "semAta").
     pres = {n: dict(pres=0, just=0, semJust=0, semAta=0, licenca=0) for n in nomes}
-    for d, t, num, ano in sess:
-        d = d[:10]
+    sessoes = []
+    for d_full, t, num, ano, link in sess:
+        d = d_full[:10]
         ata = atas.get((ano, num)) if t == "Sessão Ordinária" else None
+        sessoes.append(dict(data=d, tipo=t, num=num, ano=ano, base="ata" if ata else "painel",
+                            ata_url=ata[2] if ata else None, ata_coletada_em=q_ata.get(f"{ano}-{num}") if ata else None,
+                            painel_url=url_painel(d_full), pauta_url=link or None, painel_coletado_em=q_vot.get(d_full)))
         aus = ausencias(ata[1], lista, votou[d]) if ata else {}
         for n in nomes:
             agg[n]["sessoes"] += 1
@@ -182,7 +228,7 @@ def agregar(con, minimo_sessoes=None):
     out = dict(
         atualizado=date.today().strftime("%d/%m/%Y"),
         props=props,
-        votos=agg, contra=contra_idx, divididas=div, atas=sem_ata, presenca=pres, pedidos=pedidos,
+        votos=agg, contra=contra_idx, divididas=div, atas=sem_ata, presenca=pres, pedidos=pedidos, sessoes=sessoes,
         camara=dict(votacoes=nominais, sessoes=len(sess), rejeitadas=rej, divididas=len(div),
                     rejSemAta=sum(1 for x in div if x["rejeitada"] and x["semAta"]),
                     divSemAta=sum(1 for x in div if x["semAta"]), votSemAta=vot_sem_ata, propsTotal=total_props))
