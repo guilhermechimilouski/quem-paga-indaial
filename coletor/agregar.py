@@ -11,8 +11,9 @@ CLASSES = ["indicacao", "mocao_homenagem", "mocao_posicionamento", "pl_rua", "pl
            "req_info", "req_outros", "outros"]
 
 
-def ausencias(texto, lista):
-    """Lê o trecho da ata antes de 'número legal' e devolve {vereador: 'licenca'|'just'|'semJust'}."""
+def ausencias(texto, lista, votaram=()):
+    """Lê o trecho da ata antes de 'número legal' e devolve {vereador: 'licenca'|'just'|'semJust'}.
+    Quem votou na sessão estava presente: o nome dele na frase (ex.: o secretário que lê as ausências) é ignorado."""
     t = up(texto)
     corte = t.find("NUMERO LEGAL")
     trecho = t[:corte] if corte > 0 else t[:4000]
@@ -30,7 +31,7 @@ def ausencias(texto, lista):
         achados = []
         for v in lista:
             m = re.search(up(v["token"]).replace("\\B", "\\b"), clausula)
-            if m:
+            if m and v["nome"] not in votaram:
                 achados.append((m.start(), v["nome"]))
         achados.sort()
         cauda = motivo(clausula[achados[-1][0]:]) if achados else None
@@ -164,7 +165,7 @@ def agregar(con, minimo_sessoes=None):
     for d, t, num, ano in sess:
         d = d[:10]
         ata = atas.get((ano, num)) if t == "Sessão Ordinária" else None
-        aus = ausencias(ata[1], lista) if ata else {}
+        aus = ausencias(ata[1], lista, votou[d]) if ata else {}
         for n in nomes:
             agg[n]["sessoes"] += 1
             if n not in votou[d]:

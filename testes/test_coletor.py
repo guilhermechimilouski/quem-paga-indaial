@@ -49,6 +49,10 @@ def teste_ata():
     a = agregar.ausencias(ATA, comum.vereadores())
     assert a == {"Henrique Fritz": "just", "Fernanda Jacobi dos Santos": "licenca", "Valmir Jordani": "semJust"}, a
     assert coletar.data_por_extenso(ATA) == "2026-03-03"
+    ata2 = ("Aberta a sessão, o 2º Secretário, vereador Diogo de Pinho, registrou a ausência do vereador Henrique Fritz, "
+            "com justificativa. Registrado o número legal, o presidente abriu os trabalhos.")
+    a2 = agregar.ausencias(ata2, comum.vereadores(), {"Diogo de Pinho"})
+    assert a2 == {"Henrique Fritz": "just"}, a2
 
 
 def teste_lista_atas():
