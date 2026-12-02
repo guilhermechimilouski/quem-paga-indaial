@@ -150,133 +150,133 @@
  },
  "votos": {
   "Valentim Blasius": {
-   "fav": 162,
-   "con": 5,
+   "fav": 163,
+   "con": 6,
    "conExec": 2,
    "nr": 17,
    "abs": 0,
-   "pres": 1696,
-   "sessoes": 121,
+   "pres": 1707,
+   "sessoes": 122,
    "semVoto": 3
   },
   "Jonatas Mizael Rosenbrock": {
-   "fav": 1841,
+   "fav": 1854,
    "con": 24,
    "conExec": 3,
    "nr": 0,
    "abs": 0,
    "pres": 15,
-   "sessoes": 121,
+   "sessoes": 122,
    "semVoto": 1
   },
   "Valmir Jordani": {
-   "fav": 1845,
+   "fav": 1858,
    "con": 23,
    "conExec": 4,
    "nr": 12,
    "abs": 0,
    "pres": 0,
-   "sessoes": 121,
+   "sessoes": 122,
    "semVoto": 2
   },
   "Diogo de Pinho": {
-   "fav": 1843,
+   "fav": 1856,
    "con": 33,
    "conExec": 3,
    "nr": 2,
    "abs": 2,
    "pres": 0,
-   "sessoes": 121,
+   "sessoes": 122,
    "semVoto": 1
   },
   "Carlos Eduardo Cunha": {
-   "fav": 1856,
-   "con": 24,
+   "fav": 1868,
+   "con": 25,
    "conExec": 16,
    "nr": 0,
    "abs": 0,
    "pres": 0,
-   "sessoes": 121,
+   "sessoes": 122,
    "semVoto": 1
   },
   "Caroline Laís Bertoldi": {
-   "fav": 1858,
+   "fav": 1871,
    "con": 22,
    "conExec": 4,
    "nr": 0,
    "abs": 0,
    "pres": 0,
-   "sessoes": 121,
+   "sessoes": 122,
    "semVoto": 1
   },
   "Elaine Pickler": {
-   "fav": 1811,
-   "con": 37,
+   "fav": 1823,
+   "con": 38,
    "conExec": 19,
    "nr": 32,
    "abs": 0,
    "pres": 0,
-   "sessoes": 121,
+   "sessoes": 122,
    "semVoto": 2
   },
   "Elton Marcos Possamai": {
-   "fav": 1841,
-   "con": 39,
+   "fav": 1853,
+   "con": 40,
    "conExec": 25,
    "nr": 0,
    "abs": 0,
    "pres": 0,
-   "sessoes": 121,
+   "sessoes": 122,
    "semVoto": 1
   },
   "Fernanda Jacobi dos Santos": {
-   "fav": 1244,
-   "con": 13,
+   "fav": 1256,
+   "con": 14,
    "conExec": 6,
    "nr": 622,
    "abs": 1,
    "pres": 0,
-   "sessoes": 121,
+   "sessoes": 122,
    "semVoto": 43
   },
   "Flávio Augusto Ferri Molinari": {
-   "fav": 1772,
+   "fav": 1785,
    "con": 21,
    "conExec": 2,
    "nr": 87,
    "abs": 0,
    "pres": 0,
-   "sessoes": 121,
+   "sessoes": 122,
    "semVoto": 7
   },
   "Henrique Fritz": {
-   "fav": 1509,
-   "con": 21,
+   "fav": 1521,
+   "con": 22,
    "conExec": 8,
    "nr": 350,
    "abs": 0,
    "pres": 0,
-   "sessoes": 121,
+   "sessoes": 122,
    "semVoto": 22
   },
   "José Carlos Peixer": {
-   "fav": 1729,
+   "fav": 1742,
    "con": 25,
    "conExec": 5,
    "nr": 126,
    "abs": 0,
    "pres": 0,
-   "sessoes": 121,
+   "sessoes": 122,
    "semVoto": 14
   },
   "Lucio Vanderlinde": {
-   "fav": 1798,
-   "con": 41,
+   "fav": 1810,
+   "con": 42,
    "conExec": 25,
    "nr": 41,
    "abs": 0,
    "pres": 0,
-   "sessoes": 121,
+   "sessoes": 122,
    "semVoto": 2
   }
  },
@@ -286,7 +286,8 @@
    36,
    59,
    71,
-   87
+   87,
+   91
   ],
   "Jonatas Mizael Rosenbrock": [
    14,
@@ -398,7 +399,8 @@
    82,
    83,
    86,
-   89
+   89,
+   91
   ],
   "Caroline Laís Bertoldi": [
    1,
@@ -461,7 +463,8 @@
    86,
    88,
    89,
-   90
+   90,
+   91
   ],
   "Elton Marcos Possamai": [
    0,
@@ -502,7 +505,8 @@
    86,
    87,
    88,
-   89
+   89,
+   91
   ],
   "Fernanda Jacobi dos Santos": [
    3,
@@ -517,7 +521,8 @@
    87,
    88,
    89,
-   90
+   90,
+   91
   ],
   "Flávio Augusto Ferri Molinari": [
    13,
@@ -563,7 +568,8 @@
    46,
    70,
    84,
-   86
+   86,
+   91
   ],
   "José Carlos Peixer": [
    14,
@@ -633,7 +639,8 @@
    84,
    86,
    88,
-   89
+   89,
+   91
   ]
  },
  "divididas": [
@@ -1965,6 +1972,24 @@
     "Fernanda Jacobi dos Santos"
    ],
    "semAta": true
+  },
+  {
+   "data": "2026-11-30",
+   "materia": "Protocolo: [ 3218 / 2026 ] - Processo de Cassação",
+   "ementa": "Processo de Cassação nº 2/2026 – autoria do senhor Alexandre Gielow. Denúncia em face do Vereador Carlos Eduardo Cunha.",
+   "autoria": "Alexandre Gielow",
+   "rejeitada": true,
+   "resultado": "Rejeitado · 6 a favor · contra 7",
+   "contra": [
+    "Valentim Blasius",
+    "Carlos Eduardo Cunha",
+    "Elaine Pickler",
+    "Elton Marcos Possamai",
+    "Fernanda Jacobi dos Santos",
+    "Henrique Fritz",
+    "Lucio Vanderlinde"
+   ],
+   "semAta": true
   }
  ],
  "atas": [
@@ -2097,95 +2122,100 @@
    "num": 56,
    "ano": 2026,
    "data": "2026-11-26"
+  },
+  {
+   "num": 57,
+   "ano": 2026,
+   "data": "2026-11-30"
   }
  ],
  "presenca": {
   "Valentim Blasius": {
-   "pres": 118,
+   "pres": 119,
    "just": 0,
    "semJust": 1,
    "semAta": 2,
    "licenca": 0
   },
   "Jonatas Mizael Rosenbrock": {
-   "pres": 120,
+   "pres": 121,
    "just": 0,
    "semJust": 0,
    "semAta": 1,
    "licenca": 0
   },
   "Valmir Jordani": {
-   "pres": 119,
+   "pres": 120,
    "just": 0,
    "semJust": 0,
    "semAta": 2,
    "licenca": 0
   },
   "Diogo de Pinho": {
-   "pres": 120,
+   "pres": 121,
    "just": 0,
    "semJust": 0,
    "semAta": 1,
    "licenca": 0
   },
   "Carlos Eduardo Cunha": {
-   "pres": 120,
+   "pres": 121,
    "just": 0,
    "semJust": 0,
    "semAta": 1,
    "licenca": 0
   },
   "Caroline Laís Bertoldi": {
-   "pres": 120,
+   "pres": 121,
    "just": 0,
    "semJust": 0,
    "semAta": 1,
    "licenca": 0
   },
   "Elaine Pickler": {
-   "pres": 119,
+   "pres": 120,
    "just": 0,
    "semJust": 1,
    "semAta": 1,
    "licenca": 0
   },
   "Elton Marcos Possamai": {
-   "pres": 120,
+   "pres": 121,
    "just": 0,
    "semJust": 0,
    "semAta": 1,
    "licenca": 0
   },
   "Fernanda Jacobi dos Santos": {
-   "pres": 81,
+   "pres": 82,
    "just": 0,
    "semJust": 11,
    "semAta": 17,
    "licenca": 12
   },
   "Flávio Augusto Ferri Molinari": {
-   "pres": 114,
+   "pres": 115,
    "just": 0,
    "semJust": 6,
    "semAta": 1,
    "licenca": 0
   },
   "Henrique Fritz": {
-   "pres": 101,
+   "pres": 102,
    "just": 0,
    "semJust": 19,
    "semAta": 1,
    "licenca": 0
   },
   "José Carlos Peixer": {
-   "pres": 107,
+   "pres": 108,
    "just": 0,
    "semJust": 5,
    "semAta": 9,
    "licenca": 0
   },
   "Lucio Vanderlinde": {
-   "pres": 119,
+   "pres": 120,
    "just": 0,
    "semJust": 0,
    "semAta": 2,
@@ -3296,13 +3326,13 @@
   "infTotal": 871
  },
  "camara": {
-  "votacoes": 1880,
-  "sessoes": 121,
-  "rejeitadas": 19,
-  "divididas": 91,
-  "rejSemAta": 11,
-  "divSemAta": 31,
-  "votSemAta": 449,
+  "votacoes": 1893,
+  "sessoes": 122,
+  "rejeitadas": 20,
+  "divididas": 92,
+  "rejSemAta": 12,
+  "divSemAta": 32,
+  "votSemAta": 462,
   "propsTotal": 4844
  }
 }
