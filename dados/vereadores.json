@@ -6,7 +6,16 @@
   "funcao": "Presidente",
   "votosEleicao": 891,
   "perfil": "https://www.camaraindaial.sc.gov.br/camara/membros/show/17",
-  "token": "Blasius"
+  "token": "Blasius",
+  "votosEleicao_fonte": {
+   "fonte_url": "https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf",
+   "documento": "TRE-SC, relatório de totalização do município, 1º turno 2024",
+   "sha256_pdf": "07bb23ffb6a87d8b3ebc58ef8c516c6034d478f2493316dcfe9cbd90a1a64a83",
+   "conferido_em": "2026-12-02",
+   "como": "número de votos do candidato no relatório; confere com o valor acima",
+   "fonte_secundaria": "https://www.camaraindaial.sc.gov.br/camara/membros/show/17",
+   "fonte_secundaria_nota": "biografia oficial na Câmara (mesmo número)"
+  }
  },
  {
   "nome": "Jonatas Mizael Rosenbrock",
@@ -15,7 +24,16 @@
   "funcao": "Vice-presidente",
   "votosEleicao": 885,
   "perfil": "https://www.camaraindaial.sc.gov.br/camara/membros/show/294",
-  "token": "Rosenbrock"
+  "token": "Rosenbrock",
+  "votosEleicao_fonte": {
+   "fonte_url": "https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf",
+   "documento": "TRE-SC, relatório de totalização do município, 1º turno 2024",
+   "sha256_pdf": "07bb23ffb6a87d8b3ebc58ef8c516c6034d478f2493316dcfe9cbd90a1a64a83",
+   "conferido_em": "2026-12-02",
+   "como": "número de votos do candidato no relatório; confere com o valor acima",
+   "fonte_secundaria": "https://www.camaraindaial.sc.gov.br/camara/membros/show/294",
+   "fonte_secundaria_nota": "biografia oficial na Câmara (mesmo número)"
+  }
  },
  {
   "nome": "Valmir Jordani",
@@ -24,7 +42,16 @@
   "funcao": "1º secretário",
   "votosEleicao": 1036,
   "perfil": "https://www.camaraindaial.sc.gov.br/camara/membros/show/291",
-  "token": "Jordani"
+  "token": "Jordani",
+  "votosEleicao_fonte": {
+   "fonte_url": "https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf",
+   "documento": "TRE-SC, relatório de totalização do município, 1º turno 2024",
+   "sha256_pdf": "07bb23ffb6a87d8b3ebc58ef8c516c6034d478f2493316dcfe9cbd90a1a64a83",
+   "conferido_em": "2026-12-02",
+   "como": "número de votos do candidato no relatório; confere com o valor acima",
+   "fonte_secundaria": "https://www.camaraindaial.sc.gov.br/camara/membros/show/291",
+   "fonte_secundaria_nota": "biografia oficial na Câmara (mesmo número)"
+  }
  },
  {
   "nome": "Diogo de Pinho",
@@ -33,7 +60,16 @@
   "funcao": "2º secretário",
   "votosEleicao": 834,
   "perfil": "https://www.camaraindaial.sc.gov.br/camara/membros/show/5",
-  "token": "\\bPinho"
+  "token": "\\bPinho",
+  "votosEleicao_fonte": {
+   "fonte_url": "https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf",
+   "documento": "TRE-SC, relatório de totalização do município, 1º turno 2024",
+   "sha256_pdf": "07bb23ffb6a87d8b3ebc58ef8c516c6034d478f2493316dcfe9cbd90a1a64a83",
+   "conferido_em": "2026-12-02",
+   "como": "número de votos do candidato no relatório; confere com o valor acima",
+   "fonte_secundaria": "https://www.camaraindaial.sc.gov.br/camara/membros/show/5",
+   "fonte_secundaria_nota": "biografia oficial na Câmara (mesmo número)"
+  }
  },
  {
   "nome": "Carlos Eduardo Cunha",
@@ -42,7 +78,16 @@
   "funcao": "Vereador",
   "votosEleicao": 1413,
   "perfil": "https://www.camaraindaial.sc.gov.br/camara/membros/show/288",
-  "token": "\\bCunha\\b"
+  "token": "\\bCunha\\b",
+  "votosEleicao_fonte": {
+   "fonte_url": "https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf",
+   "documento": "TRE-SC, relatório de totalização do município, 1º turno 2024",
+   "sha256_pdf": "07bb23ffb6a87d8b3ebc58ef8c516c6034d478f2493316dcfe9cbd90a1a64a83",
+   "conferido_em": "2026-12-02",
+   "como": "número de votos do candidato no relatório; confere com o valor acima",
+   "fonte_secundaria": "https://www.camaraindaial.sc.gov.br/camara/membros/show/288",
+   "fonte_secundaria_nota": "biografia oficial na Câmara (mesmo número)"
+  }
  },
  {
   "nome": "Caroline Laís Bertoldi",
@@ -51,7 +96,16 @@
   "funcao": "Vereadora",
   "votosEleicao": 483,
   "perfil": "https://www.camaraindaial.sc.gov.br/camara/membros/show/298",
-  "token": "Bertoldi"
+  "token": "Bertoldi",
+  "votosEleicao_fonte": {
+   "fonte_url": "https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf",
+   "documento": "TRE-SC, relatório de totalização do município, 1º turno 2024",
+   "sha256_pdf": "07bb23ffb6a87d8b3ebc58ef8c516c6034d478f2493316dcfe9cbd90a1a64a83",
+   "conferido_em": "2026-12-02",
+   "como": "número de votos do candidato no relatório; confere com o valor acima",
+   "fonte_secundaria": "https://www.camaraindaial.sc.gov.br/camara/membros/show/298",
+   "fonte_secundaria_nota": "biografia oficial na Câmara (mesmo número)"
+  }
  },
  {
   "nome": "Elaine Pickler",
@@ -60,7 +114,16 @@
   "funcao": "Vereadora",
   "votosEleicao": 1414,
   "perfil": "https://www.camaraindaial.sc.gov.br/camara/membros/show/287",
-  "token": "Pickler"
+  "token": "Pickler",
+  "votosEleicao_fonte": {
+   "fonte_url": "https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf",
+   "documento": "TRE-SC, relatório de totalização do município, 1º turno 2024",
+   "sha256_pdf": "07bb23ffb6a87d8b3ebc58ef8c516c6034d478f2493316dcfe9cbd90a1a64a83",
+   "conferido_em": "2026-12-02",
+   "como": "número de votos do candidato no relatório; confere com o valor acima",
+   "fonte_secundaria": "https://www.camaraindaial.sc.gov.br/camara/membros/show/287",
+   "fonte_secundaria_nota": "biografia oficial na Câmara (mesmo número)"
+  }
  },
  {
   "nome": "Elton Marcos Possamai",
@@ -69,7 +132,16 @@
   "funcao": "Vereador",
   "votosEleicao": 1125,
   "perfil": "https://www.camaraindaial.sc.gov.br/camara/membros/show/6",
-  "token": "Possamai"
+  "token": "Possamai",
+  "votosEleicao_fonte": {
+   "fonte_url": "https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf",
+   "documento": "TRE-SC, relatório de totalização do município, 1º turno 2024",
+   "sha256_pdf": "07bb23ffb6a87d8b3ebc58ef8c516c6034d478f2493316dcfe9cbd90a1a64a83",
+   "conferido_em": "2026-12-02",
+   "como": "número de votos do candidato no relatório; confere com o valor acima",
+   "fonte_secundaria": "https://www.camaraindaial.sc.gov.br/camara/membros/show/6",
+   "fonte_secundaria_nota": "biografia oficial na Câmara (mesmo número)"
+  }
  },
  {
   "nome": "Fernanda Jacobi dos Santos",
@@ -78,7 +150,16 @@
   "funcao": "Vereadora",
   "votosEleicao": 668,
   "perfil": "https://www.camaraindaial.sc.gov.br/camara/membros/show/7",
-  "token": "Fernanda"
+  "token": "Fernanda",
+  "votosEleicao_fonte": {
+   "fonte_url": "https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf",
+   "documento": "TRE-SC, relatório de totalização do município, 1º turno 2024",
+   "sha256_pdf": "07bb23ffb6a87d8b3ebc58ef8c516c6034d478f2493316dcfe9cbd90a1a64a83",
+   "conferido_em": "2026-12-02",
+   "como": "número de votos do candidato no relatório; confere com o valor acima",
+   "fonte_secundaria": "https://www.camaraindaial.sc.gov.br/camara/membros/show/7",
+   "fonte_secundaria_nota": "biografia oficial na Câmara (mesmo número)"
+  }
  },
  {
   "nome": "Flávio Augusto Ferri Molinari",
@@ -87,7 +168,16 @@
   "funcao": "Vereador",
   "votosEleicao": 1098,
   "perfil": "https://www.camaraindaial.sc.gov.br/camara/membros/show/8",
-  "token": "Molinari"
+  "token": "Molinari",
+  "votosEleicao_fonte": {
+   "fonte_url": "https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf",
+   "documento": "TRE-SC, relatório de totalização do município, 1º turno 2024",
+   "sha256_pdf": "07bb23ffb6a87d8b3ebc58ef8c516c6034d478f2493316dcfe9cbd90a1a64a83",
+   "conferido_em": "2026-12-02",
+   "como": "número de votos do candidato no relatório; confere com o valor acima",
+   "fonte_secundaria": "https://www.camaraindaial.sc.gov.br/camara/membros/show/8",
+   "fonte_secundaria_nota": "biografia oficial na Câmara (mesmo número)"
+  }
  },
  {
   "nome": "Henrique Fritz",
@@ -96,7 +186,16 @@
   "funcao": "Vereador",
   "votosEleicao": 954,
   "perfil": "https://www.camaraindaial.sc.gov.br/camara/membros/show/299",
-  "token": "Fritz"
+  "token": "Fritz",
+  "votosEleicao_fonte": {
+   "fonte_url": "https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf",
+   "documento": "TRE-SC, relatório de totalização do município, 1º turno 2024",
+   "sha256_pdf": "07bb23ffb6a87d8b3ebc58ef8c516c6034d478f2493316dcfe9cbd90a1a64a83",
+   "conferido_em": "2026-12-02",
+   "como": "número de votos do candidato no relatório; confere com o valor acima",
+   "fonte_secundaria": "https://www.camaraindaial.sc.gov.br/camara/membros/show/299",
+   "fonte_secundaria_nota": "biografia oficial na Câmara (mesmo número)"
+  }
  },
  {
   "nome": "José Carlos Peixer",
@@ -105,7 +204,16 @@
   "funcao": "Vereador",
   "votosEleicao": 715,
   "perfil": "https://www.camaraindaial.sc.gov.br/camara/membros/show/69",
-  "token": "Peixer"
+  "token": "Peixer",
+  "votosEleicao_fonte": {
+   "fonte_url": "https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf",
+   "documento": "TRE-SC, relatório de totalização do município, 1º turno 2024",
+   "sha256_pdf": "07bb23ffb6a87d8b3ebc58ef8c516c6034d478f2493316dcfe9cbd90a1a64a83",
+   "conferido_em": "2026-12-02",
+   "como": "número de votos do candidato no relatório; confere com o valor acima",
+   "fonte_secundaria": "https://www.camaraindaial.sc.gov.br/camara/membros/show/69",
+   "fonte_secundaria_nota": "biografia oficial na Câmara (mesmo número)"
+  }
  },
  {
   "nome": "Lucio Vanderlinde",
@@ -114,6 +222,15 @@
   "funcao": "Vereador",
   "votosEleicao": 900,
   "perfil": "https://www.camaraindaial.sc.gov.br/camara/membros/show/292",
-  "token": "Vanderlinde"
+  "token": "Vanderlinde",
+  "votosEleicao_fonte": {
+   "fonte_url": "https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf",
+   "documento": "TRE-SC, relatório de totalização do município, 1º turno 2024",
+   "sha256_pdf": "07bb23ffb6a87d8b3ebc58ef8c516c6034d478f2493316dcfe9cbd90a1a64a83",
+   "conferido_em": "2026-12-02",
+   "como": "número de votos do candidato no relatório; confere com o valor acima",
+   "fonte_secundaria": "https://www.camaraindaial.sc.gov.br/camara/membros/show/292",
+   "fonte_secundaria_nota": "biografia oficial na Câmara (mesmo número)"
+  }
  }
 ]

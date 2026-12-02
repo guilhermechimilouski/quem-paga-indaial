@@ -10,7 +10,7 @@ Uso: python -m prefeitura.sem_licitacao
 """
 import json
 import re
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -67,10 +67,18 @@ def main():
         if not sl["disp"][0] and not sl["inex"][0]:
             print(f"Sem licitação {pasta.name}: nenhuma contratação no PNCP, mantido o que havia")
             continue
-        txt = json.dumps(sl, ensure_ascii=False, separators=(",", ":"))
+        # "dados até": último mês do ano que está no bruto. coletado_em só muda quando o conteúdo muda.
+        sl["ate"] = max(k for k in compras if k[:4] == pasta.name)
         arq = pasta / "sl.json"
-        if arq.exists() and arq.read_text(encoding="utf-8") == txt:
-            continue
+        if arq.exists():
+            try:
+                velho = json.loads(arq.read_text(encoding="utf-8"))
+            except ValueError:
+                velho = {}
+            if {k: v for k, v in velho.items() if k != "coletado_em"} == sl:
+                continue
+        sl["coletado_em"] = datetime.now().astimezone().isoformat(timespec="seconds")
+        txt = json.dumps(sl, ensure_ascii=False, separators=(",", ":"))
         arq.write_text(txt, encoding="utf-8")
         print(f"Sem licitação {pasta.name}: {sl['disp'][0]} dispensas (R$ {sl['disp'][1] / 1e6:.1f} mi), "
               f"{sl['inex'][0]} inexigibilidades (R$ {sl['inex'][1] / 1e6:.1f} mi), "

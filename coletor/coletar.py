@@ -71,8 +71,28 @@ def conectar():
             UNIQUE (sessao_data, materia, data_votacao, destino));
         CREATE TABLE IF NOT EXISTS votos (votacao_id INTEGER, vereador TEXT, voto TEXT, PRIMARY KEY (votacao_id, vereador));
         CREATE TABLE IF NOT EXISTS atas (ano INTEGER, numero INTEGER, data TEXT, link TEXT, texto TEXT, PRIMARY KEY (ano, numero));
+        -- Quando cada item foi coletado (rastreabilidade). Tabela à parte para não mudar as tabelas acima.
+        -- tipo: 'votacao' (chave = data da sessão), 'ata' (chave = 'AAAA-N'), 'proposicao' (chave = título).
+        -- Itens coletados antes de 02/12/2026 não têm registro: a data não foi guardada na época.
+        CREATE TABLE IF NOT EXISTS coletas (tipo TEXT, chave TEXT, coletado_em TEXT, PRIMARY KEY (tipo, chave));
     """)
     return con
+
+
+def agora_iso():
+    """Data e hora local em ISO 8601, com fuso (ex.: 2026-12-02T11:53:18-03:00)."""
+    return datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def marcar_coleta(con, tipo, chave, quando=None):
+    con.execute("CREATE TABLE IF NOT EXISTS coletas (tipo TEXT, chave TEXT, coletado_em TEXT, PRIMARY KEY (tipo, chave))")
+    con.execute("INSERT OR REPLACE INTO coletas VALUES (?,?,?)", (tipo, str(chave), quando or agora_iso()))
+
+
+def url_painel(data_sessao):
+    """PDF do painel eletrônico de votação da sessão (mesmo endereço usado pelo coletor e pela lista de pendentes)."""
+    from urllib.parse import quote
+    return f"{VOTACAO_PDF}?data={quote(data_sessao)}"
 
 
 def _bloqueio(texto):
@@ -122,6 +142,7 @@ def coletar_api(con, s, token, desde):
                 break
             con.execute("INSERT OR REPLACE INTO proposicoes VALUES (?,?,?,?,?,?)",
                         (p.get("titulo"), t["titulo"], p.get("data"), p.get("ementa"), p.get("autoria"), p.get("link")))
+            marcar_coleta(con, "proposicao", p.get("titulo"))
             n += 1
         con.commit()
         print(f"  {t['titulo']}: {n}")
@@ -214,6 +235,7 @@ def coletar_votacoes(con, s, desde, refazer=False):
                                   v["resultado"], v["tipo_votacao"])).fetchone()[0]
             con.executemany("INSERT OR REPLACE INTO votos VALUES (?,?,?)", [(vid, n, x) for n, x in v["votos"]])
         con.execute("UPDATE sessoes SET votacao_coletada=1, qtd_votacoes=? WHERE data=?", (len(vts), data))
+        marcar_coleta(con, "votacao", data)
         con.commit()
         print(f"  [{i}/{len(sessoes)}] {titulo}: {len(vts)} votações")
         time.sleep(PAUSA)
@@ -266,6 +288,7 @@ def coletar_atas(con, s, anos):
             txt = limpar_html(p.text)
             con.execute("INSERT OR REPLACE INTO atas VALUES (?,?,?,?,?)",
                         (ano, num, data_por_extenso(rotulo) or data_por_extenso(txt), url, txt[:60000]))
+            marcar_coleta(con, "ata", f"{ano}-{num}")
             novas += 1
             time.sleep(PAUSA)
         con.commit()

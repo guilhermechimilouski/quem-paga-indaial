@@ -117,6 +117,30 @@ def teste_sem_licitacao_so_regrava_ano_completo():
             sl.BRUTO, sl.DD = orig
 
 
+def teste_sem_licitacao_grava_dados_ate_e_coleta_so_quando_muda():
+    from prefeitura import sem_licitacao as sl
+    reg = {"modalidadeId": 8, "valorTotalHomologado": 10, "amparoLegal": {"nome": ""}, "objetoCompra": "x",
+           "orgaoEntidade": {"razaoSocial": "ORGAO", "cnpj": "1"}, "anoCompra": 2025, "sequencialCompra": 1}
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d)
+        (tmp / "dd" / "2025").mkdir(parents=True)
+        (tmp / "bruto.json").write_text(json.dumps({f"2025-{m:02d}": [reg] for m in range(1, 13)}), encoding="utf-8")
+        orig = (sl.BRUTO, sl.DD)
+        sl.BRUTO, sl.DD = tmp / "bruto.json", tmp / "dd"
+        arq = tmp / "dd" / "2025" / "sl.json"
+        try:
+            assert sl.main() == 0
+            j = json.loads(arq.read_text(encoding="utf-8"))
+            assert j["ate"] == "2025-12" and j["coletado_em"][:2] == "20"
+            # Conteúdo igual: o arquivo não é regravado (coletado_em não muda à toa).
+            j["coletado_em"] = "2000-01-01T00:00:00-03:00"
+            arq.write_text(json.dumps(j), encoding="utf-8")
+            assert sl.main() == 0
+            assert json.loads(arq.read_text(encoding="utf-8"))["coletado_em"] == "2000-01-01T00:00:00-03:00"
+        finally:
+            sl.BRUTO, sl.DD = orig
+
+
 if __name__ == "__main__":
     for nome, f in list(globals().items()):
         if nome.startswith("teste_"):

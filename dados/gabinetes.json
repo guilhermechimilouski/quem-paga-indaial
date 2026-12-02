@@ -38,5 +38,86 @@
  ],
  "LUCIO VANDERLINDE": [
   "JONAS MONTIBELER"
- ]
+ ],
+ "_fontes": {
+  "_regra": "vínculo assessor ↔ vereador pela biografia oficial de cada vereador no site da Câmara. coletado_em: data da primeira coleta (não registrada); conferido_em: data em que a biografia foi conferida de novo.",
+  "VALENTIM BLASIUS": {
+   "fonte_url": "https://www.camaraindaial.sc.gov.br/camara/membros/show/17",
+   "conferido_em": "2026-12-02",
+   "coletado_em": null,
+   "conferencia": "nome completo do assessor citado na biografia oficial"
+  },
+  "JONATAS MIZAEL ROSENBROCK": {
+   "fonte_url": "https://www.camaraindaial.sc.gov.br/camara/membros/show/294",
+   "conferido_em": "2026-12-02",
+   "coletado_em": null,
+   "conferencia": "nome completo do assessor citado na biografia oficial"
+  },
+  "VALMIR JORDANI": {
+   "fonte_url": "https://www.camaraindaial.sc.gov.br/camara/membros/show/291",
+   "conferido_em": "2026-12-02",
+   "coletado_em": null,
+   "conferencia": "nome completo do assessor citado na biografia oficial"
+  },
+  "DIOGO DE PINHO": {
+   "fonte_url": "https://www.camaraindaial.sc.gov.br/camara/membros/show/5",
+   "conferido_em": "2026-12-02",
+   "coletado_em": null,
+   "conferencia": "nome completo do assessor citado na biografia oficial"
+  },
+  "CARLOS EDUARDO CUNHA": {
+   "fonte_url": "https://www.camaraindaial.sc.gov.br/camara/membros/show/288",
+   "conferido_em": "2026-12-02",
+   "coletado_em": null,
+   "conferencia": "PENDENTE: a biografia cita o assessor só por parte do nome; ligação ao nome completo da folha a confirmar"
+  },
+  "CAROLINE LAIS BERTOLDI": {
+   "fonte_url": "https://www.camaraindaial.sc.gov.br/camara/membros/show/298",
+   "conferido_em": "2026-12-02",
+   "coletado_em": null,
+   "conferencia": "PENDENTE: a biografia cita o assessor só por parte do nome; ligação ao nome completo da folha a confirmar"
+  },
+  "ELAINE PICKLER": {
+   "fonte_url": "https://www.camaraindaial.sc.gov.br/camara/membros/show/287",
+   "conferido_em": "2026-12-02",
+   "coletado_em": null,
+   "conferencia": "nome completo do assessor citado na biografia oficial"
+  },
+  "ELTON MARCOS POSSAMAI": {
+   "fonte_url": "https://www.camaraindaial.sc.gov.br/camara/membros/show/6",
+   "conferido_em": "2026-12-02",
+   "coletado_em": null,
+   "conferencia": "nome completo do assessor citado na biografia oficial"
+  },
+  "FERNANDA JACOBI DOS SANTOS": {
+   "fonte_url": "https://www.camaraindaial.sc.gov.br/camara/membros/show/7",
+   "conferido_em": "2026-12-02",
+   "coletado_em": null,
+   "conferencia": "nome completo do assessor citado na biografia oficial"
+  },
+  "FLAVIO AUGUSTO FERRI MOLINARI": {
+   "fonte_url": "https://www.camaraindaial.sc.gov.br/camara/membros/show/8",
+   "conferido_em": "2026-12-02",
+   "coletado_em": null,
+   "conferencia": "nome completo do assessor citado na biografia oficial"
+  },
+  "HENRIQUE FRITZ": {
+   "fonte_url": "https://www.camaraindaial.sc.gov.br/camara/membros/show/299",
+   "conferido_em": "2026-12-02",
+   "coletado_em": null,
+   "conferencia": "nome completo do assessor citado na biografia oficial"
+  },
+  "JOSE CARLOS PEIXER": {
+   "fonte_url": "https://www.camaraindaial.sc.gov.br/camara/membros/show/69",
+   "conferido_em": "2026-12-02",
+   "coletado_em": null,
+   "conferencia": "nome completo do assessor citado na biografia oficial"
+  },
+  "LUCIO VANDERLINDE": {
+   "fonte_url": "https://www.camaraindaial.sc.gov.br/camara/membros/show/292",
+   "conferido_em": "2026-12-02",
+   "coletado_em": null,
+   "conferencia": "nome completo do assessor citado na biografia oficial"
+  }
+ }
 }

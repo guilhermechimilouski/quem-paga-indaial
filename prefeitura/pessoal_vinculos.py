@@ -135,6 +135,8 @@ def main():
     if not meses:
         print("Pessoal: nenhuma exportação em entrada/pessoal/AAAA-MM")
         return
+    from coletor import manifesto
+    manifesto.registrar_pessoal(ENTRADA)  # dados/fontes.json: portal, data e SHA-256 de cada CSV (nunca o conteúdo)
     SAIDA.write_text(json.dumps({"atualizado": f"{date.today():%d/%m/%Y}", "meses": meses}, ensure_ascii=False,
                                 separators=(",", ":")), encoding="utf-8")
 

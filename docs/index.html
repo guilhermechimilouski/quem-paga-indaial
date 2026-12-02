@@ -237,6 +237,12 @@ nav.tabs a[aria-current="page"]{border-color:var(--ink)}
 @media(max-width:640px){.hb a{grid-template-columns:96px 1fr 84px;gap:8px;font-size:13px}.hb b{font-size:11px}}
 .vzc{display:flex;align-items:flex-end;gap:10px;height:200px;padding-top:22px}.vzc div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}.vzc i{display:block;width:100%;max-width:70px;border-radius:7px 7px 0 0;background:var(--accent)}.vzc i.g{background:#6c717b}.vzc s{text-decoration:none;font:600 11px var(--mono);margin-bottom:5px;white-space:nowrap}.vzc u{text-decoration:none;font:600 12px var(--mono);color:var(--muted);margin-top:6px}
 .qp-info{display:flex;gap:8px;flex-wrap:wrap;width:100%}.qp-info a{font:700 13px var(--display);text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--surface2);white-space:nowrap}.qp-info a:hover{border-color:var(--accent)}.qp-info a.qp-pay{background:var(--accent);border-color:var(--accent);color:#0f1013}.qp-info a.qp-pay:hover{filter:brightness(1.1)}
+/* rastreabilidade: fonte, data da coleta, "dados até" e selos */
+.src{display:block;font:11px/1.4 var(--mono);color:var(--muted);margin-top:2px}.src a{color:var(--muted)}.src a:hover{color:var(--ink)}
+.ate{display:block;font:12px var(--mono);color:var(--muted);margin-top:2px}
+.selo{display:inline-block;font:600 10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:0 6px;border-radius:4px;border:1px solid var(--warn);color:var(--warn);vertical-align:middle;margin-left:6px;white-space:nowrap;cursor:help}
+.selo.auto{border-color:var(--grey);color:var(--muted)}
+.rrow .val small{display:block;font-size:11px;color:var(--muted)}
 </style>
 <script src="apoio.js"></script>
 </head>
@@ -260,7 +266,7 @@ nav.tabs a[aria-current="page"]{border-color:var(--ink)}
 <main class="wrap" id="app"></main>
 <!--VEREADORES--><nav class="wrap seo-links" aria-label="Páginas dos vereadores"><b>Vereadores de Indaial:</b><ul><li><a href="/vereador/carlos-eduardo-cunha/">Carlos Eduardo Cunha (MDB)</a></li><li><a href="/vereador/caroline-lais-bertoldi/">Caroline Laís Bertoldi (PP)</a></li><li><a href="/vereador/diogo-de-pinho/">Diogo de Pinho (PL)</a></li><li><a href="/vereador/elaine-pickler/">Elaine Pickler (PSDB)</a></li><li><a href="/vereador/elton-marcos-possamai/">Elton Marcos Possamai (NOVO)</a></li><li><a href="/vereador/fernanda-jacobi-dos-santos/">Fernanda Jacobi dos Santos (PL)</a></li><li><a href="/vereador/flavio-augusto-ferri-molinari/">Flávio Augusto Ferri Molinari (PSD)</a></li><li><a href="/vereador/henrique-fritz/">Henrique Fritz (MDB)</a></li><li><a href="/vereador/jonatas-mizael-rosenbrock/">Jonatas Mizael Rosenbrock (PODE)</a></li><li><a href="/vereador/jose-carlos-peixer/">José Carlos Peixer (PODE)</a></li><li><a href="/vereador/lucio-vanderlinde/">Lucio Vanderlinde (NOVO)</a></li><li><a href="/vereador/valentim-blasius/">Valentim Blasius (PSD)</a></li><li><a href="/vereador/valmir-jordani/">Valmir Jordani (UNIÃO)</a></li></ul></nav><!--/VEREADORES-->
 <footer class="wrap">
-  Fontes: <a href="https://www.camaraindaial.sc.gov.br/dadosabertos">API de dados abertos da Câmara de Indaial</a>, relatórios do painel eletrônico de votação, atas publicadas no site da Câmara e <a href="https://portalcamaraindaial.atende.net/transparencia/">Portal da Transparência da Câmara</a>. Projeto independente, sem vínculo partidário e sem opinião: só números com fonte. <a href="#sobre">Quem faz e como corrigir um erro</a>. <a href="#quem-paga">Quem paga o Quem paga?</a>
+  Fontes: <a href="https://www.camaraindaial.sc.gov.br/dadosabertos">API de dados abertos da Câmara de Indaial</a>, relatórios do painel eletrônico de votação, atas publicadas no site da Câmara e <a href="https://portalcamaraindaial.atende.net/transparencia/">Portal da Transparência da Câmara</a>. Projeto independente, sem vínculo partidário e sem opinião: só números com fonte. <a href="#sobre">Quem faz e como corrigir um erro</a>. <a href="#quem-paga">Quem paga o Quem paga?</a> <span id="ultexec"></span>
 </footer>
 <script>
 let D,C,V,P;
@@ -275,6 +281,51 @@ const short=n=>{const p=n.split(' ');return p[0]+' '+p[p.length-1]};
 const tcase=s=>s.replace(/\b([a-zà-ú])([a-zà-ú]*)/g,(m,a,b)=>(['de','da','do','das','dos','e'].includes(m)?m:a.toUpperCase()+b));
 const sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
 function delta(cur,prev,label){ if(!prev) return ''; const d=100*(cur-prev)/prev; const cls=Math.abs(d)<1?'flat':d>0?'up':'down'; return `<span class="delta ${cls}">${d>0?'▲':d<0?'▼':'•'} ${Math.abs(d).toLocaleString('pt-BR',{maximumFractionDigits:0})}% ${label}</span>`; }
+
+/* ---------- fonte, data da coleta e "dados até" (lidos do data.json; nunca uma data estimada) ---------- */
+const PORTAL='https://portalcamaraindaial.atende.net/transparencia/';
+const MESC=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const F=()=>(D&&D.fontes)||{};
+const SEMDATA=()=>F().texto_sem_data||'data de coleta não registrada (anterior a 02/12/2026)';
+function coleta(mapa){ // {referência: data ISO da coleta ou null}
+  const e=Object.entries(mapa||{}); const com=e.filter(x=>x[1]).map(x=>x[1]).sort();
+  if(!com.length) return SEMDATA();
+  const a=dt(com[0]), b=dt(com[com.length-1]), txt=a===b?`coletado em ${a}`:`coletado entre ${a} e ${b}`;
+  return com.length===e.length?txt:`${txt} (${com.length} de ${e.length}); demais: ${SEMDATA()}`;
+}
+// data.json antigo (sem o bloco fontes): não mostra fonte nem coleta, em vez de afirmar uma data que não sabe.
+const TEMF=()=>!!(D&&D.fontes);
+const fonte=(url,mapa,rot='fonte')=>!TEMF()?'':`<span class="src"><a href="${esc(url)}" target="_blank" rel="noopener">${rot}</a> · ${esc(coleta(mapa))}</span>`;
+const ate=t=>{const s=String(t).split(' · ').filter(x=>x&&x!=='–').join(' · '); return s?`<span class="ate">dados até ${s}</span>`:''};
+const pick=(o,ks)=>Object.fromEntries(ks.map(k=>[k,(o||{})[k]??null]));
+const SESS=()=>(D.sessoes||[]).slice().sort((a,b)=>a.data.localeCompare(b.data));
+const ultSessao=()=>{const s=SESS(); return s.length?s[s.length-1]:null};
+const ultMesIso=()=>C.folhaMensal[C.folhaMensal.length-1].m;
+const FT={
+  folhaMes:()=>fonte((F().folha||{}).url||PORTAL,pick((F().folha||{}).coletado_em,[ultMesIso()])),
+  folha:()=>fonte((F().folha||{}).url||PORTAL,(F().folha||{}).coletado_em||{x:null}),
+  diarias:anos=>fonte((F().diarias||{}).url||PORTAL,pick((F().diarias||{}).coletado_em,anos)),
+  despesas:()=>fonte((F().despesas||{}).url||PORTAL,{d:(F().despesas||{}).coletado_em||null}),
+  votacoes:()=>{const u=ultSessao(); return fonte(u&&u.painel_url||'https://www.camaraindaial.sc.gov.br/',Object.fromEntries(SESS().map(s=>[s.data,s.painel_coletado_em||null])),'fonte (painel de votação de cada sessão; link: a última)')},
+  presenca:()=>{const u=ultSessao(); if(!TEMF()) return ''; return `<span class="src"><a href="${esc(u&&(u.ata_url||u.painel_url)||'https://www.camaraindaial.sc.gov.br/')}" target="_blank" rel="noopener">fonte (atas; sem ata, o painel)</a> · ${esc(coleta(Object.fromEntries(SESS().map(s=>[s.data,(s.base==='ata'?s.ata_coletada_em:s.painel_coletado_em)||null]))))}</span>`},
+  props:()=>fonte((F().proposicoes||{}).url||'https://www.camaraindaial.sc.gov.br/dadosabertos',{p:(F().proposicoes||{}).coletado_em||null})
+};
+const ATE={
+  folha:()=>D.ultimoMes+' (folha)',
+  diarias:a=>{const c=((F().diarias||{}).coletado_em||{})[a]; if(!TEMF()) return a+' (diárias)'; return c?`${dt(c)} (exportação das diárias de ${a})`:`${a} (diárias, ${SEMDATA()})`},
+  despesas:()=>esc(C.despesas.periodo)+' (despesas)',
+  votacoes:()=>{const u=ultSessao(); return u?dt(u.data)+' (última sessão lida)':'–'},
+  props:()=>{const c=(F().proposicoes||{}).coletado_em; if(!TEMF()) return '–'; return c?dt(c)+' (proposições)':'a última coleta das proposições ('+SEMDATA()+')'}
+};
+const lk=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
+const linksVot=d=>!TEMF()?'':`<span class="src">${d.fonte_url?lk(d.fonte_url,'fonte: painel'):'fonte: painel (link não registrado)'}${d.proposicao_url?' · '+lk(d.proposicao_url,'proposição'):''} · ${esc(coleta({x:d.coletado_em||null}))}</span>`;
+const nPainel=()=>SESS().filter(s=>s.base==='painel').length;
+const SELO_EST='<span class="selo" title="Calculado pelo site, não publicado pela Câmara: 20% sobre os salários (Lei 8.212/1991, art. 22, I). Não inclui RAT/FAP.">estimado</span>';
+const seloAuto=t=>`<span class="selo auto" title="${esc(t)}">classificação automática</span>`;
+const AUTO_TEMA='Tema definido pelo site a partir de palavras-chave na ementa (ex.: roçada, buraco, lâmpada). Pode errar.';
+const AUTO_REP='Calculado pelo site: mesmo tema por palavra-chave e mesma rua lida do texto da indicação. Pode errar.';
+const AUTO_EXEC='Calculado pelo site: votação em que a autoria registrada no painel cita "Executivo" ou "Prefeito". Pode errar.';
+const AUTO_PAINEL='Em sessão sem ata publicada, a presença é inferida pelo voto no painel eletrônico: quem votou conta como presente.';
 
 const presTot=p=>p.pres+p.just+p.licenca+p.semJust;
 const presPct=v=>100*v.presenca.pres/presTot(v.presenca);
@@ -312,24 +363,25 @@ function compareMonths(a,b){ const W=680,H=190,pad=34,n=a.length,max=Math.max(..
 
 /* ---------- rankings ---------- */
 const RANKS=[
-  {id:'presenca',t:'Presença',f:v=>presPct(v),fmt:v=>pct(v,100),cls:'ok',note:'Percentual de sessões em plenário (ordinárias e extraordinárias) em que o vereador esteve presente. Faltas registradas em ata contam como ausência; licenças aparecem separadas na página de cada um.'},
-  {id:'custo',t:'Custo no mandato',f:v=>v.custo.mandato.total,fmt:v=>mil(v),cls:'acc',note:'Salário do vereador + salários do(s) assessor(es) com 13º e férias + diárias + INSS estimado pago pela Câmara, desde jan/2025. O presidente aparece no topo porque o cargo inclui dois assessores da Presidência e salário maior.'},
-  {id:'diarias',t:'Diárias',f:v=>v.custo.mandato.diarias,fmt:v=>brl(v,0),cls:'acc',note:'Valor pago em diárias de viagem ao próprio vereador em 2025 e 2026.'},
-  {id:'pl',t:'Projetos de lei',f:v=>v.props.pl_substantivo||0,fmt:v=>num(v),note:'Só projetos sobre regras e serviços. Nomes de rua, títulos e datas comemorativas estão de fora (veja a página de cada vereador).'},
-  {id:'info',t:'Pedidos de informação',f:v=>v.props.req_info||0,fmt:v=>num(v),note:'Requerimentos que pedem explicações à Prefeitura: é a principal ferramenta de fiscalização do vereador.'},
-  {id:'ind',t:'Indicações',f:v=>v.props.indicacao||0,fmt:v=>num(v),note:'Pedidos de obra ou serviço (buraco, roçada, iluminação…) enviados à Prefeitura. Indicar não obriga a Prefeitura a fazer.'},
-  {id:'rep',t:'Pedidos repetidos',f:v=>v.pedidos.selfRep,fmt:v=>num(v),cls:'acc',note:'Indicações do mesmo vereador para o mesmo tipo de serviço na mesma rua, feitas mais de uma vez. Pode indicar problema não resolvido pela Prefeitura ou pedido em série.'},
-  {id:'contra',t:'Votos contra',f:v=>v.votos.con,fmt:v=>num(v),note:'Quantas vezes votou contra o que estava em votação. Não é bom nem ruim por si: veja em quais projetos na página de cada um.'},
-  {id:'homen',t:'Homenagens',f:v=>(v.props.mocao_homenagem||0)+(v.props.pl_homenagem||0)+(v.props.pl_rua||0),fmt:v=>num(v),note:'Moções de aplauso, nomes de rua, títulos de cidadão, utilidade pública e datas comemorativas.'}
+  {id:'presenca',t:'Presença',f:v=>presPct(v),fmt:v=>pct(v,100),cls:'ok',selo:()=>nPainel()?seloAuto(AUTO_PAINEL):'',src:()=>FT.presenca()+ate(ATE.votacoes()),note:()=>`Percentual de sessões em plenário (ordinárias e extraordinárias) em que o vereador esteve presente. Faltas registradas em ata contam como ausência; licenças aparecem separadas na página de cada um.${nPainel()?` Em ${nPainel()} sessões sem ata publicada, a presença foi inferida pelo voto no painel eletrônico.`:''}`},
+  {id:'custo',t:'Custo no mandato',f:v=>v.custo.mandato.total,fmt:(x,v)=>`${mil(x)}<small>sem INSS estimado: ${mil(x-v.custo.mandato.patronal)}</small>`,cls:'acc',selo:()=>SELO_EST,src:()=>FT.folha()+FT.diarias(Object.keys(C.diarias))+ate(ATE.folha()),note:()=>'Inclui estimativa: salário do vereador + salários do(s) assessor(es) com 13º e férias + diárias + INSS pago pela Câmara, estimado em 20% sobre os salários (a Câmara não publica esse valor por pessoa), desde jan/2025. Abaixo de cada valor, o custo sem a estimativa. O presidente aparece no topo porque o cargo inclui dois assessores da Presidência e salário maior.'},
+  {id:'diarias',t:'Diárias',f:v=>v.custo.mandato.diarias,fmt:v=>brl(v,0),cls:'acc',src:()=>FT.diarias(Object.keys(C.diarias))+ate(ATE.diarias(Object.keys(C.diarias).sort().pop())),note:'Valor pago em diárias de viagem ao próprio vereador em 2025 e 2026.'},
+  {id:'pl',t:'Projetos de lei',f:v=>v.props.pl_substantivo||0,fmt:v=>num(v),src:()=>FT.props()+ate(ATE.props()),note:'Só projetos sobre regras e serviços. Nomes de rua, títulos e datas comemorativas estão de fora (veja a página de cada vereador).'},
+  {id:'info',t:'Pedidos de informação',f:v=>v.props.req_info||0,fmt:v=>num(v),src:()=>FT.props()+ate(ATE.props()),note:'Requerimentos que pedem explicações à Prefeitura: é a principal ferramenta de fiscalização do vereador.'},
+  {id:'ind',t:'Indicações',f:v=>v.props.indicacao||0,fmt:v=>num(v),src:()=>FT.props()+ate(ATE.props()),note:'Pedidos de obra ou serviço (buraco, roçada, iluminação…) enviados à Prefeitura. Indicar não obriga a Prefeitura a fazer.'},
+  {id:'rep',t:'Pedidos repetidos',f:v=>v.pedidos.selfRep,fmt:v=>num(v),cls:'acc',selo:()=>seloAuto(AUTO_REP),src:()=>FT.props()+ate(ATE.props()),note:'Indicações do mesmo vereador para o mesmo tipo de serviço na mesma rua, feitas mais de uma vez. Tema e rua são lidos automaticamente do texto. Pode indicar problema não resolvido pela Prefeitura ou pedido em série.'},
+  {id:'contra',t:'Votos contra',f:v=>v.votos.con,fmt:v=>num(v),src:()=>FT.votacoes()+ate(ATE.votacoes()),note:'Quantas vezes votou contra o que estava em votação. Não é bom nem ruim por si: veja em quais projetos na página de cada um.'},
+  {id:'homen',t:'Homenagens',f:v=>(v.props.mocao_homenagem||0)+(v.props.pl_homenagem||0)+(v.props.pl_rua||0),fmt:v=>num(v),src:()=>FT.props()+ate(ATE.props()),note:'Moções de aplauso, nomes de rua, títulos de cidadão, utilidade pública e datas comemorativas.'}
 ];
 function rankList(id){
   const r=RANKS.find(x=>x.id===id); const arr=V.map(v=>({v,val:r.f(v)})).sort((a,b)=>b.val-a.val); const max=Math.max(...arr.map(a=>a.val))||1;
-  return `<div class="rank">${arr.map((a,i)=>`<a class="rrow" href="#v-${a.v.slug}"><span class="pos">${i+1}º</span><span class="nm">${esc(short(a.v.nome))} <span class="party">${a.v.partido}</span></span><span class="track"><i class="${r.cls||''}" style="width:${Math.max(2,100*a.val/max)}%"></i></span><span class="val">${r.fmt(a.val)}</span></a>`).join('')}</div><p class="rank-note">${r.note}</p>`;
+  const note=typeof r.note==='function'?r.note():r.note;
+  return `<div class="rank">${arr.map((a,i)=>`<a class="rrow" href="#v-${a.v.slug}"><span class="pos">${i+1}º</span><span class="nm">${esc(short(a.v.nome))} <span class="party">${a.v.partido}</span></span><span class="track"><i class="${r.cls||''}" style="width:${Math.max(2,100*a.val/max)}%"></i></span><span class="val">${r.fmt(a.val,a.v)}</span></a>`).join('')}</div><p class="rank-note">${r.selo?r.selo()+' ':''}${note}</p>${r.src?r.src():''}`;
 }
 function rankings(sel='presenca',compact=false){
   return `<section class="card" id="rk">
     <div class="sec-head"><h2>Rankings</h2><p>Os 13 vereadores em ordem, sem nota final. Escolha o que quer comparar.</p></div>
-    <div class="rank-tabs" role="group" aria-label="Escolher ranking">${RANKS.map(r=>`<button type="button" data-rk="${r.id}" aria-pressed="${r.id===sel}">${r.t}</button>`).join('')}</div>
+    <div class="rank-tabs" role="group" aria-label="Escolher ranking">${RANKS.map(r=>`<button type="button" data-rk="${r.id}" aria-pressed="${r.id===sel}">${r.t}${r.id==='custo'?' (com estimativa)':''}</button>`).join('')}</div>
     <div id="rkbody">${rankList(sel)}</div>
   </section>`;
 }
@@ -347,7 +399,7 @@ function vcards(){
       <div class="vhead"><span class="avatar" aria-hidden="true">${ini(v.nome)}</span>
         <div style="min-width:0"><div class="vname">${esc(v.nome)}</div><div class="vmeta"><span class="party">${v.partido}</span>${v.funcao}</div></div></div>
       <div class="vstats">
-        <div><b>${mil(v.custo.mandato.total)}</b>custo no mandato</div>
+        <div><b>${mil(v.custo.mandato.total)}</b>custo no mandato (inclui INSS estimado)</div>
         <div><b>${pct(v.presenca.pres,presTot(v.presenca),0)}</b>presença</div>
         <div><b>${v.props.req_info||0}</b>pedidos de informação</div>
       </div>
@@ -360,33 +412,34 @@ function home(){
   <section class="hero home">
     <h1>Quem paga, <span>Indaial?</span></h1>
     <p>Você. Aqui está quanto custa, como vota e o que faz cada um dos 13 vereadores, com dados oficiais da Câmara e do Portal da Transparência.</p>
-    <div class="stamp"><b>ATUALIZADO</b> Mandato 2025–2028 · dados até ${D.atualizado}</div>
+    <div class="stamp"><b>MANDATO 2025–2028</b> cada bloco mostra até quando vão os seus dados</div>
   </section>
 
   <section>
-    <div class="sec-head"><h2>Quanto custa</h2><p>Valores brutos pagos pela Câmara, de ${D.periodoFolha}.</p></div>
+    <div class="sec-head"><h2>Quanto custa</h2><p>Valores brutos pagos pela Câmara, de ${D.periodoFolha}.${ate(ATE.folha()+' · '+ATE.diarias('2026'))}</p></div>
     <div class="kpis">
-      <div class="kpi hot"><span class="lab">Folha da Câmara no mandato</span><span class="n">${mil(k.folhaMandato)}</span><span class="exp">Tudo o que a Câmara pagou a vereadores e servidores (${k.folhaPessoasMes} pessoas hoje), com 13º e férias.</span>${delta(k.folhaMandato,k.folhaAnteriorMesmoPeriodo,'vs. 2021–22')}<span class="exp" style="font-size:12px">Mesmos 22 meses da legislatura passada, sem correção pela inflação.</span></div>
-      <div class="kpi"><span class="lab">Vereadores e gabinetes</span><span class="n">${mil(k.gabinetesMandato)}</span><span class="exp">Salários dos 13 vereadores e dos assessores de cada gabinete. Sozinho, é ${pct(k.gabinetesMandato,k.folhaMandato,0)} da folha.</span></div>
-      <div class="kpi"><span class="lab">Custo médio de um gabinete</span><span class="n">${brl(k.gabineteMedioMes,0)}</span><span class="exp">Por mês: salário do vereador + assessor, no último mês publicado.</span></div>
-      <div class="kpi hot"><span class="lab">Diárias de viagem em 2026</span><span class="n">${brl(k.diarias['2026'],0)}</span><span class="exp">Pagas a vereadores e servidores. Em 2025 foram ${brl(k.diarias['2025'],0)}.</span>${delta(k.diarias['2026'],k.diarias['2025'],'vs. 2025')} ${delta(k.diarias['2026'],k.diariasMediaAnterior,'vs. média 2021–24')}</div>
+      <div class="kpi hot"><span class="lab">Folha da Câmara no mandato</span><span class="n">${mil(k.folhaMandato)}</span><span class="exp">Tudo o que a Câmara pagou a vereadores e servidores (${k.folhaPessoasMes} pessoas hoje), com 13º e férias.</span>${delta(k.folhaMandato,k.folhaAnteriorMesmoPeriodo,'vs. 2021–22')}<span class="exp" style="font-size:12px">Mesmos 22 meses da legislatura passada, sem correção pela inflação.</span>${FT.folha()}</div>
+      <div class="kpi"><span class="lab">Vereadores e gabinetes</span><span class="n">${mil(k.gabinetesMandato)}</span><span class="exp">Salários dos 13 vereadores e dos assessores de cada gabinete. Sozinho, é ${pct(k.gabinetesMandato,k.folhaMandato,0)} da folha.</span>${FT.folha()}</div>
+      <div class="kpi"><span class="lab">Custo médio de um gabinete</span><span class="n">${brl(k.gabineteMedioMes,0)}</span><span class="exp">Por mês: salário do vereador + assessor, no último mês publicado (${D.ultimoMes}).</span>${FT.folhaMes()}</div>
+      <div class="kpi hot"><span class="lab">Diárias de viagem em 2026</span><span class="n">${brl(k.diarias['2026'],0)}</span><span class="exp">Pagas a vereadores e servidores. Em 2025 foram ${brl(k.diarias['2025'],0)}.</span>${delta(k.diarias['2026'],k.diarias['2025'],'vs. 2025')} ${delta(k.diarias['2026'],k.diariasMediaAnterior,'vs. média 2021–24')}${FT.diarias(Object.keys(k.diariasHist||{}))}</div>
     </div>
   </section>
 
   <section>
-    <div class="sec-head"><h2>Como trabalha</h2><p>${num(k.sessoes)} sessões em plenário e ${num(k.votacoes)} votações desde janeiro de 2025.</p></div>
+    <div class="sec-head"><h2>Como trabalha</h2><p>${num(k.sessoes)} sessões em plenário e ${num(k.votacoes)} votações desde janeiro de 2025.${ate(ATE.votacoes()+' · '+ATE.props())}</p></div>
     <div class="kpis">
-      <div class="kpi"><span class="lab">Presença média</span><span class="n">${presGeral.toLocaleString('pt-BR',{maximumFractionDigits:1})}%</span><span class="exp">Das sessões, em média, com cada vereador presente.</span></div>
-      <div class="kpi"><span class="lab">Votações sem nenhum voto contra</span><span class="n">${pct(k.votacoes-k.divididas,k.votacoes)}</span><span class="exp">Só ${k.divididas} votações tiveram alguém contra. ${k.rejeitadas} projetos ou pedidos foram rejeitados no mandato inteiro.</span></div>
-      <div class="kpi"><span class="lab">Pedidos à Prefeitura</span><span class="n">${num(P.indTotal)}</span><span class="exp">Indicações de obra e serviço. ${pct(P.indT['Buracos, asfalto e manutenção de ruas'],P.indTotal,0)} são sobre buracos e manutenção de ruas.</span></div>
-      <div class="kpi hot"><span class="lab">Sessões sem ata publicada</span><span class="n">${D.atas.length}</span><span class="exp">E ${k.rejSemAta} das ${k.rejeitadas} rejeições do mandato aconteceram justamente nessas sessões.</span></div>
+      <div class="kpi"><span class="lab">Presença média${nPainel()?seloAuto(AUTO_PAINEL):''}</span><span class="n">${presGeral.toLocaleString('pt-BR',{maximumFractionDigits:1})}%</span><span class="exp">Das sessões, em média, com cada vereador presente.${nPainel()?` Em ${nPainel()} sessões sem ata, a presença foi inferida pelo voto no painel.`:''}</span>${FT.presenca()}</div>
+      <div class="kpi"><span class="lab">Votações sem nenhum voto contra</span><span class="n">${pct(k.votacoes-k.divididas,k.votacoes)}</span><span class="exp">Só ${k.divididas} votações tiveram alguém contra. ${k.rejeitadas} projetos ou pedidos foram rejeitados no mandato inteiro.</span>${FT.votacoes()}</div>
+      <div class="kpi"><span class="lab">Pedidos à Prefeitura</span><span class="n">${num(P.indTotal)}</span><span class="exp">Indicações de obra e serviço. ${pct(P.indT['Buracos, asfalto e manutenção de ruas'],P.indTotal,0)} são sobre buracos e manutenção de ruas ${seloAuto(AUTO_TEMA)}.</span>${FT.props()}</div>
+      <div class="kpi hot"><span class="lab">Sessões sem ata publicada</span><span class="n">${D.atas.length}</span><span class="exp">E ${k.rejSemAta} das ${k.rejeitadas} rejeições do mandato aconteceram justamente nessas sessões.</span>${FT.votacoes()}</div>
     </div>
   </section>
 
   <div class="grid g2">
     <section class="card">
       <h3>Para onde vai o dinheiro da Câmara</h3>
-      <p class="sub">Valores pagos em ${esc(C.despesas.periodo)}. Total: ${brl(C.despesas.pagoTotal,0)}.</p>
+      <p class="sub">Valores pagos em ${esc(C.despesas.periodo)}. Total: ${brl(C.despesas.pagoTotal,0)}.${ate(ATE.despesas())}</p>
+      ${FT.despesas()}
       <div class="line receipt"><span>Salários, gratificações, 13º e férias</span><span class="v">${mil(C.despesas.itens.filter(i=>/Salários|Gratifica|13º|Férias/.test(i[0])).reduce((a,i)=>a+i[1],0))}</span></div>
       <p class="sub" style="margin:12px 0 8px">Além dos salários:</p>
       ${moneyBars(C.despesas.itens.filter(i=>!/Salários|Gratifica|13º|Férias/.test(i[0])).slice(0,12))}
@@ -397,13 +450,15 @@ function home(){
       <p class="sub">Câmara inteira (vereadores e servidores). Legislatura passada em cinza.</p>
       ${yearBars(C.diariasHist)}
       <p class="note">2026 já é o dobro de 2025, mas ainda abaixo da média de ${brl(C.diariasMediaAnterior,0)} por ano da legislatura passada.</p>
+      ${FT.diarias(Object.keys(C.diariasHist||{}))}${ate(ATE.diarias('2026'))}
     </section>
   </div>
   <section class="card">
     <h3>Folha da Câmara mês a mês</h3>
     <p class="sub">Vermelho: este mandato. Cinza: mesmos meses da legislatura passada (2021–2022). Picos em julho e dezembro são férias e 13º.</p>
     ${compareMonths(C.folhaMensal,C.folhaMensalAnt)}
-    <p class="note">Valores nominais, sem correção pela inflação. O salário de vereador passou de ${brl(C.subsidio2025)} em 2025 para ${brl(C.subsidio2026)} em 2026.</p>
+    <p class="note">Valores nominais, sem correção pela inflação. O salário de vereador passou de ${brl(C.subsidio2025)} em 2025 para ${brl(C.subsidio2026)} em 2026 (valores pagos na folha).</p>
+    ${FT.folha()}${ate(ATE.folha())}
   </section>
 
   ${rankings()}
@@ -427,35 +482,38 @@ function vereador(v){
   <a class="back" href="#vereadores">← Todos os vereadores</a>
   <section class="card">
     <div class="profile"><span class="avatar big" aria-hidden="true">${ini(v.nome)}</span>
-      <div><h2>${esc(v.nome)}</h2><div class="vmeta"><span class="party">${v.partido}</span>${v.funcao} · ${num(v.votosEleicao)} votos em 2024 · <a href="${v.perfil}">perfil oficial e foto</a></div></div></div>
+      <div><h2>${esc(v.nome)}</h2><div class="vmeta"><span class="party">${v.partido}</span>${v.funcao} · ${num(v.votosEleicao)} votos em 2024 (<a href="https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf" target="_blank" rel="noopener">fonte: TRE-SC</a>) · <a href="${v.perfil}">perfil oficial e foto</a></div></div></div>
   </section>
   <div class="kpis">
-    <div class="kpi hot"><span class="lab">Custo no mandato</span><span class="n">${mil(m.total)}</span><span class="exp">Vereador + gabinete + diárias, de ${D.periodoFolha}.</span></div>
-    <div class="kpi"><span class="lab">Presença</span><span class="n">${pct(pr.pres,pt)}</span><span class="exp">${pr.pres} de ${pt} sessões.${pr.semAta?` ${pr.semAta} sem ata publicada e sem voto não entra${pr.semAta>1?'m':''} na conta.`:''}</span></div>
-    <div class="kpi"><span class="lab">Pedidos de informação</span><span class="n">${p.req_info||0}</span><span class="exp">Requerimentos de fiscalização à Prefeitura.</span></div>
-    <div class="kpi"><span class="lab">Votos contra</span><span class="n">${vt.con}</span><span class="exp">Em ${num(tot)} votações.</span></div>
+    <div class="kpi hot"><span class="lab">Custo no mandato${SELO_EST}</span><span class="n">${mil(m.total)}</span><span class="exp">Vereador + gabinete + diárias + INSS estimado, de ${D.periodoFolha}. Sem a estimativa do INSS: ${mil(m.total-m.patronal)}.</span>${FT.folha()}</div>
+    <div class="kpi"><span class="lab">Presença${nPainel()?seloAuto(AUTO_PAINEL):''}</span><span class="n">${pct(pr.pres,pt)}</span><span class="exp">${pr.pres} de ${pt} sessões.${pr.semAta?` ${pr.semAta} sem ata publicada e sem voto não entra${pr.semAta>1?'m':''} na conta.`:''}</span>${FT.presenca()}</div>
+    <div class="kpi"><span class="lab">Pedidos de informação</span><span class="n">${p.req_info||0}</span><span class="exp">Requerimentos de fiscalização à Prefeitura.</span>${FT.props()}</div>
+    <div class="kpi"><span class="lab">Votos contra</span><span class="n">${vt.con}</span><span class="exp">Em ${num(tot)} votações.</span>${FT.votacoes()}</div>
   </div>
   <div class="grid g2">
     <section class="card">
       <h3>Quanto custa por mês</h3>
-      <p class="sub">Último mês publicado (${D.ultimoMes}), valores brutos.</p>
+      <p class="sub">Último mês publicado (${D.ultimoMes}), valores brutos.${ate(ATE.folha())}</p>
       <div class="receipt">
         <div class="line"><span>Salário de vereador${v.funcao==='Presidente'?' (presidente)':''}</span><span class="v">${brl(c.mesAtual.subsidio)}</span></div>
         ${ass}
         <div class="total"><span>Por mês</span><span class="v">${brl(c.mesAtual.total)}</span></div>
       </div>
       ${v.funcao==='Presidente'?'<p class="note">Os assessores acima são cargos da Presidência da Câmara, não do gabinete pessoal.</p>':''}
+      ${FT.folhaMes()}
     </section>
     <section class="card">
       <h3>Quanto já custou no mandato</h3>
-      <p class="sub">Soma de ${D.periodoFolha}.</p>
+      <p class="sub">Soma de ${D.periodoFolha}.${ate(ATE.folha()+' · '+ATE.diarias('2026'))}</p>
       <div class="receipt">
         <div class="line"><span>Salários do vereador</span><span class="v">${brl(m.subsidio)}</span></div>
         <div class="line"><span>${v.funcao==='Presidente'?'Assessores da Presidência':'Salários do(s) assessor(es)'}<small>com 13º, férias e rescisões</small></span><span class="v">${brl(m.assessores)}</span></div>
         <div class="line"><span>Diárias de viagem do vereador</span><span class="v">${brl(m.diarias)}</span></div>
-        <div class="line"><span>INSS pago pela Câmara<small>estimativa: 20% sobre os salários acima</small></span><span class="v">${brl(m.patronal)}</span></div>
-        <div class="total"><span>Total</span><span class="v">${brl(m.total)}</span></div>
+        <div class="line"><span>Total sem a estimativa</span><span class="v">${brl(m.total-m.patronal)}</span></div>
+        <div class="line"><span>INSS pago pela Câmara${SELO_EST}<small>estimativa: 20% sobre os salários acima</small></span><span class="v">${brl(m.patronal)}</span></div>
+        <div class="total"><span>Total com a estimativa</span><span class="v">${brl(m.total)}</span></div>
       </div>
+      ${FT.folha()}${FT.diarias(Object.keys(C.diarias))}
       <p class="note">Vereador não recebe 13º nem férias. ${c.assessorDesde&&c.assessorDesde!=='2025-01'?`O assessor atual aparece na folha a partir de ${c.assessorDesde.slice(5)}/${c.assessorDesde.slice(0,4)}; quem ocupava o gabinete antes ainda não foi identificado, então o custo real pode ser maior. `:''}Passagens aéreas são contratadas pela Câmara e ainda não estão separadas por pessoa.</p>
     </section>
   </div>
@@ -463,14 +521,16 @@ function vereador(v){
     <h3>Custo do gabinete mês a mês</h3>
     <p class="sub">Preto: salário do vereador · vermelho: assessor(es).</p>
     ${monthly(c.serie,'v','a')}
+    ${FT.folha()}${ate(ATE.folha())}
   </section>
   <div class="grid g2">
     <section class="card">
-      <h3>Presença nas sessões</h3>
+      <h3>Presença nas sessões${nPainel()?seloAuto(AUTO_PAINEL):''}</h3>
       <div class="donut-wrap">${donut(segs)}
         <div class="legend">${segs.filter(s=>s.v>0).map(s=>`<span style="--c:${s.c}">${s.l}<b>${s.v}</b></span>`).join('')}</div>
       </div>
-      <p class="note">Baseado nas atas (quem é citado como ausente e por quê) e no painel eletrônico. Sessão sem ata publicada em que o vereador não votou fica fora da conta (nem presença, nem falta): sem a ata, não dá para saber se faltou.</p>
+      <p class="note">Baseado nas atas (quem é citado como ausente e por quê) e no painel eletrônico. Sessão sem ata publicada em que o vereador não votou fica fora da conta (nem presença, nem falta): sem a ata, não dá para saber se faltou.${nPainel()?` Em ${nPainel()} das ${SESS().length} sessões não há ata publicada: nelas, a presença foi inferida pelo voto no painel.`:''}</p>
+      ${FT.presenca()}${ate(ATE.votacoes())}
     </section>
     <section class="card">
       <h3>Como vota</h3>
@@ -478,11 +538,12 @@ function vereador(v){
       <div class="kv">
         <span class="k">A favor</span><span class="v">${num(vt.fav)}</span>
         <span class="k">Contra</span><span class="v">${num(vt.con)}</span>
-        <span class="k">· contra projetos da Prefeitura</span><span class="v">${vt.conExec}</span>
+        <span class="k">· contra projetos da Prefeitura${seloAuto(AUTO_EXEC)}</span><span class="v">${vt.conExec}</span>
         ${vt.abs?`<span class="k">Abstenção</span><span class="v">${vt.abs}</span>`:''}
         <span class="k">Sem voto registrado</span><span class="v">${num(vt.nr)}</span>
         ${vt.pres?`<span class="k">Presidindo a sessão (não vota)</span><span class="v">${num(vt.pres)}</span>`:''}
       </div>
+      ${FT.votacoes()}${ate(ATE.votacoes())}
     </section>
   </div>
   <div class="grid g2">
@@ -501,50 +562,54 @@ function vereador(v){
         <span class="k">Moções de aplauso ou homenagem</span><span class="v">${p.mocao_homenagem||0}</span>
         <span class="k">Moções de apelo ou posição</span><span class="v">${p.mocao_posicionamento||0}</span>
       </div>
+      ${FT.props()}${ate(ATE.props())}
     </section>
     <section class="card">
-      <h3>Sobre o que pede</h3>
+      <h3>Sobre o que pede${seloAuto(AUTO_TEMA)}</h3>
       <p class="sub">Indicações de obra ou serviço, por tema.</p>
       ${tbars(pd.ind)}
+      ${FT.props()}
     </section>
   </div>
   <div class="grid g2">
     <section class="card">
-      <h3>Sobre o que pede informação</h3>
+      <h3>Sobre o que pede informação${seloAuto(AUTO_TEMA)}</h3>
       <p class="sub">Pedidos de informação à Prefeitura, por tema.</p>
       ${sum(pd.inf)?tbars(pd.inf,'acc'):'<p class="note">Nenhum pedido de informação no período.</p>'}
+      ${FT.props()}
     </section>
     <section class="card">
-      <h3>Pedidos que se repetem</h3>
+      <h3>Pedidos que se repetem${seloAuto(AUTO_REP)}</h3>
       <p class="sub">${pd.selfRep} indicações para o mesmo serviço na mesma rua, feitas mais de uma vez por este vereador.</p>
       <div class="receipt">${rep||'<p class="note">Nenhuma rua com 3 pedidos ou mais.</p>'}</div>
+      ${FT.props()}
     </section>
   </div>
   <section class="card">
     <details><summary>Votos contra (${contra.length})</summary>
-    ${contra.length?`<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Data</th><th>Matéria</th><th>Resultado</th></tr></thead><tbody>${contra.map(d=>`<tr><td class="num">${dt(d.data)}</td><td>${esc(d.materia)}<span class="em">${esc(d.ementa)}</span></td><td>${d.rejeitada?'<span class="pill red">Rejeitado</span>':'<span class="pill">Aprovado</span>'} ${d.semAta?'<span class="pill warn">sem ata</span>':''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Nenhum voto contrário.</p>'}
+    ${contra.length?`<div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>Data</th><th>Matéria</th><th>Resultado</th></tr></thead><tbody>${contra.map(d=>`<tr><td class="num">${dt(d.data)}</td><td>${esc(d.materia)}<span class="em">${esc(d.ementa)}</span>${linksVot(d)}</td><td>${d.rejeitada?'<span class="pill red">Rejeitado</span>':'<span class="pill">Aprovado</span>'} ${d.semAta?'<span class="pill warn">sem ata</span>':''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Nenhum voto contrário.</p>'}
     </details>
   </section>`;
 }
 
 function pedidos(){
   return `
-  <section class="hero"><h1>O que os vereadores pedem</h1><p>${num(P.indTotal)} indicações de obra e serviço e ${num(P.infTotal)} pedidos de informação desde janeiro de 2025, classificados por tema.</p></section>
+  <section class="hero"><h1>O que os vereadores pedem</h1><p>${num(P.indTotal)} indicações de obra e serviço e ${num(P.infTotal)} pedidos de informação desde janeiro de 2025, classificados por tema ${seloAuto(AUTO_TEMA)}.</p>${ate(ATE.props())}${FT.props()}</section>
   <div class="grid g2">
-    <section class="card"><h3>Indicações por tema</h3>${tbars(P.indT,'',14)}</section>
-    <section class="card"><h3>Pedidos de informação por tema</h3>${tbars(P.infT,'acc',14)}</section>
+    <section class="card"><h3>Indicações por tema${seloAuto(AUTO_TEMA)}</h3>${tbars(P.indT,'',14)}${FT.props()}</section>
+    <section class="card"><h3>Pedidos de informação por tema${seloAuto(AUTO_TEMA)}</h3>${tbars(P.infT,'acc',14)}${FT.props()}</section>
   </div>
-  <section class="callout"><p><b>${num(P.repPedidos)} indicações (${pct(P.repPedidos,P.indTotal,0)})</b> repetem o mesmo tipo de serviço na mesma rua. Em ruas longas, pedidos podem ser de trechos diferentes, mas a repetição mostra onde o problema volta ou não é resolvido.</p></section>
+  <section class="callout"><p><b>${num(P.repPedidos)} indicações (${pct(P.repPedidos,P.indTotal,0)})</b> repetem o mesmo tipo de serviço na mesma rua ${seloAuto(AUTO_REP)}. Em ruas longas, pedidos podem ser de trechos diferentes, mas a repetição mostra onde o problema volta ou não é resolvido.</p>${FT.props()}</section>
   <section>
-    <div class="sec-head"><h2>Ruas com mais pedidos repetidos</h2><p>Mesmo tema, mesma rua, desde jan/2025.</p></div>
+    <div class="sec-head"><h2>Ruas com mais pedidos repetidos${seloAuto(AUTO_REP)}</h2><p>Mesmo tema, mesma rua, desde jan/2025.${ate(ATE.props())}</p></div>
     <div class="tablewrap"><table><thead><tr><th>Rua</th><th>Tema</th><th>Pedidos</th><th>Período</th><th>Quem pediu</th></tr></thead><tbody>
-    ${P.top.map(t=>`<tr><td><b>${esc(tcase(t.rua))}</b></td><td>${esc(t.tema)}</td><td class="num">${t.n}</td><td class="num">${dt(t.de)} a ${dt(t.ate)}</td><td>${Object.entries(t.aut).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`${esc(short(n))} (${c})`).join(', ')}</td></tr>`).join('')}
+    ${P.top.map(t=>`<tr><td><b>${esc(tcase(t.rua))}</b></td><td>${esc(t.tema)}</td><td class="num">${t.n}${(t.fontes||[]).length?`<span class="src">${t.fontes.map((f,i)=>f.fonte_url?lk(f.fonte_url,'fonte '+(i+1)):'').filter(Boolean).join(' · ')}</span>`:''}</td><td class="num">${dt(t.de)} a ${dt(t.ate)}</td><td>${Object.entries(t.aut).sort((a,b)=>b[1]-a[1]).map(([n,c])=>`${esc(short(n))} (${c})`).join(', ')}</td></tr>`).join('')}
     </tbody></table></div>
   </section>`;
 }
 
 function votacoes(){
-  return `<section class="hero"><h1>Votações divididas</h1><p>${C.divididas} das ${num(C.votacoes)} votações tiveram ao menos um voto contra.</p><p class="destaque">Nas outras <b>${num(C.votacoes-C.divididas)} votações</b>, todos os vereadores que votaram votaram igual. Por isso elas não aparecem nesta lista.</p></section>
+  return `<section class="hero"><h1>Votações divididas</h1><p>${C.divididas} das ${num(C.votacoes)} votações tiveram ao menos um voto contra.</p><p class="destaque">Nas outras <b>${num(C.votacoes-C.divididas)} votações</b>, todos os vereadores que votaram votaram igual. Por isso elas não aparecem nesta lista.</p>${ate(ATE.votacoes())}${FT.votacoes()}</section>
   <div class="filters">
     <label for="fv">Vereador</label><select id="fv"><option value="">Todos</option>${V.map(v=>`<option>${esc(v.nome)}</option>`).join('')}</select>
     <label class="chk"><input type="checkbox" id="fr"> só rejeitadas</label>
@@ -569,18 +634,18 @@ function wireVot(){
   const draw=()=>{ const q=fq.value.trim(); let r=D.divididas.filter(d=>(!fv.value||d.contra.includes(fv.value))&&(!fr.checked||d.rejeitada)&&(!fa.checked||d.semAta)&&(!fd1.value||d.data>=fd1.value)&&(!fd2.value||d.data<=fd2.value)&&casa(d,q));
     r=r.slice().sort((a,b)=>fo.value==='asc'?a.data.localeCompare(b.data):fo.value==='mat'?(sem(a.materia).replace(/n[ºo°]?\s*[\d.].*/,'').localeCompare(sem(b.materia).replace(/n[ºo°]?\s*[\d.].*/,''))||numMat(a.materia)[0]-numMat(b.materia)[0]||numMat(a.materia)[1]-numMat(b.materia)[1]):b.data.localeCompare(a.data));
     fc.textContent=r.length+' de '+D.divididas.length+' votações divididas';
-    tb.innerHTML=r.map(d=>`<tr><td class="num">${dt(d.data)}</td><td>${esc(d.materia)}<span class="em">${esc(d.ementa)}${d.autoria?' · Autoria: '+esc(d.autoria):''}</span></td><td>${d.rejeitada?'<span class="pill red">Rejeitado</span>':'<span class="pill">Aprovado</span>'} ${d.semAta?'<span class="pill warn">sem ata</span>':''}<span class="em">${esc(d.resultado)}</span></td><td>${d.contra.map(n=>esc(short(n))).join(', ')}</td></tr>`).join('')||'<tr><td colspan="4">Nenhuma votação com esses filtros.</td></tr>'; labelTables(); };
+    tb.innerHTML=r.map(d=>`<tr><td class="num">${dt(d.data)}</td><td>${esc(d.materia)}<span class="em">${esc(d.ementa)}${d.autoria?' · Autoria: '+esc(d.autoria):''}</span>${linksVot(d)}</td><td>${d.rejeitada?'<span class="pill red">Rejeitado</span>':'<span class="pill">Aprovado</span>'} ${d.semAta?'<span class="pill warn">sem ata</span>':''}<span class="em">${esc(d.resultado)}</span></td><td>${d.contra.map(n=>esc(short(n))).join(', ')}</td></tr>`).join('')||'<tr><td colspan="4">Nenhuma votação com esses filtros.</td></tr>'; labelTables(); };
   [fv,fr,fa,fd1,fd2,fo].forEach(e=>e.addEventListener('change',draw)); fq.addEventListener('input',draw); draw();
 }
 function atas(){
-  return `<section class="hero"><h1>Atas que faltam</h1><p>A ata é o registro oficial de cada sessão. Estas ${D.atas.length} sessões ordinárias aconteceram, mas a ata não está no site da Câmara. As votações delas existem no painel eletrônico.</p></section>
+  return `<section class="hero"><h1>Atas que faltam</h1><p>A ata é o registro oficial de cada sessão. Estas ${D.atas.length} sessões ordinárias aconteceram, mas a ata não está no site da Câmara. As votações delas existem no painel eletrônico.</p>${ate(ATE.votacoes())}${FT.presenca()}</section>
   <div class="kpis">
     <div class="kpi hot"><span class="lab">Rejeições em sessões sem ata</span><span class="n">${C.rejSemAta} de ${C.rejeitadas}</span><span class="exp">Metade de tudo o que a Câmara rejeitou no mandato.</span></div>
     <div class="kpi"><span class="lab">Votações divididas sem ata</span><span class="n">${C.divSemAta} de ${C.divididas}</span><span class="exp">Votações com ao menos um voto contra.</span></div>
     <div class="kpi"><span class="lab">Atraso mais antigo</span><span class="n">${dt(D.atas[0].data)}</span><span class="exp">Sessão de 2025 ainda sem ata publicada.</span></div>
   </div>
   <div class="tablewrap"><table><thead><tr><th>Data</th><th>Sessão</th><th>Votações divididas nessa sessão</th></tr></thead><tbody>
-  ${D.atas.map(a=>{const ds=D.divididas.filter(d=>d.data===a.data); return `<tr><td class="num">${dt(a.data)}</td><td>${a.num}ª Sessão Ordinária de ${a.ano}</td><td>${ds.length?ds.map(d=>`${esc(d.materia)} ${d.rejeitada?'<span class="pill red">Rejeitado</span>':''}`).join('<br>'):'<span class="em">nenhuma</span>'}</td></tr>`}).join('')}
+  ${D.atas.map(a=>{const ds=D.divididas.filter(d=>d.data===a.data), s=SESS().find(x=>x.data===a.data); return `<tr><td class="num">${dt(a.data)}</td><td>${a.num}ª Sessão Ordinária de ${a.ano}${s&&s.painel_url?`<span class="src">${lk(s.painel_url,'painel da sessão')}${s.pauta_url?' · '+lk(s.pauta_url,'pauta'):''}</span>`:''}</td><td>${ds.length?ds.map(d=>`${esc(d.materia)} ${d.rejeitada?'<span class="pill red">Rejeitado</span>':''}`).join('<br>'):'<span class="em">nenhuma</span>'}</td></tr>`}).join('')}
   </tbody></table></div>`;
 }
 function metodo(){
@@ -588,12 +653,21 @@ function metodo(){
     <h2 style="margin-bottom:12px">Como calculamos</h2>
     <ul class="plain">
       <li><b>Custos:</b> folha de pagamento mês a mês do Portal da Transparência da Câmara (${D.periodoFolha}), somando salário bruto, 13º e férias. O assessor de cada vereador vem da biografia oficial no site da Câmara. Diárias de viagem do mesmo portal. A comparação com a legislatura passada usa os mesmos meses de 2021–2022.</li>
-      <li><b>Encargos e benefícios:</b> o INSS que a Câmara paga sobre cada salário é estimado em 20% (alíquota patronal do INSS). Auxílio-alimentação, fundo de saúde e previdência própria aparecem nas despesas da Câmara como um todo, porque o portal não os separa por pessoa. Pelo que o portal mostra, o auxílio-alimentação é pago aos servidores.</li>
+      <li><b>Encargos e benefícios:</b> o INSS que a Câmara paga sobre cada salário é estimado em 20% (alíquota patronal do INSS, Lei 8.212/1991, art. 22, I) e aparece com o selo "estimado"; o custo também é mostrado sem essa estimativa. Auxílio-alimentação, fundo de saúde e previdência própria aparecem nas despesas da Câmara como um todo, porque o portal não os separa por pessoa. Pelo que o portal mostra, o auxílio-alimentação é pago aos servidores.</li>
       <li><b>Limites:</b> o vínculo assessor ↔ vereador usa o assessor citado hoje na biografia oficial. Ex-assessores ainda não foram ligados aos gabinetes. Passagens aéreas não estão separadas por pessoa.</li>
       <li><b>Presença:</b> cada sessão em plenário desde jan/2025. Ausente é quem a ata cita como ausente e não votou na sessão; quem votou conta como presente. Licença vem do texto da ata; a separação entre falta justificada e sem justificativa está em conferência e, por enquanto, não é mostrada. Quando a ata não foi publicada, vale o voto: quem votou conta como presente; quem não votou fica de fora da conta (nem presença, nem falta) até a Câmara publicar a ata.</li>
       <li><b>Votos:</b> ${num(C.votacoes)} votações nominais lidas dos relatórios do painel eletrônico, sessão por sessão.</li>
       <li><b>Pedidos:</b> ${num(C.propsTotal)} proposições da API de dados abertos. Temas definidos por palavras-chave no texto da ementa (ex.: "roçada", "buraco", "lâmpada"). "Repetido" é o mesmo tema na mesma rua mais de uma vez.</li>
+      <li><b>Classificação automática:</b> o selo marca o que o site calcula por regra, e não vem pronto da fonte: temas por palavra-chave, pedidos repetidos, votos "contra projetos da Prefeitura" (autoria que cita Executivo ou Prefeito) e presença inferida pelo painel em sessão sem ata. Pode haver erro de classificação.</li>
+      <li><b>Votos na eleição:</b> relatório de totalização do TRE-SC, 1º turno de 2024.</li>
       <li><b>Fotos:</b> este protótipo não reproduz fotos. A foto oficial de cada vereador está no link "perfil oficial".</li>
+    </ul>
+    <h3 style="margin:18px 0 8px">Como conferir</h3>
+    <ul class="plain">
+      <li>Ao lado de cada número há um link <b>fonte</b>, a data em que o dado foi coletado e, em cada bloco, até quando vão os dados. Onde a data não foi guardada, aparece "${esc(SEMDATA())}".</li>
+      <li><b>Folha e diárias:</b> abra o link no Portal da Transparência da Câmara, escolha o mesmo mês (ou ano) e some a coluna de proventos das pessoas citadas.</li>
+      <li><b>Votações e presença:</b> cada votação dividida tem o link do relatório do painel daquela sessão; as sessões com ata trazem o link da ata.</li>
+      <li><b>Arquivos usados:</b> o registro público <a href="https://github.com/${esc(D.repo||'')}/blob/main/dados/fontes.json">dados/fontes.json</a> traz, para cada exportação manual, o portal, a data e o SHA-256 do arquivo: quem baixar o mesmo relatório pode conferir se é idêntico. Todos os números do site estão em <a href="data.json">data.json</a>.</li>
     </ul>
     <p class="note">Encontrou um erro? Veja <a href="#sobre">como pedir correção</a>. Todo número aqui pode ser conferido na fonte.</p>
   </section>`;
@@ -688,6 +762,8 @@ const vzAnos=()=>Object.keys((VZ&&VZ.anos)||{}).sort();
 const vzComp=()=>{const a=vzAnos().filter(a=>Object.values(VZ.anos[a]).every(c=>c.p==6));return a[a.length-1]||vzAnos().slice(-1)[0]};
 const leg=c=>{const f=c.f.find(x=>/^Legislativa/.test(x[0]));return f?f[1]:0};
 const vzPer=a=>{const p=Math.min(...Object.values(VZ.anos[a]).map(c=>c.p));return p==6?'':` (até ${MESV[2*p-1]})`};
+const vzAte=()=>{const a=vzAnos().slice(-1)[0]; if(!a) return '–'; const p=Math.min(...Object.values(VZ.anos[a]).map(c=>c.p)); return `${MESV[2*p-1]}/${a} (SICONFI, ${p}º bimestre)`};
+const vzFonte=()=>`<span class="src">${lk('https://siconfi.tesouro.gov.br/','fonte: SICONFI/Tesouro Nacional')} · ${VZ.atualizado?'coletado em '+esc(VZ.atualizado):esc(SEMDATA())}</span>${ate(vzAte())}`;
 function vzBar(a,m,sel){
   const pm=Math.min(...Object.values(VZ.anos[a]).map(c=>c.p));
   const cs=Object.entries(VZ.anos[a]).map(([n,c])=>[n,m=='h'?leg(c)/c.pop:leg(c),c]).sort((x,y)=>y[1]-x[1]),mx=Math.max(...cs.map(x=>x[1]),1);
@@ -711,7 +787,7 @@ function camViz(){
   <h3 style="margin-top:14px">Custo da Câmara em ${a}${vzPer(a)}${VZM=='h'?', por habitante':''}</h3>${vzBar(a,VZM,VZS)}</section>
   <section class="card" style="margin-top:16px"><h3>${esc(VZS)}: custo da Câmara ano a ano</h3><p class="note" style="margin-top:0">Barra cinza: ano em andamento. ${VZS!='Indaial'?'<a href="#vizinhos" data-c="Indaial">Voltar para Indaial</a>':''}</p>${vzSerie(VZS)}
   ${subs&&subs.length?`<p class="note">Em ${a}: ${subs.map(s=>esc(s[0])+' '+mil(s[1])).join(' · ')}. População: ${S.pop.toLocaleString('pt-BR')}.</p>`:''}</section>
-  <p class="note">Fonte: SICONFI/Tesouro Nacional, RREO Anexo 2, função 01 Legislativa, despesa liquidada. Inclui salários de vereadores e servidores, diárias, contratos e manutenção da Câmara. Timbó envia a versão simplificada do relatório.</p>`;
+  <p class="note">Fonte: SICONFI/Tesouro Nacional, RREO Anexo 2, função 01 Legislativa, despesa liquidada. Inclui salários de vereadores e servidores, diárias, contratos e manutenção da Câmara. Timbó envia a versão simplificada do relatório.</p>${vzFonte()}`;
 }
 function wireViz(){
   const app=document.getElementById('app');
@@ -722,7 +798,7 @@ function wireViz(){
 function vzTeaser(){
   if(!VZ||!vzAnos().length) return '';
   const a=vzComp();
-  return `<section class="card" style="margin-top:22px"><h3>A Câmara de Indaial e as vizinhas</h3><p class="note" style="margin-top:0">Custo de cada Câmara por habitante em ${a}. Clique para comparar por total, por ano e ver a evolução.</p>${vzBar(a,'h','')}<p style="margin-top:14px"><a class="btn" href="#vizinhos" style="display:inline-block;padding:10px 16px;border:1px solid var(--accent);border-radius:10px;color:var(--accent);font-weight:700;text-decoration:none">Abrir a comparação completa ›</a></p></section>`;
+  return `<section class="card" style="margin-top:22px"><h3>A Câmara de Indaial e as vizinhas</h3><p class="note" style="margin-top:0">Custo de cada Câmara por habitante em ${a}. Clique para comparar por total, por ano e ver a evolução.</p>${vzBar(a,'h','')}${vzFonte()}<p style="margin-top:14px"><a class="btn" href="#vizinhos" style="display:inline-block;padding:10px 16px;border:1px solid var(--accent);border-radius:10px;color:var(--accent);font-weight:700;text-decoration:none">Abrir a comparação completa ›</a></p></section>`;
 }
 function route(){
   const h=location.hash.slice(1)||'inicio', app=document.getElementById('app'); let tab=h, after=null;
@@ -745,7 +821,7 @@ function route(){
 function labelTables(){ document.querySelectorAll('.tablewrap table').forEach(tb=>{ const h=[...tb.querySelectorAll('thead th')].map(th=>th.textContent.trim()); tb.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{ if(h[i]&&!td.hasAttribute('colspan')) td.setAttribute('data-label',h[i]); })); }); }
 window.addEventListener('hashchange',route);
 fetch('vizinhos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{VZ=j;if(D)route()}).catch(()=>{});
-fetch('data.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>{ D=j; C=D.camara; V=D.vereadores; P=D.pedidos; route(); })
+fetch('data.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(j=>{ D=j; C=D.camara; V=D.vereadores; P=D.pedidos; document.getElementById('ultexec').textContent='Última execução da coleta: '+D.atualizado+'.'; route(); })
   .catch(()=>{ document.getElementById('app').innerHTML='<section class="card"><h2>Não foi possível carregar os dados</h2><p class="note">Tente recarregar a página. Se continuar, escreva para contato@quempagaindaial.com.br.</p></section>'; });
 </script>
 </body>

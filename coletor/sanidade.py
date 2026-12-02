@@ -13,6 +13,7 @@ Checa:
   4. dados pessoais em docs/ (CPF, CNH, telefone, placa): tem que ser zero. Só mostra contagens.
 """
 import json
+import re
 import subprocess
 import sys
 from datetime import datetime
@@ -268,6 +269,33 @@ def nomes_pf_no_site():
     return n
 
 
+CAMPOS_MANIFESTO = {'tipo', 'referencia', 'arquivo', 'portal', 'url', 'arquivo_salvo_em', 'importado_em',
+                    'tamanho_bytes', 'sha256'}
+
+
+def checar_manifesto(f):
+    """dados/fontes.json é publicado: só os campos previstos e só nomes de arquivo que passam no filtro."""
+    from .manifesto import ARQUIVO, nome_seguro
+    p = RAIZ / 'dados' / ARQUIVO
+    if not p.exists():
+        return
+    try:
+        regs = json.loads(p.read_text(encoding='utf-8'))
+    except ValueError:
+        f.add(f'dados/{ARQUIVO} ilegível')
+        return
+    for i, r in enumerate(regs if isinstance(regs, list) else []):
+        extra = set(r) - CAMPOS_MANIFESTO
+        if extra:
+            f.add(f'dados/{ARQUIVO}[{i}]: campo não previsto ({len(extra)})')  # só a contagem
+        if r.get('arquivo') is not None and nome_seguro(r['arquivo']) != r['arquivo']:
+            f.add(f'dados/{ARQUIVO}[{i}]: nome de arquivo fora do filtro')
+        if not re.fullmatch(r'[0-9a-f]{64}', str(r.get('sha256', ''))):
+            f.add(f'dados/{ARQUIVO}[{i}]: sha256 inválido')
+    if not isinstance(regs, list):
+        f.add(f'dados/{ARQUIVO} deveria ser uma lista')
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     base = 'HEAD'
@@ -283,6 +311,7 @@ def main(argv=None):
         return 1
     schema_data(f, d, cfg)
     schema_prefeitura(f)
+    checar_manifesto(f)
     av = Falhas()
     if base:
         checar_variacao(av, d, base, cfg)
