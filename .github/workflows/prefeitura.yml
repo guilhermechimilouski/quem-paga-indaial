@@ -9,8 +9,8 @@ on:
     - cron: "17 9 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: write
+# Nenhuma permissão por padrão; cada job pede só o que precisa.
+permissions: {}
 
 concurrency:
   group: prefeitura
@@ -20,15 +20,17 @@ jobs:
   coletar:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    permissions:
+      contents: write # commit e push dos dados
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       # Cache em duas etapas: o restore traz a coleta anterior e o save roda sempre (if: always()), mesmo se a
       # coleta estourar o tempo. Assim o dia seguinte continua de onde parou, em vez de recomeçar do zero.
       - name: Recuperar coleta anterior (cache incremental)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: prefeitura/brutos
           key: brutos-${{ github.run_id }}-${{ github.run_attempt }}
@@ -43,7 +45,7 @@ jobs:
         run: python -m prefeitura.coletar
       - name: Guardar coleta (cache incremental)
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: prefeitura/brutos
           key: brutos-${{ github.run_id }}-${{ github.run_attempt }}

@@ -8,22 +8,25 @@ on:
     - cron: "7 21 * * *"
   workflow_dispatch:
 
-permissions:
-  contents: read
+# Nenhuma permissão por padrão; cada job pede só o que precisa.
+permissions: {}
 
 jobs:
   vigiar:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 50
+          persist-credentials: false
       - name: Conferir a data da última atualização
         run: |
           ultimo=$(git log -1 --format=%ct -- docs/data.json)
           agora=$(date +%s)
           horas=$(( (agora - ultimo) / 3600 ))
-          echo "Última atualização dos dados: $(date -d @$ultimo '+%d/%m/%Y %H:%M') UTC (há $horas horas)"
+          echo "Última atualização dos dados: $(date -d "@$ultimo" '+%d/%m/%Y %H:%M') UTC (há $horas horas)"
           if [ "$horas" -gt 48 ]; then
             echo "::error::O site está há $horas horas sem dados novos. Verifique se o computador ligou e se a tarefa agendada rodou (veja coleta_log.txt na pasta do projeto)."
             exit 1
