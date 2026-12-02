@@ -1,0 +1,9 @@
+# Dependências diretas do coletor, com versão exata. NÃO instale daqui: instale do requirements.txt (lock com hash).
+# Para atualizar uma versão:
+#   1. mude a versão aqui;
+#   2. pip-compile --generate-hashes --allow-unsafe --strip-extras --no-emit-index-url requirements.in
+#   3. pip-audit -r requirements.txt --require-hashes --disable-pip
+requests==2.34.2
+pdfplumber==0.11.11
+# pdfminer.six vem do pdfplumber; fixado aqui por segurança (CVE-2025-64512 e CVE-2025-70559: exige >= 20251230).
+pdfminer.six==20260107

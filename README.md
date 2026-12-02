@@ -43,7 +43,7 @@ dados/
 Para rodar no computador:
 
 ```bash
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.txt   # versões travadas, com hash
 cp .env.example .env          # cole o token da API em RADAR_TOKEN
 python -m coletor.coletar atualizar
 python -m testes.test_coletor # testes sem internet
