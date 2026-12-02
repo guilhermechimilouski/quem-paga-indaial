@@ -39,8 +39,43 @@ def cargo(v):
     return f"Vereador ({f})" if f and f.lower() != "vereador" else "Vereador"
 
 
+TRE_SC = ("https://apps.tre-sc.jus.br/site/fileadmin/arquivos/eleicoes/eleicoes2024/resultados_turno_1/"
+          "relatorios_totalizacao_municipio/TOT2024_INDAIAL.pdf")
+
+
+def dt(iso):
+    return "/".join(reversed(iso[:10].split("-")))
+
+
+def coleta(mapa, sem):
+    """Texto de "coletado em" a partir de {referência: data ISO ou None}. Nunca estima uma data."""
+    com = sorted(c for c in (mapa or {}).values() if c)
+    if not com:
+        return sem
+    a, b = dt(com[0]), dt(com[-1])
+    txt = f"coletado em {a}" if a == b else f"coletado entre {a} e {b}"
+    return txt if len(com) == len(mapa) else f"{txt} ({len(com)} de {len(mapa)}); demais: {sem}"
+
+
+def fonte(url, mapa, sem, rot="fonte"):
+    return f'<span class="mut"><a href="{esc(url)}" rel="nofollow">{esc(rot)}</a> · {esc(coleta(mapa, sem))}</span>'
+
+
 def pagina(v, d):
     slug, nome = v["slug"], v["nome"]
+    F = d.get("fontes") or {}
+    sem = F.get("texto_sem_data") or "data de coleta não registrada (anterior a 02/12/2026)"
+    fo, di = F.get("folha") or {}, F.get("diarias") or {}
+    ult = d["camara"]["folhaMensal"][-1]["m"] if d.get("camara", {}).get("folhaMensal") else None
+    sess = sorted(d.get("sessoes") or [], key=lambda s: s["data"])
+    n_painel = sum(1 for s in sess if s.get("base") == "painel")
+    ate_vot = dt(sess[-1]["data"]) if sess else "–"
+    f_folha = fonte(fo.get("url", ""), fo.get("coletado_em") or {"x": None}, sem, "fonte: folha da Câmara")
+    f_mes = fonte(fo.get("url", ""), {ult: (fo.get("coletado_em") or {}).get(ult)}, sem, "fonte: folha da Câmara")
+    anos = sorted((d["camara"].get("diarias") or {}).keys())
+    f_diar = fonte(di.get("url", ""), {a: (di.get("coletado_em") or {}).get(a) for a in anos} or {"x": None}, sem, "fonte: diárias")
+    f_vot = fonte(sess[-1].get("painel_url") if sess else "", {s["data"]: s.get("painel_coletado_em") for s in sess} or {"x": None},
+                  sem, "fonte: painel de votação (última sessão)")
     url = f"{URL}/vereador/{slug}/"
     man, mes = v["custo"]["mandato"], v["custo"]["mesAtual"]
     p, vt, pr = v["presenca"], v["votos"], v["props"]
@@ -105,17 +140,19 @@ ul{{padding-left:20px}}
 <a class="logo" href="/">Quem paga, <span>Indaial?</span></a>
 <nav class="mut"><a href="/">Início</a> › <a href="/#vereadores">Vereadores</a> › {esc(nome)}</nav>
 <h1>{esc(nome)}</h1>
-<p class="mut">{esc(cargo(v))} · {esc(v['partido'])} · {v['votosEleicao']} votos em 2024 · <a href="{esc(v['perfil'])}" rel="nofollow">perfil oficial na Câmara</a></p>
+<p class="mut">{esc(cargo(v))} · {esc(v['partido'])} · {v['votosEleicao']} votos em 2024 (<a href="{TRE_SC}" rel="nofollow">fonte: TRE-SC</a>) · <a href="{esc(v['perfil'])}" rel="nofollow">perfil oficial na Câmara</a></p>
 
 <div class="card">
-<div class="mut">Custo total no mandato ({esc(d['periodoFolha'])})</div>
+<div class="mut">Custo total no mandato ({esc(d['periodoFolha'])}), incluindo o INSS estimado</div>
 <div class="big">{brl(man['total'])}</div>
 <ul>
 <li>Salário do vereador: {brl(man['subsidio'])}</li>
 <li>Salários de assessores: {brl(man['assessores'])}</li>
 <li>Diárias: {brl(man['diarias'])}</li>
-<li>INSS pago pela Câmara (estimado em 20%): {brl(man['patronal'])}</li>
+<li>Total sem a estimativa: {brl(man['total'] - man['patronal'])}</li>
+<li>INSS pago pela Câmara [estimado: 20% sobre os salários, Lei 8.212/1991, art. 22, I]: {brl(man['patronal'])}</li>
 </ul>
+<p>{f_folha}<br>{f_diar}<br><span class="mut">dados até {esc(d['ultimoMes'])} (folha)</span></p>
 </div>
 
 <h2>Quanto custa em {esc(d['ultimoMes'])}</h2>
@@ -123,23 +160,28 @@ ul{{padding-left:20px}}
 <p>Salário do vereador: <b>{brl(mes['subsidio'])}</b></p>
 <ul>{ass}</ul>
 <p>Total do gabinete no mês: <b>{brl(mes['total'])}</b></p>
+<p>{f_mes}</p>
 </div>
 
 <h2>Presença</h2>
 <div class="card">
 <p>Presente em <b>{p['pres']}</b> de {sessoes} sessões. Faltas registradas em ata: {p['just'] + p['semJust']}. Licenças: {p['licenca']}. {f"Sessões sem ata publicada e sem voto (fora da conta até a Câmara publicar a ata): {p['semAta']}." if p['semAta'] else ""}</p>
+{f'<p class="mut">[classificação automática] Em {n_painel} sessões sem ata publicada, a presença foi inferida pelo voto no painel eletrônico.</p>' if n_painel else ""}
+<p>{f_vot}<br><span class="mut">dados até {ate_vot} (última sessão lida)</span></p>
 </div>
 
 <h2>Como vota</h2>
 <div class="card">
-<ul><li>A favor: <b>{vt['fav']}</b></li><li>Contra: <b>{vt['con']}</b> (contra projetos da Prefeitura: {vt['conExec']})</li>{f"<li>Abstenções: {vt['abs']}</li>" if vt['abs'] else ""}<li>Sem voto registrado: {vt['nr']}</li>{f"<li>Presidindo a sessão (não vota): {vt['pres']}</li>" if vt['pres'] else ""}</ul>
+<ul><li>A favor: <b>{vt['fav']}</b></li><li>Contra: <b>{vt['con']}</b> (contra projetos da Prefeitura: {vt['conExec']} [classificação automática: autoria que cita Executivo ou Prefeito])</li>{f"<li>Abstenções: {vt['abs']}</li>" if vt['abs'] else ""}<li>Sem voto registrado: {vt['nr']}</li>{f"<li>Presidindo a sessão (não vota): {vt['pres']}</li>" if vt['pres'] else ""}</ul>
+<p>{f_vot}</p>
 </div>
 
 <h2>O que propõe</h2>
-<div class="card"><ul>{lp}</ul></div>
+<div class="card"><ul>{lp}</ul>
+<p>{fonte((F.get('proposicoes') or {}).get('url', ''), {'p': (F.get('proposicoes') or {}).get('coletado_em')}, sem, 'fonte: dados abertos da Câmara')}</p></div>
 
 <p><a class="btn" href="/#v-{esc(slug)}">Ver a página completa, com gráficos e cada votação</a></p>
-<p class="mut">Dados atualizados em {esc(d['atualizado'])}. Fontes: Portal da Transparência da Câmara de Indaial, API de dados abertos, relatórios do painel de votação e atas oficiais. O site não dá nota nem apoia partido. Encontrou um erro? <a href="/#sobre">Veja como pedir correção</a>.</p>
+<p class="mut">Última execução da coleta: {esc(d['atualizado'])}. Fontes: Portal da Transparência da Câmara de Indaial, API de dados abertos, relatórios do painel de votação e atas oficiais. O site não dá nota nem apoia partido. Encontrou um erro? <a href="/#sobre">Veja como pedir correção</a>.</p>
 </div>
 </body>
 </html>

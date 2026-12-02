@@ -29,6 +29,8 @@ def fontes(col, mand, anos_diarias):
         diarias=dict(nome="Portal da Transparência da Câmara: Despesas com Diárias (exportação manual em CSV, ano inteiro)",
                      url=PORTAL_DIARIAS, referencia=anos_diarias,
                      coletado_em={a: importado_em("diarias", a) for a in anos_diarias}, manifesto="dados/fontes.json"),
+        despesas=dict(nome="Portal da Transparência da Câmara: despesas pagas (consolidado à mão em dados/brutos/despesas2026.json)",
+                      url=PORTAL_CAMARA, coletado_em=None),  # página exata e data da coleta não registradas
         observacao="coletado_em null: coletado antes de 02/12/2026, quando a data da coleta ainda não era guardada.",
         texto_sem_data=SEM_DATA)  # o site mostra este texto onde coletado_em for null; nunca uma data estimada
 
