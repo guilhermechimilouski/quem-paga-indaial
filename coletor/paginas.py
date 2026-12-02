@@ -127,7 +127,7 @@ ul{{padding-left:20px}}
 
 <h2>Presença</h2>
 <div class="card">
-<p>Presente em <b>{p['pres']}</b> de {sessoes} sessões. Faltas justificadas: {p['just']}. Faltas sem justificativa: {p['semJust']}. Licenças: {p['licenca']}. Sessões ainda sem ata: {p['semAta']}.</p>
+<p>Presente em <b>{p['pres']}</b> de {sessoes} sessões. Faltas registradas em ata: {p['just'] + p['semJust']}. Licenças: {p['licenca']}. Sessões ainda sem ata: {p['semAta']}.</p>
 </div>
 
 <h2>Como vota</h2>

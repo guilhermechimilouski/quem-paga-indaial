@@ -312,7 +312,7 @@ function compareMonths(a,b){ const W=680,H=190,pad=34,n=a.length,max=Math.max(..
 
 /* ---------- rankings ---------- */
 const RANKS=[
-  {id:'presenca',t:'Presença',f:v=>presPct(v),fmt:v=>pct(v,100),cls:'ok',note:'Percentual de sessões em plenário (ordinárias e extraordinárias) em que o vereador esteve presente. Ausências justificadas em ata contam como ausência, mas aparecem separadas na página de cada um.'},
+  {id:'presenca',t:'Presença',f:v=>presPct(v),fmt:v=>pct(v,100),cls:'ok',note:'Percentual de sessões em plenário (ordinárias e extraordinárias) em que o vereador esteve presente. Faltas registradas em ata contam como ausência; licenças aparecem separadas na página de cada um.'},
   {id:'custo',t:'Custo no mandato',f:v=>v.custo.mandato.total,fmt:v=>mil(v),cls:'acc',note:'Salário do vereador + salários do(s) assessor(es) com 13º e férias + diárias + INSS estimado pago pela Câmara, desde jan/2025. O presidente aparece no topo porque o cargo inclui dois assessores da Presidência e salário maior.'},
   {id:'diarias',t:'Diárias',f:v=>v.custo.mandato.diarias,fmt:v=>brl(v,0),cls:'acc',note:'Valor pago em diárias de viagem ao próprio vereador em 2025 e 2026.'},
   {id:'pl',t:'Projetos de lei',f:v=>v.props.pl_substantivo||0,fmt:v=>num(v),note:'Só projetos sobre regras e serviços. Nomes de rua, títulos e datas comemorativas estão de fora (veja a página de cada vereador).'},
@@ -417,7 +417,7 @@ function home(){
 function vereador(v){
   const vt=v.votos, pr=v.presenca, p=v.props, c=v.custo, m=c.mandato, pd=v.pedidos;
   const pt=presTot(pr);
-  const segs=[{l:'Presente',v:pr.pres,c:'var(--ok)'},{l:'Licença registrada em ata',v:pr.licenca,c:'var(--grey)'},{l:'Falta justificada em ata',v:pr.just,c:'var(--warn)'},{l:'Falta sem justificativa em ata',v:pr.semJust,c:'var(--accent)'},{l:'Sem voto, ata não publicada',v:pr.semAta,c:'var(--line)'}];
+  const segs=[{l:'Presente',v:pr.pres,c:'var(--ok)'},{l:'Licença registrada em ata',v:pr.licenca,c:'var(--grey)'},{l:'Falta registrada em ata',v:pr.just+pr.semJust,c:'var(--warn)'},{l:'Sem voto, ata não publicada',v:pr.semAta,c:'var(--line)'}];
   const ass=c.mesAtual.assessores.map(a=>`<div class="line"><span>${esc(a.cargo)}<small>${esc(tcase(a.nome.toLowerCase()))}</small></span><span class="v">${brl(a.bruto)}</span></div>`).join('');
   const contra=v.contra.map(i=>D.divididas[i]);
   const rep=(pd.selfTop||[]).map(([k,n])=>{const [t,r]=k.split('|'); return `<div class="line"><span>${esc(tcase(r))}<small>${esc(t)}</small></span><span class="v">${n}×</span></div>`}).join('');
@@ -590,7 +590,7 @@ function metodo(){
       <li><b>Custos:</b> folha de pagamento mês a mês do Portal da Transparência da Câmara (${D.periodoFolha}), somando salário bruto, 13º e férias. O assessor de cada vereador vem da biografia oficial no site da Câmara. Diárias de viagem do mesmo portal. A comparação com a legislatura passada usa os mesmos meses de 2021–2022.</li>
       <li><b>Encargos e benefícios:</b> o INSS que a Câmara paga sobre cada salário é estimado em 20% (alíquota patronal do INSS). Auxílio-alimentação, fundo de saúde e previdência própria aparecem nas despesas da Câmara como um todo, porque o portal não os separa por pessoa. Pelo que o portal mostra, o auxílio-alimentação é pago aos servidores.</li>
       <li><b>Limites:</b> o vínculo assessor ↔ vereador usa o assessor citado hoje na biografia oficial. Ex-assessores ainda não foram ligados aos gabinetes. Passagens aéreas não estão separadas por pessoa.</li>
-      <li><b>Presença:</b> cada sessão em plenário desde jan/2025. Ausente é quem a ata cita como ausente; a justificativa (licença, saúde, luto) vem do texto da ata. Quando a ata não foi publicada, usamos o painel: sem nenhum voto na sessão.</li>
+      <li><b>Presença:</b> cada sessão em plenário desde jan/2025. Ausente é quem a ata cita como ausente e não votou na sessão; quem votou conta como presente. Licença vem do texto da ata; a separação entre falta justificada e sem justificativa está em conferência e, por enquanto, não é mostrada. Quando a ata não foi publicada, usamos o painel: sem nenhum voto na sessão.</li>
       <li><b>Votos:</b> ${num(C.votacoes)} votações nominais lidas dos relatórios do painel eletrônico, sessão por sessão.</li>
       <li><b>Pedidos:</b> ${num(C.propsTotal)} proposições da API de dados abertos. Temas definidos por palavras-chave no texto da ementa (ex.: "roçada", "buraco", "lâmpada"). "Repetido" é o mesmo tema na mesma rua mais de uma vez.</li>
       <li><b>Fotos:</b> este protótipo não reproduz fotos. A foto oficial de cada vereador está no link "perfil oficial".</li>
