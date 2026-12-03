@@ -39,6 +39,30 @@ class Bloqueado(Exception):
     pass
 
 
+class ErroAPI(requests.RequestException):
+    """Erro de rede ou HTTP da API, com a mensagem já sem o token (keysoft)."""
+
+
+RE_KEYSOFT = re.compile(r"(keysoft=)[^&\s'\"<>]*", re.IGNORECASE)
+
+
+def mascarar(texto, token=None):
+    """Troca o valor de keysoft=... (e o próprio token, cru ou codificado na URL) por ***."""
+    t = RE_KEYSOFT.sub(r"\1***", str(texto))
+    if token:
+        from urllib.parse import quote, quote_plus
+        for forma in {token, quote(token, safe=""), quote_plus(token)}:
+            if forma:
+                t = t.replace(forma, "***")
+    return t
+
+
+def _excepthook_mascarado(tipo, valor, tb):
+    """Último recurso: um erro não tratado nunca imprime keysoft no traceback (que vai para o log)."""
+    import traceback
+    sys.stderr.write(mascarar("".join(traceback.format_exception(tipo, valor, tb))))
+
+
 def carregar_token():
     token = os.environ.get("RADAR_TOKEN")
     env = RAIZ / ".env"
@@ -101,14 +125,20 @@ def _bloqueio(texto):
 
 
 def api_get(s, token, call, **params):
-    r = s.get(API, params={"keysoft": token, "call": call, **params}, timeout=60)
-    r.raise_for_status()
+    # O token vai na URL (exigência da API). As exceções do requests/urllib3 citam a URL inteira, então
+    # qualquer erro sai daqui como ErroAPI com a mensagem mascarada, sem a exceção original encadeada
+    # (from None) e sem request/response anexados; portanto, sem o token.
+    try:
+        r = s.get(API, params={"keysoft": token, "call": call, **params}, timeout=60)
+        r.raise_for_status()
+    except requests.RequestException as e:
+        raise ErroAPI(f"{type(e).__name__}: {mascarar(e, token)}") from None
     try:
         return r.json()
     except ValueError:
         if _bloqueio(r.text):
-            raise Bloqueado("a API devolveu a página de verificação anti-robô")
-        raise
+            raise Bloqueado("a API devolveu a página de verificação anti-robô") from None
+        raise ErroAPI(f"a API não devolveu JSON (chamada {call}, HTTP {r.status_code})") from None
 
 
 def api_paginado(s, token, call, **params):
@@ -224,7 +254,7 @@ def coletar_votacoes(con, s, desde, refazer=False):
             con.commit()
             raise
         except requests.RequestException as e:
-            print(f"  [{i}] {titulo}: erro de rede ({e}), fica para a próxima")
+            print(f"  [{i}] {titulo}: erro de rede ({mascarar(e)}), fica para a próxima")
             continue
         vts = ler_votacao(texto_pdf(pdf)) if pdf else []
         for v in vts:
@@ -310,6 +340,7 @@ def main():
     ap.add_argument("--desde", default="2025-01-01")
     ap.add_argument("--refazer", action="store_true")
     a = ap.parse_args()
+    sys.excepthook = _excepthook_mascarado
 
     from . import agregar, importar, montar
     if a.comando == "importar":
@@ -333,8 +364,8 @@ def main():
             etapa()
         except (Bloqueado, requests.RequestException) as e:
             con.commit()
-            avisos.append(f"{nome}: {e}")
-            print(f"\nPARADO em {nome}: {e}. O que já foi coletado está salvo; sigo para a próxima etapa.")
+            avisos.append(f"{nome}: {mascarar(e)}")
+            print(f"\nPARADO em {nome}: {mascarar(e)}.O que já foi coletado está salvo; sigo para a próxima etapa.")
     if a.comando == "resumo":
         resumo(con)
     if a.comando == "atualizar":
@@ -342,7 +373,7 @@ def main():
             from . import manual_camara
             manual_camara.importar(con)
         except Exception as e:
-            print(f"Manual Câmara: erro ({e}), sigo sem ele")
+            print(f"Manual Câmara: erro ({mascarar(e)}), sigo sem ele")
         importar.tudo()
         agregar.agregar(con)
         montar.montar()

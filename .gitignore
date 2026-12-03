@@ -17,3 +17,24 @@ prefeitura/vzgen_tmp.py
 # Planilhas baixadas à mão têm nomes de pessoas: ficam em entrada/ (ignorada), nunca no repositório.
 dados/manual/**/*.csv
 dados/manual/**/*.xls*
+
+# Segredos e ambientes locais (o .env.example é o modelo e continua no repositório)
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Bancos de dados locais
+*.db
+*.sqlite
+
+# Configuração de editores
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Planilhas e PDFs baixados: ficam em entrada/ (já ignorada), nunca no repositório
+*.csv
+*.pdf

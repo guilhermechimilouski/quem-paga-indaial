@@ -10,8 +10,8 @@ on:
         description: "montar = só recalcula o site | api = coleta a API e recalcula"
         default: montar
 
-permissions:
-  contents: write
+# Nenhuma permissão por padrão; cada job pede só o que precisa.
+permissions: {}
 
 concurrency:
   group: atualizar
@@ -21,20 +21,23 @@ jobs:
   atualizar:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write # commit e push dos dados
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install --require-hashes -r requirements.txt
       - name: Testes
         run: python -m testes.test_coletor
       - name: Coletar e montar
         env:
           RADAR_TOKEN: ${{ secrets.RADAR_TOKEN }}
+          MODO: ${{ github.event.inputs.modo }}
         run: |
-          if [ "${{ github.event.inputs.modo }}" = "api" ]; then
+          if [ "$MODO" = "api" ]; then
             python -m coletor.coletar api
           fi
           python -m coletor.coletar montar
