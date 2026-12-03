@@ -74,7 +74,7 @@ O que está implementado hoje (detalhes em [SECURITY.md](SECURITY.md)):
 - **Publicação protegida.** Antes de cada publicação rodam os testes e uma checagem de sanidade (formato dos dados, 13 vereadores, variações fora do normal, zero dado pessoal). O workflow `guarda.yml` repete tudo isso no GitHub em todo push e confere que os commits automáticos só mexem em `docs/` e `dados/`. Um ruleset impede apagar a `main` ou reescrever o histórico dela. O computador que publica usa um token que só escreve neste repositório, expira e não pode alterar workflows.
 - **Dependências travadas.** `requirements.txt` fixa cada versão com hash (`pip install --require-hashes`), e o Dependabot propõe as atualizações.
 - **GitHub Actions** fixadas por SHA do commit, com permissão mínima por job (nenhuma por padrão).
-- **Site.** Content Security Policy estrita nas páginas com dados (início, Prefeitura e vereadores) e um teste de XSS que abre o site num Chrome sem janela com dados maliciosos, com e sem a CSP, em todo push.
+- **Site.** Content Security Policy estrita em todas as páginas e um teste de XSS que abre o site num Chrome sem janela com dados maliciosos, com e sem a CSP, em todo push.
 
 Limites conhecidos: o `guarda` avisa depois do push, não antes; e a redação automática procura padrões, então um dado pessoal escrito de forma incomum pode passar. Se encontrar um, escreva para o contato abaixo.
 
