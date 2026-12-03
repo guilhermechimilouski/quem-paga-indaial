@@ -1,6 +1,8 @@
 # Limpeza do histórico do Git (dados pessoais nos empenhos)
 
-> **Status: NÃO EXECUTADO.** Cada etapa marcada com 🔒 só acontece depois de um "APROVADO" do dono para aquela etapa.
+> **Status: Executado em 01/12/2026 (filter-repo + force-push); pedido de remoção de cache e de refs/pull/1/head enviado ao GitHub Support em 01/12/2026; aguardando resposta.**
+> O restante deste arquivo fica como registro de como a limpeza foi planejada e feita. Cada etapa marcada com 🔒 só
+> aconteceu depois de um "APROVADO" do dono para aquela etapa.
 > Nenhum arquivo desta pasta contém dado real: só expressões regulares e scripts. O dicionário de nomes é montado na
 > hora, a partir dos CSVs locais (pasta `entrada\`, que nunca vai para o GitHub), e não é gravado.
 
