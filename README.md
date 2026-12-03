@@ -49,6 +49,20 @@ python -m coletor.coletar atualizar
 python -m testes.test_coletor # testes sem internet
 ```
 
+## Segurança, privacidade e confiabilidade dos dados
+
+O que está implementado hoje (detalhes em [SECURITY.md](SECURITY.md)):
+
+- **Privacidade por padrão.** Os textos livres que vão para o site (como o histórico dos empenhos) passam por uma redação automática que remove CPF, CNH, RG, telefone, placa e nomes de credores pessoa física. CNPJ e dados de empresas continuam, porque são públicos. Essa redação tem testes próprios, e uma trava antes de publicar procura CPF, CNH, telefone, placa e nomes de credores pessoa física em `docs/`: se achar qualquer um, nada é publicado. As planilhas originais, que têm nomes, ficam só no computador (pasta `entrada/`, fora do Git).
+- **Histórico limpo.** Versões antigas que tinham dados pessoais foram removidas do histórico do Git, e a remoção das cópias em cache foi pedida ao GitHub.
+- **Rastreabilidade.** Cada bloco do site mostra a fonte oficial, a data da coleta e até quando vão os dados. Cada planilha exportada à mão fica registrada em `dados/fontes.json` (portal, data e SHA-256 do arquivo, nunca o conteúdo), o que permite conferir se o arquivo usado é o mesmo do portal. Valores calculados pelo site aparecem com o selo "estimado", e categorias atribuídas por regra, com o selo "classificação automática".
+- **Publicação protegida.** Antes de cada publicação rodam os testes e uma checagem de sanidade (formato dos dados, 13 vereadores, variações fora do normal, zero dado pessoal). O workflow `guarda.yml` repete tudo isso no GitHub em todo push e confere que os commits automáticos só mexem em `docs/` e `dados/`. Um ruleset impede apagar a `main` ou reescrever o histórico dela. O computador que publica usa um token que só escreve neste repositório, expira e não pode alterar workflows.
+- **Dependências travadas.** `requirements.txt` fixa cada versão com hash (`pip install --require-hashes`), e o Dependabot propõe as atualizações.
+- **GitHub Actions** fixadas por SHA do commit, com permissão mínima por job (nenhuma por padrão).
+- **Site.** Content Security Policy estrita nas páginas com dados (início, Prefeitura e vereadores) e um teste de XSS que abre o site num Chrome sem janela com dados maliciosos, com e sem a CSP, em todo push.
+
+Limites conhecidos: o `guarda` avisa depois do push, não antes; e a redação automática procura padrões, então um dado pessoal escrito de forma incomum pode passar. Se encontrar um, escreva para o contato abaixo.
+
 ## Correções
 
 Pedidos de correção são respondidos em até 2 dias úteis. Cada correção entra em `dados/correcoes.json` com data e aparece na página "Quem faz" do site.
