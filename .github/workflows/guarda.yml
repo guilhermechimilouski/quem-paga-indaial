@@ -3,6 +3,7 @@ name: guarda
 # Roda em todo push e PR para a main. Falha se:
 #  - um commit do bot (atualização automática) mexer em qualquer coisa fora de docs/ e dados/;
 #  - os testes falharem;
+#  - o teste de XSS no navegador (Chrome sem janela, com e sem CSP) mostrar algum payload executando;
 #  - a checagem de sanidade falhar (schema, 13 vereadores, variações, ZERO dado pessoal em docs/).
 # Só lê o repositório: não tem permissão de escrita nem usa segredos.
 
@@ -79,6 +80,11 @@ jobs:
 
       - name: Testes
         run: python -m testes.test_coletor
+
+      # O ubuntu-latest já traz o Google Chrome em /usr/bin/google-chrome: nada é baixado.
+      # Usa uma cópia temporária de docs/ (nada é gravado no repositório) e falha se algum payload executar.
+      - name: Teste de XSS no navegador (com e sem CSP)
+        run: python -m testes.xss_navegador
 
       - name: Sanidade (inclui zero dado pessoal em docs/)
         env:

@@ -11,7 +11,8 @@ Um script de teste (mesma origem, permitido pela CSP) navega pelas abas e pelos 
 Roda duas vezes: com a CSP e sem ela (prova que o escape sozinho já basta).
 
 Uso: python -m testes.xss_navegador            (nada é gravado em docs/: tudo vai para uma pasta temporária)
-Não roda no GitHub Actions (precisa de navegador); por isso fica fora de testes.test_coletor.
+Também roda no workflow guarda (o ubuntu-latest já traz o Chrome). Fica fora de testes.test_coletor porque
+precisa de navegador, e o ATUALIZAR_DIARIO.bat não depende dele.
 """
 import functools
 import http.server
