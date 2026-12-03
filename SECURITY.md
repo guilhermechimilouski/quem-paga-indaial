@@ -2,10 +2,16 @@
 
 ## Como reportar
 
-Escreva para **contato@quempagaindaial.com.br** com o assunto "Segurança" ou "Dado pessoal".
+Use um destes dois canais privados:
+
+- e-mail para **contato@quempagaindaial.com.br**, com o assunto "Segurança" ou "Dado pessoal";
+- no GitHub, aba **Security** → **Report a vulnerability** (relato privado, só o responsável vê):
+  https://github.com/guilhermechimilouski/quem-paga-indaial/security/advisories/new
+
+Em qualquer um:
 
 - Diga onde está o problema (endereço da página, arquivo ou commit) e como reproduzir.
-- **Não copie o dado pessoal no e-mail** (CPF, telefone etc.): basta dizer onde ele aparece.
+- **Não copie o dado pessoal no relato** (CPF, telefone etc.): basta dizer onde ele aparece.
 - Não abra issue pública para falha de segurança ou dado pessoal exposto.
 
 ## Prazos
