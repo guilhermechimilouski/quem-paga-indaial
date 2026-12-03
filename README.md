@@ -2,7 +2,7 @@
 
 **https://quempagaindaial.com.br**
 
-Monitor independente dos 13 vereadores de Indaial (SC), legislatura 2025–2028: quanto cada um custa (salário, assessores, diárias, encargos), presença, como vota, o que propõe e quais pedidos se repetem.
+Monitor independente dos 13 vereadores de Indaial (SC), legislatura 2025–2028: quanto cada um custa (salário, assessores, diárias, encargos), presença, como vota, o que propõe e quais pedidos se repetem. Uma seção à parte mostra os gastos da Prefeitura: empenhos, contratações e servidores por vínculo.
 
 Tudo vem de fontes oficiais e públicas:
 
@@ -10,6 +10,9 @@ Tudo vem de fontes oficiais e públicas:
 - Relatórios do painel eletrônico de votação (PDF por sessão)
 - Atas das sessões publicadas no site da Câmara
 - Portal da Transparência da Câmara (folha de pagamento, diárias, despesas)
+- Portal da Transparência da Prefeitura (empenhos e quadro de pessoal)
+- PNCP, Portal Nacional de Contratações Públicas (contratações da Prefeitura)
+- SICONFI, do Tesouro Nacional (despesa por função de Indaial e de cidades parecidas)
 
 O site não dá nota, não apoia partido nem candidato e não recebe dinheiro de ninguém. Encontrou um erro? Escreva para **contato@quempagaindaial.com.br**.
 
@@ -22,21 +25,29 @@ coletor/              programa que coleta e calcula
   coletar.py          baixa API, PDFs de votação e atas
   agregar.py          transforma o que foi coletado em números
   importar.py         lê as planilhas de folha e diárias do Portal da Transparência
+  manual_camara.py    lê os PDFs de votação e as atas baixados à mão
+  manifesto.py        registra fonte, data e SHA-256 de cada exportação manual (dados/fontes.json)
+  sanidade.py         checagem antes de publicar (formato, 13 vereadores, variações, zero dado pessoal)
   paginas.py          gera as páginas dos vereadores e o sitemap
   montar.py           gera docs/data.json
+prefeitura/           coleta da Prefeitura (PNCP, SICONFI, empenhos, pessoal) e redação de dados pessoais
+testes/               testes sem internet e teste de XSS no navegador
 dados/
   vereadores.json     lista oficial, partidos e links
   gabinetes.json      qual assessor trabalha com qual vereador (fonte: perfis oficiais)
   correcoes.json      registro público de correções
-  manual/             planilhas mensais do Portal da Transparência
+  fontes.json         manifesto das exportações manuais
   brutos/             dados intermediários
-.github/workflows/    vigia diário e atualização de reserva
+entrada/              caixa de entrada das exportações manuais (só no computador; nunca vai para o Git)
+seguranca/            scripts e checklist da limpeza do histórico
+.github/workflows/    guarda (checagens em todo push), vigia, Prefeitura (PNCP e SICONFI) e atualização de reserva
 ```
 
 ## Atualização
 
-- **Todo dia (automática):** uma tarefa agendada no computador do responsável coleta sessões, votações, atas e proposições novas, recalcula o site e envia ao GitHub. A coleta roda num computador e não no GitHub porque o site da Câmara bloqueia os servidores do GitHub Actions.
-- **Uma vez por mês (semiautomática):** folha de pagamento e diárias. O Portal da Transparência pede a verificação "Confirme que é humano" em cada consulta, então o responsável confirma a verificação e o script baixa o resto.
+- **Todo dia (automática):** uma tarefa agendada no computador do responsável (`ATUALIZAR_DIARIO.bat`) coleta sessões, votações, atas e proposições novas, importa o que estiver na caixa de entrada, roda os testes e a sanidade e só então envia ao GitHub. A coleta da Câmara roda num computador e não no GitHub porque o site da Câmara bloqueia os servidores do GitHub Actions.
+- **Prefeitura (automática, no GitHub):** o workflow `prefeitura.yml` coleta PNCP e SICONFI todo dia.
+- **Exportações manuais:** o Portal da Transparência pede a verificação "Confirme que é humano", então folha, diárias, empenhos e pessoal são exportados à mão em CSV e salvos na pasta `entrada/` do computador (`entrada/camara/novo/`, `entrada/empenhos/novo/`, `entrada/pessoal/AAAA-MM/`). Quando o site da Câmara bloqueia o coletor, os PDFs de votação e as atas que faltam também são baixados à mão (lista em `PENDENTES_CAMARA.html`). A pasta Downloads nunca é lida: o arquivo precisa ser movido para a caixa de entrada. Depois de importado, ele vai para `processados/`, e só os totais são publicados.
 - **Vigia:** o workflow `vigia.yml` confere todo dia se os dados foram atualizados. Se passar de 2 dias sem atualização, ele falha e o GitHub avisa por e-mail.
 - **Páginas para o Google:** a cada atualização, `coletor/paginas.py` gera uma página estática por vereador (`/vereador/<nome>/`), o `sitemap.xml` e as marcações para buscadores.
 
@@ -47,7 +58,11 @@ pip install --require-hashes -r requirements.txt   # versões travadas, com hash
 cp .env.example .env          # cole o token da API em RADAR_TOKEN
 python -m coletor.coletar atualizar
 python -m testes.test_coletor # testes sem internet
+python -m coletor.sanidade    # checagem antes de publicar
+python -m testes.xss_navegador  # teste de XSS (precisa do Chrome ou do Edge)
 ```
+
+Para mudar uma dependência, edite `requirements.in` e gere o lock de novo com `pip-compile --allow-unsafe --generate-hashes --no-emit-index-url --strip-extras requirements.in`.
 
 ## Segurança, privacidade e confiabilidade dos dados
 
