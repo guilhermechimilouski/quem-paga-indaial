@@ -1,148 +1,77 @@
 # Passos manuais de segurança (só você consegue fazer)
 
-> Este arquivo pode sair do repositório depois que você terminar. Não tem nenhum segredo.
-> Faça na ordem: **C** (configurações rápidas), depois **A** (token), depois **B** (proteção da main).
-> Os nomes dos menus podem variar um pouco porque o GitHub muda a interface. Se algo não bater, me mande um print.
+> Sem segredos neste arquivo. Atualizado em 03/12/2026.
+> Os nomes dos menus podem variar um pouco porque o GitHub muda a interface.
+
+## Estado atual
+
+| Item | Estado |
+|---|---|
+| Token do PC (`quem-paga-indaial PC`, fine-grained) | **Em uso.** Só este repositório; Contents: Read and write; sem Workflows nem Administration |
+| Criado em / vence em | **02/12/2026 / 02/03/2027** (90 dias). Confira a data exata em https://github.com/settings/personal-access-tokens |
+| Credencial geral `git:https://github.com` no Windows | **Removida** em 03/12/2026 |
+| Teste do token | Feito em 03/12/2026: push que altera `.github/workflows/` é **recusado**; push de conteúdo é **aceito** |
+| Ruleset `proteger-main` | **Ativo**: impede apagar a `main` e force push; sem bypass; não exige PR |
+| Workflow `guarda` | Roda em todo push e PR para a `main` (bot só em `docs/` e `dados/`, testes, XSS no Chrome, sanidade) |
 
 ---
 
-## C) Proteções da conta e do repositório (5 minutos)
+## ⏰ Renovar o token (até 02/03/2027)
 
-### C1. Secret scanning, push protection e Dependabot
-1. Abra https://github.com/guilhermechimilouski/quem-paga-indaial/settings/security_analysis
-   (Settings → no menu da esquerda, **Code security** / "Advanced Security").
-2. Ative, clicando em **Enable** em cada linha:
-   - **Dependency graph** (pré-requisito do Dependabot);
-   - **Dependabot alerts**;
-   - **Dependabot security updates**;
-   - **Secret scanning** (ou "Secret Protection");
-   - **Push protection** (fica dentro de Secret scanning): bloqueia um push que contenha token ou senha;
-   - **Private vulnerability reporting**: deixa alguém reportar falha em particular (usado no SECURITY.md da Fase 5).
-3. Em repositório público, alguns já vêm ligados. Confira que todos aparecem como "Enabled" / "Disable" (botão de desligar).
+Coloque um lembrete no calendário para **23/02/2027** (uma semana antes). O GitHub também avisa por e-mail.
+Se vencer, o `atualizacao_log.txt` mostra erro de autenticação no `git push` e o site para de atualizar (o
+`vigia.yml` manda e-mail depois de 2 dias).
 
-### C2. E-mail privado
-1. Abra https://github.com/settings/emails
-2. Marque **Keep my email addresses private**. Os commits feitos pelo site passam a usar `…@users.noreply.github.com`.
-3. Na mesma página, logo abaixo de "Keep my email addresses private", o GitHub mostra o seu endereço noreply:
-   *"…we will use `ID+guilhermechimilouski@users.noreply.github.com` when performing web-based Git operations…"*.
-   O número antes do `+` é o seu **ID** de usuário. Também dá para ver o ID em
-   https://api.github.com/users/guilhermechimilouski (campo `"id"`).
-4. Os commits automáticos (`ATUALIZAR_DIARIO.bat` e `AGENDAR.bat`) passam a usar **esse mesmo endereço noreply**, com o
-   nome "Quem paga, Indaial? (atualização automática)". Confira se o endereço nos dois `.bat` é igual ao da página:
+1. Abra https://github.com/settings/personal-access-tokens → `quem-paga-indaial PC` → **Regenerate token**
+   (ou crie outro igual: Only select repositories → `quem-paga-indaial`; Contents: Read and write; nada mais).
+   Expiração: 90 dias. Copie o valor (`github_pat_…`); não cole em chat, arquivo ou e-mail.
+2. Painel de Controle → **Gerenciador de Credenciais** → **Credenciais do Windows** → apague
+   `git:https://github.com/guilhermechimilouski/quem-paga-indaial.git`.
+3. Na pasta do projeto, com você na frente do PC:
    ```powershell
-   Select-String -Path ATUALIZAR_DIARIO.bat, AGENDAR.bat -Pattern 'users.noreply.github.com'
+   git -C $env:USERPROFILE\Documents\quem-paga-indaial fetch origin
    ```
+   Na janela do Git Credential Manager escolha **Token** (não "Browser") e cole o token novo.
+4. Confira que não pede nada:
    ```powershell
-   git config --global user.email
+   git -C $env:USERPROFILE\Documents\quem-paga-indaial push --dry-run origin HEAD:refs/heads/teste-token
    ```
-5. Agora pode marcar também **Block command line pushes that expose my email**: nenhum commit automático usa mais o
-   Gmail do projeto.
+5. Atualize as datas da tabela acima e o lembrete do próximo vencimento.
 
----
+> A tarefa agendada roda escondida e não consegue mostrar a janela de credencial: o passo 3 tem que ser à mão.
 
-## A) Token só para este repositório (no lugar da sua conta inteira)
+## Mudanças em workflows
 
-Hoje o Git do PC empurra com a credencial da sua conta inteira: ela abre **todos** os seus repositórios e
-configurações. A ideia é que o `ATUALIZAR_DIARIO.bat` use um token que só escreve neste repositório e expira.
+O token do PC não pode alterar `.github/workflows/`, e a credencial geral não existe mais. Para mudar um workflow:
+edite pelo site do GitHub numa branch nova e abra um PR (o `guarda` roda no PR). **Não** use
+`git -c credential.useHttpPath=false push`: o Git Credential Manager pediria login e gravaria de novo a credencial
+geral no Windows. Se fizer isso por engano, apague `git:https://github.com` no Gerenciador de Credenciais.
 
-### A1. Criar o token (fine-grained)
-1. Abra https://github.com/settings/personal-access-tokens/new
-   (foto de perfil → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → **Generate new token**).
-2. **Token name:** `quem-paga-indaial PC`.
-3. **Expiration:** 90 dias. O GitHub avisa por e-mail antes de expirar. Anote no calendário para renovar.
-4. **Resource owner:** sua conta.
-5. **Repository access:** **Only select repositories** → escolha `guilhermechimilouski/quem-paga-indaial`.
-6. **Permissions** → **Repository permissions** → **Contents: Read and write**.
-   ("Metadata: Read-only" entra sozinho e é obrigatório.) Não marque mais nada, principalmente **não** marque
-   *Workflows* nem *Administration*.
-7. **Generate token** e copie o valor (`github_pat_…`). Ele só aparece uma vez. Não cole em chat, arquivo ou e-mail.
+## Ruleset `proteger-main`
 
-### A2. Fazer o Git deste projeto usar o token (Git Credential Manager do Windows)
-Abra o PowerShell **na pasta do projeto**:
+Settings → Rules → `proteger-main`. Regras: **Restrict deletions** e **Block force pushes**, alvo = branch padrão,
+bypass vazio. Não marque "Require a pull request" nem "Require status checks": os pushes diretos do
+`ATUALIZAR_DIARIO.bat` e dos workflows `atualizar.yml` e `prefeitura.yml` seriam recusados.
 
-```powershell
-cd $env:USERPROFILE\Documents\quem-paga-indaial
-```
+Só desative (Enforcement status → **Disabled**) para uma nova limpeza de histórico, e volte para **Active** logo
+depois do push (checklist em `seguranca/LIMPEZA_HISTORICO.md`).
 
-Faça o Git guardar uma credencial **só para este repositório** (separada da sua conta). Isso vale só para esta pasta:
+## Conferir de vez em quando
 
-```powershell
-git config --local credential.https://github.com.useHttpPath true
-```
+- https://github.com/guilhermechimilouski/quem-paga-indaial/settings/security_analysis: Dependency graph,
+  Dependabot alerts e security updates, Secret scanning com Push protection e Private vulnerability reporting
+  aparecem como ligados.
+- https://github.com/settings/emails: **Keep my email addresses private** e **Block command line pushes that
+  expose my email** marcados. Os `.bat` usam o endereço noreply com o nome "Quem paga, Indaial? (atualização automática)".
+- https://github.com/settings/notifications → System → Actions: **Email** e **Only notify for failed workflows**.
 
-Force o pedido de credencial agora, com você na frente do computador:
+## O que essas proteções NÃO cobrem
 
-```powershell
-git fetch origin
-```
+1. O `guarda` só **avisa depois**: um push ruim já entra na `main` e no site antes do e-mail chegar.
+2. Quem tiver o token do PC consegue publicar conteúdo e código fora de `.github/workflows/` (o `guarda` acusa, mas
+   depois). Quem tiver a sua conta consegue tudo: use autenticação em dois fatores.
+3. Pushes feitos pelos workflows com o token interno do GitHub (`atualizar.yml`, `prefeitura.yml`) não disparam o
+   `guarda`. Esses dois ficam sem alarme.
 
-Na janela do **Git Credential Manager** que abrir, escolha a aba/opção **Token** (não "Browser" ou "Sign in with
-your browser") e cole o token. Se aparecer um campo de usuário e senha: usuário `guilhermechimilouski` e senha = token.
-
-Confira se ficou salvo (tem que listar sem pedir nada):
-
-```powershell
-git ls-remote origin HEAD
-```
-
-Confira que o push também funciona sem pedir nada (`--dry-run` não envia nada):
-
-```powershell
-git push --dry-run origin HEAD:refs/heads/teste-token
-```
-
-Como o token não tem a permissão *Workflows*, qualquer push real que altere `.github/workflows/` feito com ele
-vai ser recusado pelo GitHub. É o esperado: mudanças em workflow você faz pelo site ou por PR.
-
-Onde fica: Painel de Controle → **Gerenciador de Credenciais** → **Credenciais do Windows** → item
-`git:https://github.com/guilhermechimilouski/quem-paga-indaial.git`. Os outros itens `git:https://github.com` são
-da sua conta para os outros repositórios. Pode deixá-los.
-
-Quando o token expirar: o log do `.bat` mostra erro de autenticação no `git push`. Gere outro (A1), apague o
-item acima no Gerenciador de Credenciais e rode `git fetch origin` de novo para colar o novo.
-
-> Importante: a tarefa agendada roda escondida e **não consegue mostrar** a janela de credencial. Por isso o
-> `git fetch origin` acima tem que ser feito à mão uma vez.
-
----
-
-## B) Ruleset na main (você trabalha sozinho: sem aprovação obrigatória)
-
-Escolha: proteger a main contra **reescrita e apagamento**, sem exigir PR nem aprovação, sem bypass para ninguém. O
-workflow `guarda` roda em todo push como **alarme**: se falhar, o GitHub manda e-mail.
-
-### B1. Criar o ruleset
-1. Abra https://github.com/guilhermechimilouski/quem-paga-indaial/settings/rules → **New ruleset** → **New branch ruleset**.
-2. **Ruleset name:** `proteger-main`. **Enforcement status:** **Active**.
-3. **Bypass list:** deixe **vazia** (não adicione ninguém, nem "Repository admin").
-4. **Target branches** → **Add target** → **Include default branch**.
-5. Em **Rules**, marque só:
-   - **Restrict deletions**;
-   - **Block force pushes**.
-
-   **Não** marque "Require a pull request before merging" nem "Require status checks to pass". Com eles, os pushes
-   diretos do `ATUALIZAR_DIARIO.bat` e dos workflows `atualizar.yml` e `prefeitura.yml` seriam recusados, e o site
-   pararia de atualizar.
-6. **Create**.
-
-> A limpeza do histórico precisa de **force push**. Na hora dela, mude o ruleset para **Disabled**, faça o push e
-> volte para **Active** (Settings → Rules → `proteger-main` → Enforcement status). Isso está no checklist do
-> `seguranca/LIMPEZA_HISTORICO.md`.
-
-### B2. Receber o alarme por e-mail
-1. Abra https://github.com/settings/notifications → seção **System** → **Actions**.
-2. Marque **Email** e **Only notify for failed workflows**.
-3. O e-mail chega quando falha uma execução **disparada por você**. Isso inclui os pushes do `.bat`, que usa o seu token.
-
-### O que essa opção NÃO protege
-1. O `guarda` só **avisa depois**: um push com código malicioso, ou com dado pessoal, já entra na main e no site antes do e-mail chegar.
-2. Quem tiver o seu token ou a sua conta pode empurrar qualquer coisa, inclusive código e workflows (o token do item A não tem permissão de workflow), e apagar o próprio alarme no mesmo push.
-3. Pushes feitos pelos workflows com o token interno do GitHub (`atualizar.yml`, `prefeitura.yml`) não disparam o `guarda`, porque o GitHub não roda workflows a partir deles. Esses dois ficam sem alarme.
-
-A alternativa mais forte, se um dia quiser: o coletor publica numa branch `dados`, um workflow valida e faz o merge
-usando um GitHub App, e só esse App fica no bypass de uma main com PR obrigatório.
-
----
-
-## Depois de fazer
-Me diga quais passos fez (A, B, C). Eu atualizo o README (Fase 5) só com o que de fato está ligado.
+Alternativa mais forte, se um dia quiser: o coletor publica numa branch `dados`, um workflow valida e faz o merge
+usando um GitHub App, e só esse App fica no bypass de uma `main` com PR obrigatório.
