@@ -7728,67 +7728,80 @@
     {
      "nome": "Henrique Fritz",
      "n": 57,
-     "cob": 57
+     "cob": 57,
+     "so": 38
     },
     {
      "nome": "Valmir Jordani",
      "n": 51,
-     "cob": 93
+     "cob": 93,
+     "so": 68
     },
     {
      "nome": "Diogo de Pinho",
      "n": 49,
-     "cob": 128
+     "cob": 128,
+     "so": 97
     },
     {
      "nome": "Flávio Augusto Ferri Molinari",
      "n": 49,
-     "cob": 159
+     "cob": 159,
+     "so": 129
     },
     {
      "nome": "Carlos Eduardo Cunha",
      "n": 39,
-     "cob": 180
+     "cob": 180,
+     "so": 147
     },
     {
      "nome": "Jonatas Mizael Rosenbrock",
      "n": 37,
-     "cob": 197
+     "cob": 197,
+     "so": 162
     },
     {
      "nome": "José Carlos Peixer",
      "n": 36,
-     "cob": 215
+     "cob": 215,
+     "so": 179
     },
     {
      "nome": "Elaine Pickler",
      "n": 30,
-     "cob": 228
+     "cob": 228,
+     "so": 192
     },
     {
      "nome": "Lucio Vanderlinde",
      "n": 30,
-     "cob": 234
+     "cob": 234,
+     "so": 204
     },
     {
      "nome": "Caroline Laís Bertoldi",
      "n": 25,
-     "cob": 240
+     "cob": 240,
+     "so": 216
     },
     {
      "nome": "Elton Marcos Possamai",
      "n": 21,
-     "cob": 243
+     "cob": 243,
+     "so": 221
     },
     {
      "nome": "Fernanda Jacobi dos Santos",
      "n": 21,
-     "cob": 248
+     "cob": 248,
+     "so": 230
     },
     {
      "nome": "Valentim Blasius",
      "n": 20,
-     "cob": 250
+     "cob": 250,
+     "so": 250
     }
    ]
   }

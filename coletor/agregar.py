@@ -139,13 +139,15 @@ def proposicoes(con, lista, nomes):
 
 def concentracao(conjuntos):
     """Vereadores em ordem de propostas simbólicas em que aparecem como autor (n) e quantas das propostas
-    simbólicas têm pelo menos um dos k primeiros como autor (cob). Proposta coletiva conta para todos os autores."""
+    simbólicas têm pelo menos um dos k primeiros como autor (cob) e quantas têm autores só entre os k primeiros (so).
+    Proposta coletiva conta para todos os autores."""
     cont = collections.Counter(n for a in conjuntos for n in a)
     ordem = sorted(cont, key=lambda n: (-cont[n], n))
     saida, vistos = [], set()
     for n in ordem:
         vistos.add(n)
-        saida.append(dict(nome=n, n=cont[n], cob=sum(1 for a in conjuntos if a & vistos)))
+        saida.append(dict(nome=n, n=cont[n], cob=sum(1 for a in conjuntos if a & vistos),
+                          so=sum(1 for a in conjuntos if a <= vistos)))
     return saida
 
 

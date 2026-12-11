@@ -227,6 +227,7 @@ def teste_agregar_e_montar():
         assert "Executivo" not in json.dumps(out["camara"]["propsVer"])
         c = ag.concentracao([{"A"}, {"A", "B"}, {"C"}, {"B"}])
         assert [(x["nome"], x["n"], x["cob"]) for x in c] == [("A", 2, 2), ("B", 2, 3), ("C", 1, 4)]
+        assert [x["so"] for x in c] == [1, 3, 4]
         assert ag.agregar(con, minimo_sessoes=99) is None
 
         (tmp / "entrada/camara/novo").mkdir(parents=True, exist_ok=True)
