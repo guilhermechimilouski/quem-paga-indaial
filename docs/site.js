@@ -98,9 +98,11 @@ const TRAB=[
   {l:'Outros',d:'resoluções e decretos da Câmara',ks:['outros'],c:'var(--grey)'}
 ];
 function trabalho(p){
-  const tot=propN(p)||1, g=TRAB.map(x=>({...x,v:x.ks.reduce((a,k)=>a+(p[k]||0),0)})).filter(x=>x.v>0), max=Math.max(...g.map(x=>x.v))||1;
-  return `<div class="stackbar" role="img" aria-label="${esc(g.map(x=>x.l+': '+pct(x.v,tot,0)).join(', '))}">${g.map(x=>`<i style="width:${100*x.v/tot}%;background:${x.c}" title="${esc(x.l)}: ${x.v}"></i>`).join('')}</div>
-  <div class="tbars">${g.map(x=>`<div class="tbar"><span>${esc(x.l)} · ${pct(x.v,tot,0)}<small style="display:block;color:var(--muted);font-size:12px">${esc(x.d)}</small></span><div class="track"><i style="width:${Math.max(2,100*x.v/max)}%;background:${x.c}"></i></div><span class="val">${num(x.v)}</span></div>`).join('')}</div>`;
+  const tot=propN(p)||1, g=TRAB.map(x=>({l:x.l,d:x.d,c:x.c,v:x.ks.reduce((a,k)=>a+(p[k]||0),0)})).filter(x=>x.v>0);
+  return `<div class="donut-wrap">${donut(g,150,{n:num(tot),l:'propostas',aria:'Divisão do trabalho: '+g.map(x=>x.l+' '+pct(x.v,tot,0)).join(', ')})}
+    <div class="legend">${g.map(x=>`<span style="--c:${x.c}">${esc(x.l)} (${pct(x.v,tot,0)})<b>${num(x.v)}</b></span>`).join('')}</div>
+  </div>
+  <p class="note">${g.map(x=>`<b>${esc(x.l)}:</b> ${esc(x.d)}.`).join(' ')}</p>`;
 }
 const PROPS={};
 function wireProps(v){
@@ -115,11 +117,11 @@ function wireProps(v){
 }
 
 /* ---------- gráficos ---------- */
-function donut(segs,size=150){
+function donut(segs,size=150,o={}){
   const tot=segs.reduce((a,s)=>a+s.v,0)||1, r=size/2-12, c=2*Math.PI*r; let off=0;
   const arcs=segs.filter(s=>s.v>0).map(s=>{const len=c*s.v/tot; const el=`<circle r="${r}" cx="${size/2}" cy="${size/2}" fill="none" stroke="${s.c}" stroke-width="20" stroke-dasharray="${len} ${c-len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size/2} ${size/2})"><title>${s.l}: ${s.v}</title></circle>`; off+=len; return el}).join('');
   const main=segs[0];
-  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="Gráfico de presença">${arcs}<text x="50%" y="48%" text-anchor="middle" style="font-family:var(--display);font-weight:900;font-size:26px;fill:var(--ink)">${pct(main.v,tot,0)}</text><text x="50%" y="62%" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-family:var(--body)">${main.l.toLowerCase()}</text></svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(o.aria||'Gráfico de presença')}">${arcs}<text x="50%" y="48%" text-anchor="middle" style="font-family:var(--display);font-weight:900;font-size:26px;fill:var(--ink)">${o.n!=null?esc(o.n):pct(main.v,tot,0)}</text><text x="50%" y="62%" text-anchor="middle" style="font-size:11px;fill:var(--muted);font-family:var(--body)">${esc(o.l||main.l.toLowerCase())}</text></svg>`;
 }
 function monthly(series,keyA,keyB){
   const W=640,H=170,pad=28, n=series.length, max=Math.max(...series.map(s=>s[keyA]+(keyB?s[keyB]:0)))||1;
@@ -153,8 +155,7 @@ const RANKS=[
   {id:'info',t:'Pedidos de informação',f:v=>v.props.req_info||0,fmt:v=>num(v),src:()=>meta(ATE.props(),FT.props()),note:'Requerimentos que pedem explicações à Prefeitura: é a principal ferramenta de fiscalização do vereador.'},
   {id:'ind',t:'Indicações',f:v=>v.props.indicacao||0,fmt:v=>num(v),src:()=>meta(ATE.props(),FT.props()),note:'Pedidos de obra ou serviço (buraco, roçada, iluminação…) enviados à Prefeitura. Indicar não obriga a Prefeitura a fazer.'},
   {id:'rep',t:'Pedidos repetidos',f:v=>v.pedidos.selfRep,fmt:v=>num(v),cls:'acc',selo:()=>seloAuto(AUTO_REP),src:()=>meta(ATE.props(),FT.props()),note:'Indicações do mesmo vereador para o mesmo tipo de serviço na mesma rua, feitas mais de uma vez. Tema e rua são lidos automaticamente do texto. Não prova que a Prefeitura ignorou o pedido: pode ser trecho diferente, problema que voltou ou pedido em série.'},
-  {id:'contra',t:'Votos contra',f:v=>v.votos.con,fmt:v=>num(v),src:()=>meta(ATE.votacoes(),FT.votacoes()),note:'Quantas vezes votou contra o que estava em votação. Não é bom nem ruim por si: veja em quais projetos na página de cada um.'},
-  {id:'simb',t:'Propostas simbólicas (%)',f:v=>simbPct(v.props),fmt:(x,v)=>`${pct(x,100)}<small>${num(simbN(v.props))} de ${num(propN(v.props))}</small>`,cls:'acc',selo:()=>seloAuto(AUTO_SIMB),src:()=>meta(ATE.props(),FT.props()),note:'Parte de tudo o que o vereador protocolou que é simbólica: moções de aplauso, pesar, apoio, apelo ou repúdio; nomes de rua, praça ou prédio; títulos de cidadão; datas comemorativas. Indicações e pedidos de informação contam no total como propostas com efeito prático. Proposta assinada por mais de um vereador conta para cada um.'}
+  {id:'contra',t:'Votos contra',f:v=>v.votos.con,fmt:v=>num(v),src:()=>meta(ATE.votacoes(),FT.votacoes()),note:'Quantas vezes votou contra o que estava em votação. Não é bom nem ruim por si: veja em quais projetos na página de cada um.'}
 ];
 function rankList(id){
   const r=RANKS.find(x=>x.id===id); const arr=V.map(v=>({v,val:r.f(v)})).sort((a,b)=>b.val-a.val); const max=Math.max(...arr.map(a=>a.val))||1;
@@ -215,9 +216,8 @@ function home(){
       <div class="kpi"><span class="lab">Presença média${nPainel()?seloAuto(AUTO_PAINEL):''}</span><span class="n">${presGeral.toLocaleString('pt-BR',{maximumFractionDigits:1})}%</span><span class="exp">Das sessões, em média, com cada vereador presente.${nPainel()?` Em ${nPainel()} sessões sem ata, a presença foi inferida pelo voto no painel.`:''}</span></div>
       <div class="kpi"><span class="lab">Votações sem nenhum voto contra</span><span class="n">${pct(k.votacoes-k.divididas,k.votacoes)}</span><span class="exp">Só ${k.divididas} votações tiveram alguém contra. ${k.rejeitadas} projetos ou pedidos foram rejeitados no mandato inteiro.</span></div>
       <div class="kpi"><span class="lab">Pedidos à Prefeitura</span><span class="n">${num(P.indTotal)}</span><span class="exp">Indicações de obra e serviço. ${pct(P.indT['Buracos, asfalto e manutenção de ruas'],P.indTotal,0)} são sobre buracos e manutenção de ruas ${seloAuto(AUTO_TEMA)}.</span></div>
-      ${k.propsVer?`<div class="kpi hot"><span class="lab">Propostas simbólicas${seloAuto(AUTO_SIMB)}</span><span class="n">${pct(k.propsVer.simbolicas,k.propsVer.total,0)}</span><span class="exp">${num(k.propsVer.simbolicas)} de ${num(k.propsVer.total)} propostas dos vereadores: ${frase(k.propsVer.classes)}. <a href="#rankings">Por vereador</a>.</span></div>`:''}
       ${k.propsVer&&k.propsVer.autores&&k.propsVer.autores.length?(()=>{const A=k.propsVer.autores, T=k.propsVer.simbolicas, i0=A.findIndex(x=>2*x.cob>=T); let i=i0<0?A.length-1:i0; while(i+1<A.length&&A[i+1].n===A[i].n) i++; const top=A.slice(0,i+1);
-        return `<div class="kpi hot"><span class="lab">Quem faz as simbólicas${seloAuto(AUTO_SIMB)}</span><span class="n">${top.length} vereadores</span><span class="exp">aparecem como autores de ${pct(top[top.length-1].cob,T,0)} das ${num(T)} propostas simbólicas: ${top.map(x=>`${esc(short(x.nome))} (${num(x.n)})`).join(', ').replace(/, ([^,]*)$/,' e $1')}. Proposta assinada por mais de um vereador conta para todos os autores.</span></div>`})():''}
+        return `<div class="kpi hot"><span class="lab">Propostas simbólicas${seloAuto(AUTO_SIMB)}</span><span class="n">${pct(top[top.length-1].cob,T,0)}</span><span class="exp">das ${num(T)} propostas simbólicas vêm de ${top.length} vereadores: ${top.map(x=>`${esc(short(x.nome))} (${num(x.n)})`).join(', ').replace(/, ([^,]*)$/,' e $1')}.</span><span class="exp" style="font-size:12px">Simbólicas são ${frase(k.propsVer.classes)}: ${pct(T,k.propsVer.total,0)} de tudo o que os vereadores protocolaram. Proposta assinada por vários vereadores conta para todos os autores.</span></div>`})():''}
       <div class="kpi hot"><span class="lab">Sessões sem ata publicada</span><span class="n">${D.atas.length}</span><span class="exp">E ${k.rejSemAta} das ${k.rejeitadas} rejeições do mandato aconteceram justamente nessas sessões.</span></div>
     </div>
   </section>
