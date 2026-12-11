@@ -8,8 +8,9 @@ O manifesto é publicado; os arquivos, NUNCA (têm nomes de pessoas e ficam em e
 nome original do arquivo só entra no manifesto quando é feito apenas de palavras previsíveis (relatório, votação,
 data...). Se não for, fica de fora: alguém pode salvar o CSV com o nome de uma pessoa.
 
-Um registro por (tipo, referência). Reimportar o mesmo arquivo (mesmo SHA-256) não muda nada, para não gerar
-commit todo dia; um arquivo novo para a mesma referência substitui o anterior.
+Um registro por (tipo, referência). Arquivo relido sozinho do mesmo lugar (pessoal da Prefeitura) com o mesmo SHA-256
+não muda nada, para não gerar commit todo dia. Arquivo importado da pasta novo/ atualiza importado_em mesmo se for
+igual ao anterior: o site mostra a data da exportação mais recente. Arquivo novo para a mesma referência substitui o anterior.
 
 Uso manual (uma vez, para registrar o que já está em processados/):
   python -m coletor.manifesto --processados [pasta entrada]
@@ -89,7 +90,10 @@ def registrar(tipo, referencia, caminho, url=None, importado_em=AGORA, nome_orig
     regs = ler()
     velho = next((r for r in regs if r["tipo"] == tipo and r["referencia"] == novo["referencia"]), None)
     if velho and velho["sha256"] == novo["sha256"]:
-        return velho  # mesmo arquivo: nada muda
+        if importado_em != AGORA or tipo == "pessoal":
+            return velho  # mesmo arquivo relido sozinho (pessoal) ou data fixa: nada muda
+        # mesmo arquivo exportado e importado de novo: atualiza a data, para o site mostrar a exportação mais recente
+        novo = dict(velho, importado_em=novo["importado_em"], arquivo_salvo_em=novo["arquivo_salvo_em"])
     regs = [r for r in regs if r is not velho] + [novo]
     regs.sort(key=lambda r: (r["tipo"], r["referencia"]))
     comum.gravar(comum.DADOS / ARQUIVO, regs)
