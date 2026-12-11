@@ -90,6 +90,18 @@ const propN=p=>Object.values(p).reduce((a,b)=>a+b,0);
 const simbPct=p=>propN(p)?100*simbN(p)/propN(p):0;
 const AUTO_SIMB='Classificação feita pelo site pelo tipo e pelo texto (ementa) de cada proposta, com a mesma regra para todos os vereadores. Simbólicas: moções de aplauso, pesar, apoio, apelo ou repúdio; nomes de rua, praça ou prédio; títulos de cidadão, medalhas e comendas; datas comemorativas. Pode errar: cada proposta tem link para a fonte.';
 const frase=p=>{const g=GRUPOS.filter(x=>x.g==='Simbólicas'&&p[x.k]); return g.length?g.map(x=>`${num(p[x.k])} ${p[x.k]===1?x.um:x.pl}`).join(', ').replace(/, ([^,]*)$/,' e $1'):'nenhuma proposta simbólica'};
+const TRAB=[
+  {l:'Projetos de lei',d:'regras e serviços, utilidade pública',ks:['pl_substantivo','utilidade_publica'],c:'var(--ok)'},
+  {l:'Fiscalização',d:'pedidos de informação, convocações, convites',ks:['req_info','req_outros'],c:'#7aa7e8'},
+  {l:'Pedidos à Prefeitura',d:'indicações de obra ou serviço',ks:['indicacao'],c:'var(--warn)'},
+  {l:'Simbólicas',d:'moções, nomes de rua, títulos, datas',ks:SIMB,c:'var(--accent)'},
+  {l:'Outros',d:'resoluções e decretos da Câmara',ks:['outros'],c:'var(--grey)'}
+];
+function trabalho(p){
+  const tot=propN(p)||1, g=TRAB.map(x=>({...x,v:x.ks.reduce((a,k)=>a+(p[k]||0),0)})).filter(x=>x.v>0), max=Math.max(...g.map(x=>x.v))||1;
+  return `<div class="stackbar" role="img" aria-label="${esc(g.map(x=>x.l+': '+pct(x.v,tot,0)).join(', '))}">${g.map(x=>`<i style="width:${100*x.v/tot}%;background:${x.c}" title="${esc(x.l)}: ${x.v}"></i>`).join('')}</div>
+  <div class="tbars">${g.map(x=>`<div class="tbar"><span>${esc(x.l)} · ${pct(x.v,tot,0)}<small style="display:block;color:var(--muted);font-size:12px">${esc(x.d)}</small></span><div class="track"><i style="width:${Math.max(2,100*x.v/max)}%;background:${x.c}"></i></div><span class="val">${num(x.v)}</span></div>`).join('')}</div>`;
+}
 const PROPS={};
 function wireProps(v){
   document.querySelectorAll('#app details[data-g]').forEach(d=>d.addEventListener('toggle',()=>{
@@ -204,6 +216,8 @@ function home(){
       <div class="kpi"><span class="lab">Votações sem nenhum voto contra</span><span class="n">${pct(k.votacoes-k.divididas,k.votacoes)}</span><span class="exp">Só ${k.divididas} votações tiveram alguém contra. ${k.rejeitadas} projetos ou pedidos foram rejeitados no mandato inteiro.</span></div>
       <div class="kpi"><span class="lab">Pedidos à Prefeitura</span><span class="n">${num(P.indTotal)}</span><span class="exp">Indicações de obra e serviço. ${pct(P.indT['Buracos, asfalto e manutenção de ruas'],P.indTotal,0)} são sobre buracos e manutenção de ruas ${seloAuto(AUTO_TEMA)}.</span></div>
       ${k.propsVer?`<div class="kpi hot"><span class="lab">Propostas simbólicas${seloAuto(AUTO_SIMB)}</span><span class="n">${pct(k.propsVer.simbolicas,k.propsVer.total,0)}</span><span class="exp">${num(k.propsVer.simbolicas)} de ${num(k.propsVer.total)} propostas dos vereadores: ${frase(k.propsVer.classes)}. <a href="#rankings">Por vereador</a>.</span></div>`:''}
+      ${k.propsVer&&k.propsVer.autores&&k.propsVer.autores.length?(()=>{const A=k.propsVer.autores, T=k.propsVer.simbolicas, i0=A.findIndex(x=>2*x.cob>=T); let i=i0<0?A.length-1:i0; while(i+1<A.length&&A[i+1].n===A[i].n) i++; const top=A.slice(0,i+1);
+        return `<div class="kpi hot"><span class="lab">Quem faz as simbólicas${seloAuto(AUTO_SIMB)}</span><span class="n">${top.length} vereadores</span><span class="exp">aparecem como autores de ${pct(top[top.length-1].cob,T,0)} das ${num(T)} propostas simbólicas: ${top.map(x=>`${esc(short(x.nome))} (${num(x.n)})`).join(', ').replace(/, ([^,]*)$/,' e $1')}. Proposta assinada por mais de um vereador conta para todos os autores.</span></div>`})():''}
       <div class="kpi hot"><span class="lab">Sessões sem ata publicada</span><span class="n">${D.atas.length}</span><span class="exp">E ${k.rejSemAta} das ${k.rejeitadas} rejeições do mandato aconteceram justamente nessas sessões.</span></div>
     </div>
   </section>
@@ -323,7 +337,10 @@ function vereador(v){
   </div>
   <div class="grid g2">
     <section class="card">
-      <h3>O que propõe${seloAuto(AUTO_SIMB)}</h3>
+      <h3>Como é dividido o trabalho do vereador${seloAuto(AUTO_SIMB)}</h3>
+      <p class="sub">As ${num(propN(p))} propostas que protocolou desde jan/2025, por tipo.</p>
+      ${trabalho(p)}
+      <h3 style="margin-top:22px">O que propõe</h3>
       <p style="margin:6px 0 0;line-height:1.2"><b style="font-size:32px;color:var(--accent)">${pct(simbPct(p),100)}</b><br><span class="sub">das propostas são simbólicas: ${num(simbN(p))} de ${num(propN(p))} desde jan/2025.</span></p>
       <p class="sub" style="margin-top:10px">Apresentou ${num(propN(p))} propostas: ${frase(p)}. Toque em um grupo para ler proposta por proposta.</p>
       ${['Simbólicas','Com efeito prático'].map(g=>`<p class="kv" style="margin:14px 0 4px"><span class="grp">${g}</span></p>${GRUPOS.filter(x=>x.g===g&&p[x.k]).map(x=>`<details data-g="${x.k}"><summary>${esc(x.l)} · ${num(p[x.k])} (${pct(p[x.k],propN(p),0)})${x.k==='indicacao'&&pd.selfRep?` · ${num(pd.selfRep)} repetem pedido na mesma rua${seloAuto(AUTO_REP)}`:''}</summary>${x.n?`<p class="note" style="margin-top:4px">${esc(x.n)}</p>`:''}<div class="plist"></div></details>`).join('')}`).join('')}

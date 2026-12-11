@@ -225,6 +225,8 @@ def teste_agregar_e_montar():
         assert pr["itens"][0]["u"] == "https://x/p/2"
         assert out["camara"]["propsVer"]["total"] == sum(out["camara"]["propsVer"]["classes"].values())
         assert "Executivo" not in json.dumps(out["camara"]["propsVer"])
+        c = ag.concentracao([{"A"}, {"A", "B"}, {"C"}, {"B"}])
+        assert [(x["nome"], x["n"], x["cob"]) for x in c] == [("A", 2, 2), ("B", 2, 3), ("C", 1, 4)]
         assert ag.agregar(con, minimo_sessoes=99) is None
 
         (tmp / "entrada/camara/novo").mkdir(parents=True, exist_ok=True)

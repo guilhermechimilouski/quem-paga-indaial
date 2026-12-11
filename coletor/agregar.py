@@ -79,6 +79,7 @@ def proposicoes(con, lista, nomes):
     total_props, ultima_coleta = 0, None
     itens = {n: [] for n in nomes}
     cam = collections.Counter()
+    simb_aut = []
     for titulo, tipo, data, ementa, autoria, link in con.execute(
             "SELECT titulo, tipo, data, ementa, autoria, link FROM proposicoes WHERE data >= '2025-01-01'"):
         if quando.get(titulo) and (ultima_coleta is None or quando[titulo] > ultima_coleta):
@@ -95,6 +96,8 @@ def proposicoes(con, lista, nomes):
             props[n][classe] += 1
         if quem & set(nomes):
             cam[classe] += 1
+            if classe in SIMBOLICAS:
+                simb_aut.append(quem & set(nomes))
             it = dict(c=classe, t=titulo, d=(data or "")[:10], e=redigir(re.sub(r"\s+", " ", ementa or "").strip())[:400],
                       u=link or None)
             for n in quem & set(nomes):
@@ -130,8 +133,20 @@ def proposicoes(con, lista, nomes):
     pedidos["coletado_em"] = ultima_coleta
     gravar_propostas(lista, itens, ultima_coleta)
     camara = dict(classes={c: cam[c] for c in CLASSES if cam[c]}, total=sum(cam.values()),
-                  simbolicas=sum(cam[c] for c in SIMBOLICAS))
+                  simbolicas=sum(cam[c] for c in SIMBOLICAS), autores=concentracao(simb_aut))
     return props, pedidos, total_props, camara
+
+
+def concentracao(conjuntos):
+    """Vereadores em ordem de propostas simbólicas em que aparecem como autor (n) e quantas das propostas
+    simbólicas têm pelo menos um dos k primeiros como autor (cob). Proposta coletiva conta para todos os autores."""
+    cont = collections.Counter(n for a in conjuntos for n in a)
+    ordem = sorted(cont, key=lambda n: (-cont[n], n))
+    saida, vistos = [], set()
+    for n in ordem:
+        vistos.add(n)
+        saida.append(dict(nome=n, n=cont[n], cob=sum(1 for a in conjuntos if a & vistos)))
+    return saida
 
 
 def gravar_propostas(lista, itens, coletado_em):

@@ -5194,8 +5194,8 @@
      "Carlos Eduardo Cunha": 6,
      "Lucio Vanderlinde": 3,
      "Fernanda Jacobi dos Santos": 2,
-     "Jonatas Mizael Rosenbrock": 1,
      "Henrique Fritz": 2,
+     "Jonatas Mizael Rosenbrock": 1,
      "Valentim Blasius": 1
     },
     "fontes": [
@@ -7723,7 +7723,74 @@
     "outros": 1
    },
    "total": 4665,
-   "simbolicas": 250
+   "simbolicas": 250,
+   "autores": [
+    {
+     "nome": "Henrique Fritz",
+     "n": 57,
+     "cob": 57
+    },
+    {
+     "nome": "Valmir Jordani",
+     "n": 51,
+     "cob": 93
+    },
+    {
+     "nome": "Diogo de Pinho",
+     "n": 49,
+     "cob": 128
+    },
+    {
+     "nome": "Flávio Augusto Ferri Molinari",
+     "n": 49,
+     "cob": 159
+    },
+    {
+     "nome": "Carlos Eduardo Cunha",
+     "n": 39,
+     "cob": 180
+    },
+    {
+     "nome": "Jonatas Mizael Rosenbrock",
+     "n": 37,
+     "cob": 197
+    },
+    {
+     "nome": "José Carlos Peixer",
+     "n": 36,
+     "cob": 215
+    },
+    {
+     "nome": "Elaine Pickler",
+     "n": 30,
+     "cob": 228
+    },
+    {
+     "nome": "Lucio Vanderlinde",
+     "n": 30,
+     "cob": 234
+    },
+    {
+     "nome": "Caroline Laís Bertoldi",
+     "n": 25,
+     "cob": 240
+    },
+    {
+     "nome": "Elton Marcos Possamai",
+     "n": 21,
+     "cob": 243
+    },
+    {
+     "nome": "Fernanda Jacobi dos Santos",
+     "n": 21,
+     "cob": 248
+    },
+    {
+     "nome": "Valentim Blasius",
+     "n": 20,
+     "cob": 250
+    }
+   ]
   }
  }
 }
