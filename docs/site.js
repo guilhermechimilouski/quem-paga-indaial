@@ -326,7 +326,7 @@ function vereador(v){
       <h3>O que propõe${seloAuto(AUTO_SIMB)}</h3>
       <p style="margin:6px 0 0;line-height:1.2"><b style="font-size:32px;color:var(--accent)">${pct(simbPct(p),100)}</b><br><span class="sub">das propostas são simbólicas: ${num(simbN(p))} de ${num(propN(p))} desde jan/2025.</span></p>
       <p class="sub" style="margin-top:10px">Apresentou ${num(propN(p))} propostas: ${frase(p)}. Toque em um grupo para ler proposta por proposta.</p>
-      ${['Simbólicas','Com efeito prático'].map(g=>`<p class="kv" style="margin:14px 0 4px"><span class="grp">${g}</span></p>${GRUPOS.filter(x=>x.g===g&&p[x.k]).map(x=>`<details data-g="${x.k}"><summary>${esc(x.l)} · ${num(p[x.k])} (${pct(p[x.k],propN(p),0)})</summary>${x.n?`<p class="note" style="margin-top:4px">${esc(x.n)}</p>`:''}<div class="plist"></div></details>`).join('')}`).join('')}
+      ${['Simbólicas','Com efeito prático'].map(g=>`<p class="kv" style="margin:14px 0 4px"><span class="grp">${g}</span></p>${GRUPOS.filter(x=>x.g===g&&p[x.k]).map(x=>`<details data-g="${x.k}"><summary>${esc(x.l)} · ${num(p[x.k])} (${pct(p[x.k],propN(p),0)})${x.k==='indicacao'&&pd.selfRep?` · ${num(pd.selfRep)} repetem pedido na mesma rua${seloAuto(AUTO_REP)}`:''}</summary>${x.n?`<p class="note" style="margin-top:4px">${esc(x.n)}</p>`:''}<div class="plist"></div></details>`).join('')}`).join('')}
       <p class="note">Proposta assinada por mais de um vereador conta para cada um. A classificação é automática e usa a mesma regra para todos; se achar uma proposta no grupo errado, avise pelo contato.</p>
       ${meta(ATE.props(),FT.props())}
     </section>
