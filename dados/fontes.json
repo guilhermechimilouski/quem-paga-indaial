@@ -68,13 +68,13 @@
  {
   "tipo": "pessoal",
   "referencia": "2026-11/funcionario_x_salario",
-  "arquivo": "Relatorio (2).csv",
+  "arquivo": "Relatorio (4).csv",
   "portal": "Portal da Transparência da Prefeitura: Pessoal (Relação de Funcionários, Relação Funcionário x Salário, Cargos em Comissão)",
   "url": "https://indaial.atende.net/transparencia/",
-  "arquivo_salvo_em": "2026-12-02T14:48:05-03:00",
-  "importado_em": null,
+  "arquivo_salvo_em": "2026-12-11T12:32:44-03:00",
+  "importado_em": "2026-12-11T12:38:34-03:00",
   "tamanho_bytes": 451546,
-  "sha256": "f486d01d31740a3971890e0633a86a9aa0040be84b4be065a12e8de33981b3d4"
+  "sha256": "b0a876e1ff740ef3bff601f53b89662785317846b509d70853ee0f4e70b09193"
  },
  {
   "tipo": "pessoal",
