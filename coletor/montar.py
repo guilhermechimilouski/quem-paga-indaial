@@ -111,6 +111,7 @@ def montar():
                diarias={a: dh[a] for a in anos_mand}, diariasMediaAnterior=round(sum(dh[a] for a in anteriores) / len(anteriores), 2),
                diariasHist=dh, despesas=desp,
                **{k: c[k] for k in ("votacoes", "sessoes", "rejeitadas", "divididas", "rejSemAta", "divSemAta", "propsTotal")},
+               **({"propsVer": c["propsVer"]} if "propsVer" in c else {}),
                folhaMensal=[{"m": iso(m), "v": tot[m][1]} for m in mand],
                folhaMensalAnt=[{"m": iso(m), "v": tot[m][1]} for m in ant],
                subsidio2025=cfg["subsidio"]["2025"], subsidio2026=cfg["subsidio"]["2026"])

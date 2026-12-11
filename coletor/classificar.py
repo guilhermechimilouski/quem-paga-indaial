@@ -47,20 +47,37 @@ def rua(texto):
     return f"{tipo} {nome}".lower()
 
 
+SIMBOLICAS = ("mocao_aplauso", "mocao_pesar", "mocao_posicionamento", "pl_rua", "titulo", "data_comemorativa")
+
+_TITULO = re.compile(r"CONCEDE\b.{0,20}\bTITULO|CIDADA[O]? (HONORARI|BENEMERIT)|MEDALHA|COMENDA|DIPLOMA DE (HONRA|MERITO)")
+_PESAR = re.compile(r"PESAR|FALECIMENT|LUTO\b|CONDOLENC")
+_APLAUSO = re.compile(r"APLAUSO|CONGRATUL|HOMENAG|RECONHECIMENTO|PARABEN|LOUVOR")
+_DATA = re.compile(r"\b(INSTITUI|INSTITUICAO|OFICIALIZA)\b.{0,60}\b(DIA|SEMANA|MES|CALENDARIO|FIM DE SEMANA)\b"
+                   r"|CALENDARIO OFICIAL|DATA COMEMORATIVA")
+
+
 def tipo_prop(tipo, ementa):
-    """Classe usada no site: indicacao, mocao_homenagem, mocao_posicionamento, pl_rua,
-    pl_homenagem, pl_substantivo, req_info, req_outros, outros."""
+    """Classe usada no site. Simbólicas (SIMBOLICAS): mocao_aplauso, mocao_pesar, mocao_posicionamento, pl_rua,
+    titulo, data_comemorativa. Demais: indicacao, utilidade_publica, pl_substantivo, req_info, req_outros, outros.
+    A ordem dos testes importa: título de cidadão vem antes do tipo (aparece em lei, resolução e decreto)."""
     tp, e = up(tipo), up(ementa)
     if "INDICA" in tp:
         return "indicacao"
     if "MOC" in tp:
-        return "mocao_homenagem" if re.search(r"APLAUSO|CONGRATUL|HOMENAG|PESAR|RECONHECIMENTO|PARABEN|LOUVOR", e) else "mocao_posicionamento"
+        if _PESAR.search(e):
+            return "mocao_pesar"
+        return "mocao_aplauso" if _APLAUSO.search(e) else "mocao_posicionamento"
     if "REQUERIMENTO" in tp:
         return "req_info" if re.search(r"INFORMAC|ENCAMINH|CÓPIA|COPIA|ESCLARECIMENT|RELACAO|RELATORIO|DADOS", e) else "req_outros"
-    if "PROJETO" in tp and ("LEI" in tp or "LEI" in e):
-        if re.search(r"DENOMINA|DA NOME|DENOMINACAO|LOGRADOURO", e):
+    if "PROJETO" in tp:
+        if _TITULO.search(e):
+            return "titulo"
+        if re.search(r"DECLARA\b.{0,20}UTILIDADE PUBLICA", e):
+            return "utilidade_publica"
+        if re.search(r"\bDENOMINA(CAO)?\b|\bDA NOME\b", e) and not re.search(r"REGULAMENTA|\bCRIA\b|MEDIDAS", e):
             return "pl_rua"
-        if re.search(r"UTILIDADE PUBLICA|CIDADAO|CIDADA HONOR|TITULO|INSTITUI O DIA|INSTITUI A SEMANA|CALENDARIO OFICIAL|DATA COMEMORATIVA|MEDALHA|COMENDA", e):
-            return "pl_homenagem"
-        return "pl_substantivo"
+        if _DATA.search(e):
+            return "data_comemorativa"
+        if "LEI" in tp or "LEI" in e:
+            return "pl_substantivo"
     return "outros"

@@ -68,7 +68,39 @@ const AUTO_PAINEL='Em sessão sem ata publicada, a presença é inferida pelo vo
 
 const presTot=p=>p.pres+p.just+p.licenca+p.semJust;
 const presPct=v=>100*v.presenca.pres/presTot(v.presenca);
-const plTot=p=>(p.pl_substantivo||0)+(p.pl_rua||0)+(p.pl_homenagem||0);
+const plTot=p=>(p.pl_substantivo||0)+(p.pl_rua||0)+(p.titulo||0)+(p.data_comemorativa||0)+(p.utilidade_publica||0);
+/* ---------- propostas: grupos e simbólicas ---------- */
+const GRUPOS=[
+  {g:'Simbólicas',k:'mocao_aplauso',l:'Moções de aplauso e congratulação',um:'moção de aplauso',pl:'moções de aplauso'},
+  {g:'Simbólicas',k:'mocao_pesar',l:'Moções de pesar',um:'moção de pesar',pl:'moções de pesar'},
+  {g:'Simbólicas',k:'mocao_posicionamento',l:'Moções de apoio, apelo ou repúdio',um:'moção de apoio, apelo ou repúdio',pl:'moções de apoio, apelo ou repúdio',n:'Manifestação da Câmara a outro órgão ou autoridade. Não obriga ninguém a fazer nada.'},
+  {g:'Simbólicas',k:'pl_rua',l:'Nomes de rua, praça ou prédio público',um:'nome de rua ou prédio',pl:'nomes de rua ou prédio',n:'Rua nova precisa de nome por lei para ter CEP e ser regularizada. A escolha do homenageado é simbólica; o ato de dar nome pode ser necessário.'},
+  {g:'Simbólicas',k:'titulo',l:'Títulos de cidadão, medalhas e comendas',um:'título de cidadão',pl:'títulos de cidadão'},
+  {g:'Simbólicas',k:'data_comemorativa',l:'Datas comemorativas no calendário',um:'data comemorativa',pl:'datas comemorativas',n:'Dia, semana ou evento incluído no calendário oficial. Algumas preveem ações (ex.: palestras nas escolas), mas sem obrigação de gasto ou meta.'},
+  {g:'Com efeito prático',k:'pl_substantivo',l:'Projetos sobre regras e serviços',um:'projeto de lei de conteúdo',pl:'projetos de lei de conteúdo'},
+  {g:'Com efeito prático',k:'utilidade_publica',l:'Utilidade pública de entidades',um:'utilidade pública',pl:'utilidades públicas',n:'Não é homenagem: o título habilita a entidade a receber verba e convênio do município.'},
+  {g:'Com efeito prático',k:'req_info',l:'Pedidos de informação à Prefeitura',um:'pedido de informação',pl:'pedidos de informação'},
+  {g:'Com efeito prático',k:'req_outros',l:'Outros requerimentos (convocações, convites, estudos)',um:'outro requerimento',pl:'outros requerimentos'},
+  {g:'Com efeito prático',k:'indicacao',l:'Indicações de obra ou serviço',um:'indicação',pl:'indicações',n:'Pedido à Prefeitura (buraco, roçada, lâmpada…). Não obriga a Prefeitura a fazer.'},
+  {g:'Com efeito prático',k:'outros',l:'Outros (resoluções e decretos da Câmara)',um:'outra',pl:'outras'}
+];
+const SIMB=GRUPOS.filter(x=>x.g==='Simbólicas').map(x=>x.k);
+const simbN=p=>SIMB.reduce((a,k)=>a+(p[k]||0),0);
+const propN=p=>Object.values(p).reduce((a,b)=>a+b,0);
+const simbPct=p=>propN(p)?100*simbN(p)/propN(p):0;
+const AUTO_SIMB='Classificação feita pelo site pelo tipo e pelo texto (ementa) de cada proposta, com a mesma regra para todos os vereadores. Simbólicas: moções de aplauso, pesar, apoio, apelo ou repúdio; nomes de rua, praça ou prédio; títulos de cidadão, medalhas e comendas; datas comemorativas. Pode errar: cada proposta tem link para a fonte.';
+const frase=p=>{const g=GRUPOS.filter(x=>x.g==='Simbólicas'&&p[x.k]); return g.length?g.map(x=>`${num(p[x.k])} ${p[x.k]===1?x.um:x.pl}`).join(', ').replace(/, ([^,]*)$/,' e $1'):'nenhuma proposta simbólica'};
+const PROPS={};
+function wireProps(v){
+  document.querySelectorAll('#app details[data-g]').forEach(d=>d.addEventListener('toggle',()=>{
+    if(!d.open||d.dataset.ok) return; const box=d.querySelector('.plist'); box.innerHTML='<p class="note">Carregando…</p>';
+    (PROPS[v.slug]||(PROPS[v.slug]=fetch('propostas/'+encodeURIComponent(v.slug)+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok) throw new Error(r.status); return r.json()})))
+    .then(j=>{const xs=j.itens.filter(x=>x.c===d.dataset.g); d.dataset.ok=1;
+      box.innerHTML=xs.length?`<div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>Data</th><th>Proposta</th></tr></thead><tbody>${xs.map(x=>`<tr><td class="num">${dt(x.d)}</td><td>${x.u?lk(x.u,esc(x.t)):esc(x.t)}<span class="em">${esc(x.e)}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Nenhuma proposta neste grupo.</p>';
+      labelTables();})
+    .catch(()=>{delete PROPS[v.slug]; box.innerHTML='<p class="note">Não foi possível carregar a lista agora. Tente de novo.</p>'});
+  }));
+}
 
 /* ---------- gráficos ---------- */
 function donut(segs,size=150){
@@ -108,9 +140,9 @@ const RANKS=[
   {id:'pl',t:'Projetos de lei',f:v=>v.props.pl_substantivo||0,fmt:v=>num(v),src:()=>meta(ATE.props(),FT.props()),note:'Só projetos sobre regras e serviços. Nomes de rua, títulos e datas comemorativas estão de fora (veja a página de cada vereador).'},
   {id:'info',t:'Pedidos de informação',f:v=>v.props.req_info||0,fmt:v=>num(v),src:()=>meta(ATE.props(),FT.props()),note:'Requerimentos que pedem explicações à Prefeitura: é a principal ferramenta de fiscalização do vereador.'},
   {id:'ind',t:'Indicações',f:v=>v.props.indicacao||0,fmt:v=>num(v),src:()=>meta(ATE.props(),FT.props()),note:'Pedidos de obra ou serviço (buraco, roçada, iluminação…) enviados à Prefeitura. Indicar não obriga a Prefeitura a fazer.'},
-  {id:'rep',t:'Pedidos repetidos',f:v=>v.pedidos.selfRep,fmt:v=>num(v),cls:'acc',selo:()=>seloAuto(AUTO_REP),src:()=>meta(ATE.props(),FT.props()),note:'Indicações do mesmo vereador para o mesmo tipo de serviço na mesma rua, feitas mais de uma vez. Tema e rua são lidos automaticamente do texto. Pode indicar problema não resolvido pela Prefeitura ou pedido em série.'},
+  {id:'rep',t:'Pedidos repetidos',f:v=>v.pedidos.selfRep,fmt:v=>num(v),cls:'acc',selo:()=>seloAuto(AUTO_REP),src:()=>meta(ATE.props(),FT.props()),note:'Indicações do mesmo vereador para o mesmo tipo de serviço na mesma rua, feitas mais de uma vez. Tema e rua são lidos automaticamente do texto. Não prova que a Prefeitura ignorou o pedido: pode ser trecho diferente, problema que voltou ou pedido em série.'},
   {id:'contra',t:'Votos contra',f:v=>v.votos.con,fmt:v=>num(v),src:()=>meta(ATE.votacoes(),FT.votacoes()),note:'Quantas vezes votou contra o que estava em votação. Não é bom nem ruim por si: veja em quais projetos na página de cada um.'},
-  {id:'homen',t:'Homenagens',f:v=>(v.props.mocao_homenagem||0)+(v.props.pl_homenagem||0)+(v.props.pl_rua||0),fmt:v=>num(v),src:()=>meta(ATE.props(),FT.props()),note:'Moções de aplauso, nomes de rua, títulos de cidadão, utilidade pública e datas comemorativas.'}
+  {id:'simb',t:'Propostas simbólicas (%)',f:v=>simbPct(v.props),fmt:(x,v)=>`${pct(x,100)}<small>${num(simbN(v.props))} de ${num(propN(v.props))}</small>`,cls:'acc',selo:()=>seloAuto(AUTO_SIMB),src:()=>meta(ATE.props(),FT.props()),note:'Parte de tudo o que o vereador protocolou que é simbólica: moções de aplauso, pesar, apoio, apelo ou repúdio; nomes de rua, praça ou prédio; títulos de cidadão; datas comemorativas. Indicações e pedidos de informação contam no total como propostas com efeito prático. Proposta assinada por mais de um vereador conta para cada um.'}
 ];
 function rankList(id){
   const r=RANKS.find(x=>x.id===id); const arr=V.map(v=>({v,val:r.f(v)})).sort((a,b)=>b.val-a.val); const max=Math.max(...arr.map(a=>a.val))||1;
@@ -171,6 +203,7 @@ function home(){
       <div class="kpi"><span class="lab">Presença média${nPainel()?seloAuto(AUTO_PAINEL):''}</span><span class="n">${presGeral.toLocaleString('pt-BR',{maximumFractionDigits:1})}%</span><span class="exp">Das sessões, em média, com cada vereador presente.${nPainel()?` Em ${nPainel()} sessões sem ata, a presença foi inferida pelo voto no painel.`:''}</span></div>
       <div class="kpi"><span class="lab">Votações sem nenhum voto contra</span><span class="n">${pct(k.votacoes-k.divididas,k.votacoes)}</span><span class="exp">Só ${k.divididas} votações tiveram alguém contra. ${k.rejeitadas} projetos ou pedidos foram rejeitados no mandato inteiro.</span></div>
       <div class="kpi"><span class="lab">Pedidos à Prefeitura</span><span class="n">${num(P.indTotal)}</span><span class="exp">Indicações de obra e serviço. ${pct(P.indT['Buracos, asfalto e manutenção de ruas'],P.indTotal,0)} são sobre buracos e manutenção de ruas ${seloAuto(AUTO_TEMA)}.</span></div>
+      ${k.propsVer?`<div class="kpi hot"><span class="lab">Propostas simbólicas${seloAuto(AUTO_SIMB)}</span><span class="n">${pct(k.propsVer.simbolicas,k.propsVer.total,0)}</span><span class="exp">${num(k.propsVer.simbolicas)} de ${num(k.propsVer.total)} propostas dos vereadores: ${frase(k.propsVer.classes)}. <a href="#rankings">Por vereador</a>.</span></div>`:''}
       <div class="kpi hot"><span class="lab">Sessões sem ata publicada</span><span class="n">${D.atas.length}</span><span class="exp">E ${k.rejSemAta} das ${k.rejeitadas} rejeições do mandato aconteceram justamente nessas sessões.</span></div>
     </div>
   </section>
@@ -290,20 +323,11 @@ function vereador(v){
   </div>
   <div class="grid g2">
     <section class="card">
-      <h3>O que propõe</h3>
-      <div class="kv">
-        <span class="grp">Leis</span>
-        <span class="k">Projetos sobre regras e serviços</span><span class="v">${p.pl_substantivo||0}</span>
-        <span class="k">Nomes de rua</span><span class="v">${p.pl_rua||0}</span>
-        <span class="k">Títulos, utilidade pública e datas</span><span class="v">${p.pl_homenagem||0}</span>
-        <span class="grp">Fiscalização</span>
-        <span class="k">Pedidos de informação à Prefeitura</span><span class="v">${p.req_info||0}</span>
-        <span class="k">Outros requerimentos</span><span class="v">${p.req_outros||0}</span>
-        <span class="grp">Pedidos e manifestações</span>
-        <span class="k">Indicações de obra ou serviço</span><span class="v">${p.indicacao||0}</span>
-        <span class="k">Moções de aplauso ou homenagem</span><span class="v">${p.mocao_homenagem||0}</span>
-        <span class="k">Moções de apelo ou posição</span><span class="v">${p.mocao_posicionamento||0}</span>
-      </div>
+      <h3>O que propõe${seloAuto(AUTO_SIMB)}</h3>
+      <p style="margin:6px 0 0;line-height:1.2"><b style="font-size:32px;color:var(--accent)">${pct(simbPct(p),100)}</b><br><span class="sub">das propostas são simbólicas: ${num(simbN(p))} de ${num(propN(p))} desde jan/2025.</span></p>
+      <p class="sub" style="margin-top:10px">Apresentou ${num(propN(p))} propostas: ${frase(p)}. Toque em um grupo para ler proposta por proposta.</p>
+      ${['Simbólicas','Com efeito prático'].map(g=>`<p class="kv" style="margin:14px 0 4px"><span class="grp">${g}</span></p>${GRUPOS.filter(x=>x.g===g&&p[x.k]).map(x=>`<details data-g="${x.k}"><summary>${esc(x.l)} · ${num(p[x.k])} (${pct(p[x.k],propN(p),0)})</summary>${x.n?`<p class="note" style="margin-top:4px">${esc(x.n)}</p>`:''}<div class="plist"></div></details>`).join('')}`).join('')}
+      <p class="note">Proposta assinada por mais de um vereador conta para cada um. A classificação é automática e usa a mesma regra para todos; se achar uma proposta no grupo errado, avise pelo contato.</p>
       ${meta(ATE.props(),FT.props())}
     </section>
     <section class="card">
@@ -342,7 +366,7 @@ function pedidos(){
     <section class="card"><h3>Indicações por tema${seloAuto(AUTO_TEMA)}</h3>${tbars(P.indT,'',14)}${meta('',FT.props())}</section>
     <section class="card"><h3>Pedidos de informação por tema${seloAuto(AUTO_TEMA)}</h3>${tbars(P.infT,'acc',14)}${meta('',FT.props())}</section>
   </div>
-  <section class="callout"><p><b>${num(P.repPedidos)} indicações (${pct(P.repPedidos,P.indTotal,0)})</b> repetem o mesmo tipo de serviço na mesma rua ${seloAuto(AUTO_REP)}. Em ruas longas, pedidos podem ser de trechos diferentes, mas a repetição mostra onde o problema volta ou não é resolvido.</p>${meta('',FT.props())}</section>
+  <section class="callout"><p><b>${num(P.repPedidos)} indicações (${pct(P.repPedidos,P.indTotal,0)})</b> repetem o mesmo tipo de serviço na mesma rua ${seloAuto(AUTO_REP)}. Pedido repetido não prova que a Prefeitura ignorou: em ruas longas podem ser trechos diferentes, e o serviço pode ter sido feito e o problema ter voltado. O número mostra onde o mesmo pedido volta à Câmara.</p>${meta('',FT.props())}</section>
   <section>
     <div class="sec-head"><h2>Ruas com mais pedidos repetidos${seloAuto(AUTO_REP)}</h2><p>Mesmo tema, mesma rua, desde jan/2025.${meta(ATE.props(),FT.props())}</p></div>
     <div class="tablewrap"><table><thead><tr><th>Rua</th><th>Tema</th><th>Pedidos</th><th>Período</th><th>Quem pediu</th></tr></thead><tbody>
@@ -401,6 +425,7 @@ function metodo(){
       <li><b>Presença:</b> cada sessão em plenário desde jan/2025. Ausente é quem a ata cita como ausente e não votou na sessão; quem votou conta como presente. Licença vem do texto da ata; a separação entre falta justificada e sem justificativa está em conferência e, por enquanto, não é mostrada. Quando a ata não foi publicada, vale o voto: quem votou conta como presente; quem não votou fica de fora da conta (nem presença, nem falta) até a Câmara publicar a ata.</li>
       <li><b>Votos:</b> ${num(C.votacoes)} votações nominais lidas dos relatórios do painel eletrônico, sessão por sessão.</li>
       <li><b>Pedidos:</b> ${num(C.propsTotal)} proposições da API de dados abertos. Temas definidos por palavras-chave no texto da ementa (ex.: "roçada", "buraco", "lâmpada"). "Repetido" é o mesmo tema na mesma rua mais de uma vez.</li>
+      <li><b>Propostas simbólicas:</b> cada proposta é classificada pelo tipo e pelo texto da ementa, com a mesma regra para os 13. Simbólicas: moções de aplauso, congratulação ou reconhecimento; moções de pesar; moções de apoio, apelo ou repúdio; projetos que dão nome a rua, praça ou prédio público; títulos de cidadão, medalhas e comendas; datas, semanas e eventos no calendário oficial. Ficam fora: utilidade pública de entidades (habilita a receber verba), projetos sobre regras e serviços, requerimentos e indicações. O percentual é simbólicas ÷ tudo o que o vereador protocolou desde jan/2025. Proposta com mais de um autor conta para cada um. Cada proposta tem link para a fonte.</li>
       <li><b>Classificação automática:</b> o ícone A marca o que o site calcula por regra, e não vem pronto da fonte: temas por palavra-chave, pedidos repetidos, votos "contra projetos da Prefeitura" (autoria que cita Executivo ou Prefeito) e presença inferida pelo painel em sessão sem ata. Pode haver erro de classificação.</li>
       <li><b>Votos na eleição:</b> relatório de totalização do TRE-SC, 1º turno de 2024.</li>
       <li><b>Fotos:</b> este protótipo não reproduz fotos. A foto oficial de cada vereador está no link "perfil oficial".</li>
@@ -545,7 +570,7 @@ function vzTeaser(){
 }
 function route(){
   const h=location.hash.slice(1)||'inicio', app=document.getElementById('app'); let tab=h, after=null;
-  if(h.startsWith('v-')){ const v=V.find(x=>'v-'+x.slug===h); app.innerHTML=v?vereador(v):home(); tab='vereadores'; }
+  if(h.startsWith('v-')){ const v=V.find(x=>'v-'+x.slug===h); app.innerHTML=v?vereador(v):home(); tab='vereadores'; if(v) after=()=>wireProps(v); }
   else if(h==='rankings'){ app.innerHTML=rankings(); after=wireRank; }
   else if(h==='vereadores'){ app.innerHTML=`<section class="hero"><h1>Os 13 vereadores</h1><p>Mandato 2025–2028.</p>${meta(ATE.folha()+' · '+ATE.votacoes()+' · '+ATE.props(),FT.folha(),FT.diarias(Object.keys(C.diarias)),FT.presenca(),FT.votacoes(),FT.props())}</section>`+vcards(); }
   else if(h==='pedidos') app.innerHTML=pedidos();

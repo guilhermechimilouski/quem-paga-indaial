@@ -3,148 +3,157 @@
  "props": {
   "Valentim Blasius": {
    "indicacao": 151,
-   "mocao_homenagem": 9,
+   "mocao_aplauso": 9,
    "mocao_posicionamento": 5,
-   "pl_rua": 1,
-   "pl_homenagem": 2,
+   "titulo": 5,
+   "data_comemorativa": 1,
+   "utilidade_publica": 2,
    "pl_substantivo": 2,
    "req_info": 11,
    "req_outros": 1,
-   "outros": 6
+   "outros": 1
   },
   "Jonatas Mizael Rosenbrock": {
    "indicacao": 107,
-   "mocao_homenagem": 25,
+   "mocao_aplauso": 25,
    "mocao_posicionamento": 5,
-   "pl_rua": 1,
-   "pl_homenagem": 7,
+   "titulo": 4,
+   "data_comemorativa": 3,
+   "utilidade_publica": 5,
    "pl_substantivo": 3,
    "req_info": 12,
    "req_outros": 3,
-   "outros": 5
+   "outros": 1
   },
   "Valmir Jordani": {
    "indicacao": 229,
-   "mocao_homenagem": 14,
+   "mocao_aplauso": 14,
    "mocao_posicionamento": 5,
    "pl_rua": 7,
-   "pl_homenagem": 4,
-   "pl_substantivo": 15,
+   "titulo": 22,
+   "data_comemorativa": 3,
+   "utilidade_publica": 3,
+   "pl_substantivo": 13,
    "req_info": 104,
    "req_outros": 5,
-   "outros": 23
+   "outros": 1
   },
   "Diogo de Pinho": {
    "indicacao": 36,
-   "mocao_homenagem": 24,
+   "mocao_aplauso": 24,
    "mocao_posicionamento": 4,
-   "pl_rua": 17,
-   "pl_homenagem": 2,
-   "pl_substantivo": 7,
+   "pl_rua": 15,
+   "titulo": 4,
+   "data_comemorativa": 2,
+   "utilidade_publica": 1,
+   "pl_substantivo": 8,
    "req_info": 13,
-   "req_outros": 1,
-   "outros": 4
+   "req_outros": 1
   },
   "Carlos Eduardo Cunha": {
    "indicacao": 1018,
-   "mocao_homenagem": 21,
+   "mocao_aplauso": 21,
    "mocao_posicionamento": 6,
-   "pl_rua": 8,
-   "pl_homenagem": 3,
-   "pl_substantivo": 12,
+   "pl_rua": 6,
+   "titulo": 4,
+   "data_comemorativa": 2,
+   "utilidade_publica": 2,
+   "pl_substantivo": 13,
    "req_info": 299,
-   "req_outros": 13,
-   "outros": 4
+   "req_outros": 13
   },
   "Caroline Laís Bertoldi": {
    "indicacao": 169,
-   "mocao_homenagem": 10,
+   "mocao_aplauso": 10,
    "mocao_posicionamento": 7,
-   "pl_homenagem": 7,
-   "pl_substantivo": 7,
+   "titulo": 3,
+   "data_comemorativa": 5,
+   "utilidade_publica": 4,
+   "pl_substantivo": 5,
    "req_info": 65,
-   "req_outros": 2,
-   "outros": 3
+   "req_outros": 2
   },
   "Elaine Pickler": {
    "indicacao": 292,
-   "mocao_homenagem": 14,
+   "mocao_aplauso": 14,
    "mocao_posicionamento": 7,
    "pl_rua": 2,
-   "pl_homenagem": 3,
+   "titulo": 6,
+   "data_comemorativa": 1,
+   "utilidade_publica": 2,
    "pl_substantivo": 1,
    "req_info": 132,
-   "req_outros": 11,
-   "outros": 6
+   "req_outros": 11
   },
   "Elton Marcos Possamai": {
    "indicacao": 69,
-   "mocao_homenagem": 10,
+   "mocao_aplauso": 10,
    "mocao_posicionamento": 6,
-   "pl_rua": 1,
-   "pl_homenagem": 3,
+   "titulo": 4,
+   "data_comemorativa": 1,
+   "utilidade_publica": 3,
    "pl_substantivo": 5,
    "req_info": 60,
-   "req_outros": 5,
-   "outros": 4
+   "req_outros": 5
   },
   "Fernanda Jacobi dos Santos": {
    "indicacao": 163,
-   "mocao_homenagem": 12,
+   "mocao_aplauso": 12,
    "mocao_posicionamento": 5,
-   "pl_rua": 1,
-   "pl_homenagem": 1,
+   "titulo": 3,
+   "data_comemorativa": 1,
+   "utilidade_publica": 1,
    "pl_substantivo": 8,
    "req_info": 53,
-   "req_outros": 1,
-   "outros": 3
+   "req_outros": 1
   },
   "Flávio Augusto Ferri Molinari": {
    "indicacao": 18,
-   "mocao_homenagem": 23,
+   "mocao_aplauso": 23,
    "mocao_posicionamento": 4,
-   "pl_rua": 16,
-   "pl_homenagem": 1,
-   "pl_substantivo": 7,
-   "req_info": 7,
-   "outros": 4
+   "pl_rua": 15,
+   "titulo": 4,
+   "data_comemorativa": 3,
+   "utilidade_publica": 1,
+   "pl_substantivo": 5,
+   "req_info": 7
   },
   "Henrique Fritz": {
    "indicacao": 273,
-   "mocao_homenagem": 13,
+   "mocao_aplauso": 13,
    "mocao_posicionamento": 4,
-   "pl_rua": 36,
-   "pl_homenagem": 2,
+   "pl_rua": 35,
+   "titulo": 5,
+   "utilidade_publica": 2,
+   "pl_substantivo": 1,
    "req_info": 21,
-   "req_outros": 4,
-   "outros": 5
+   "req_outros": 4
   },
   "José Carlos Peixer": {
    "indicacao": 465,
-   "mocao_homenagem": 21,
+   "mocao_aplauso": 21,
    "mocao_posicionamento": 5,
-   "pl_rua": 3,
-   "pl_homenagem": 5,
+   "pl_rua": 2,
+   "titulo": 4,
+   "data_comemorativa": 4,
+   "utilidade_publica": 2,
    "pl_substantivo": 7,
    "req_info": 35,
-   "req_outros": 1,
-   "outros": 4
+   "req_outros": 1
   },
   "Lucio Vanderlinde": {
    "indicacao": 508,
-   "mocao_homenagem": 16,
+   "mocao_aplauso": 16,
    "mocao_posicionamento": 10,
-   "pl_rua": 1,
-   "pl_homenagem": 1,
-   "pl_substantivo": 14,
+   "titulo": 4,
+   "utilidade_publica": 1,
+   "pl_substantivo": 15,
    "req_info": 122,
-   "req_outros": 6,
-   "outros": 4
+   "req_outros": 6
   },
   "Executivo": {
-   "pl_rua": 14,
-   "pl_homenagem": 1,
-   "pl_substantivo": 238,
+   "pl_rua": 11,
+   "pl_substantivo": 242,
    "outros": 1
   }
  },
@@ -5185,8 +5194,8 @@
      "Carlos Eduardo Cunha": 6,
      "Lucio Vanderlinde": 3,
      "Fernanda Jacobi dos Santos": 2,
-     "Henrique Fritz": 2,
      "Jonatas Mizael Rosenbrock": 1,
+     "Henrique Fritz": 2,
      "Valentim Blasius": 1
     },
     "fontes": [
@@ -7698,6 +7707,23 @@
   "rejSemAta": 12,
   "divSemAta": 34,
   "votSemAta": 498,
-  "propsTotal": 4939
+  "propsTotal": 4939,
+  "propsVer": {
+   "classes": {
+    "indicacao": 3419,
+    "mocao_aplauso": 106,
+    "mocao_posicionamento": 20,
+    "pl_rua": 78,
+    "titulo": 30,
+    "data_comemorativa": 16,
+    "utilidade_publica": 13,
+    "pl_substantivo": 68,
+    "req_info": 879,
+    "req_outros": 35,
+    "outros": 1
+   },
+   "total": 4665,
+   "simbolicas": 250
+  }
  }
 }

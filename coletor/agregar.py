@@ -8,12 +8,13 @@ import collections
 import re
 from datetime import date
 
-from .classificar import rua, tema, tipo_prop
-from .comum import BRUTOS, gravar, identificar, ler, up, vereadores
+from .classificar import SIMBOLICAS, rua, tema, tipo_prop
+from prefeitura.privacidade import redigir
+from .comum import BRUTOS, SITE, gravar, identificar, ler, up, vereadores
 
 PLENARIO = ("Sessão Ordinária", "Sessão Extraordinária")
-CLASSES = ["indicacao", "mocao_homenagem", "mocao_posicionamento", "pl_rua", "pl_homenagem", "pl_substantivo",
-           "req_info", "req_outros", "outros"]
+CLASSES = ["indicacao", "mocao_aplauso", "mocao_pesar", "mocao_posicionamento", "pl_rua", "titulo", "data_comemorativa",
+           "utilidade_publica", "pl_substantivo", "req_info", "req_outros", "outros"]
 
 
 def ausencias(texto, lista, votaram=()):
@@ -76,6 +77,8 @@ def proposicoes(con, lista, nomes):
     grupos = collections.defaultdict(lambda: dict(n=0, de="9999", ate="0000", aut=collections.Counter(), fontes=[]))
     quando = _coletas(con, "proposicao")
     total_props, ultima_coleta = 0, None
+    itens = {n: [] for n in nomes}
+    cam = collections.Counter()
     for titulo, tipo, data, ementa, autoria, link in con.execute(
             "SELECT titulo, tipo, data, ementa, autoria, link FROM proposicoes WHERE data >= '2025-01-01'"):
         if quando.get(titulo) and (ultima_coleta is None or quando[titulo] > ultima_coleta):
@@ -90,6 +93,12 @@ def proposicoes(con, lista, nomes):
                 quem.add(n)
         for n in quem:
             props[n][classe] += 1
+        if quem & set(nomes):
+            cam[classe] += 1
+            it = dict(c=classe, t=titulo, d=(data or "")[:10], e=redigir(re.sub(r"\s+", " ", ementa or "").strip())[:400],
+                      u=link or None)
+            for n in quem & set(nomes):
+                itens[n].append(it)
         if classe not in ("indicacao", "req_info"):
             continue
         tm = tema(ementa)
@@ -119,7 +128,18 @@ def proposicoes(con, lista, nomes):
 
     props = {n: {c: props[n][c] for c in CLASSES if props[n][c]} for n in props}
     pedidos["coletado_em"] = ultima_coleta
-    return props, pedidos, total_props
+    gravar_propostas(lista, itens, ultima_coleta)
+    camara = dict(classes={c: cam[c] for c in CLASSES if cam[c]}, total=sum(cam.values()),
+                  simbolicas=sum(cam[c] for c in SIMBOLICAS))
+    return props, pedidos, total_props, camara
+
+
+def gravar_propostas(lista, itens, coletado_em):
+    """Uma lista por vereador (docs/propostas/<slug>.json), lida pelo site só quando alguém abre um grupo.
+    Mais nova primeiro. A ementa passa pela redação de dados pessoais (CPF, telefone etc.)."""
+    for v in lista:
+        xs = sorted(itens.get(v["nome"], []), key=lambda x: x["d"], reverse=True)
+        gravar(SITE / "propostas" / f'{v["slug"]}.json', dict(nome=v["nome"], coletado_em=coletado_em, itens=xs), compacto=True)
 
 
 def agregar(con, minimo_sessoes=None):
@@ -137,9 +157,9 @@ def agregar(con, minimo_sessoes=None):
         if not con.execute("SELECT COUNT(*) FROM proposicoes").fetchone()[0]:
             return None
         anterior = ler(BRUTOS / "coletado.json", {}) or {}
-        props, pedidos, total_props = proposicoes(con, lista, nomes)
+        props, pedidos, total_props, cam_props = proposicoes(con, lista, nomes)
         anterior.update(atualizadoProps=date.today().strftime("%d/%m/%Y"), props=props, pedidos=pedidos)
-        anterior.setdefault("camara", {})["propsTotal"] = total_props
+        anterior.setdefault("camara", {}).update(propsTotal=total_props, propsVer=cam_props)
         gravar(BRUTOS / "coletado.json", anterior)
         return None
 
@@ -223,7 +243,7 @@ def agregar(con, minimo_sessoes=None):
             else:
                 pres[n]["semAta"] += 1
 
-    props, pedidos, total_props = proposicoes(con, lista, nomes)
+    props, pedidos, total_props, cam_props = proposicoes(con, lista, nomes)
 
     out = dict(
         atualizado=date.today().strftime("%d/%m/%Y"),
@@ -231,7 +251,8 @@ def agregar(con, minimo_sessoes=None):
         votos=agg, contra=contra_idx, divididas=div, atas=sem_ata, presenca=pres, pedidos=pedidos, sessoes=sessoes,
         camara=dict(votacoes=nominais, sessoes=len(sess), rejeitadas=rej, divididas=len(div),
                     rejSemAta=sum(1 for x in div if x["rejeitada"] and x["semAta"]),
-                    divSemAta=sum(1 for x in div if x["semAta"]), votSemAta=vot_sem_ata, propsTotal=total_props))
+                    divSemAta=sum(1 for x in div if x["semAta"]), votSemAta=vot_sem_ata, propsTotal=total_props,
+                    propsVer=cam_props))
     gravar(BRUTOS / "coletado.json", out)
     print(f"Agregado: {nominais} votações, {len(sess)} sessões, {len(div)} divididas, {len(sem_ata)} sem ata, {total_props} proposições")
     return out

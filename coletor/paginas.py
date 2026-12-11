@@ -11,6 +11,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from . import comum
+from .classificar import SIMBOLICAS
 
 URL = "https://quempagaindaial.com.br"
 NOME_SITE = "Quem paga, Indaial?"
@@ -130,10 +131,15 @@ def pagina(v, d):
             f"({d['periodoFolha']}): salário, assessores, diárias e encargos. Veja presença, votos e pedidos, com fonte oficial.")
     ass = "".join(f"<li>{esc(a['nome'])}, {esc(a['cargo'])}: {brl(a['bruto'])}</li>" for a in mes["assessores"]) or "<li>Nenhum assessor na folha do mês.</li>"
     props = {"indicacao": "Indicações", "req_info": "Pedidos de informação", "pl_substantivo": "Projetos de lei (conteúdo)",
-             "pl_rua": "Projetos de lei (nome de rua)", "pl_homenagem": "Projetos de lei (homenagem)",
-             "mocao_homenagem": "Moções de homenagem", "mocao_posicionamento": "Moções de posicionamento",
-             "req_outros": "Outros requerimentos", "outros": "Outros"}
-    lp = "".join(f"<li>{rot}: {pr[k]}</li>" for k, rot in props.items() if pr.get(k))
+             "utilidade_publica": "Utilidade pública de entidades", "req_outros": "Outros requerimentos",
+             "mocao_aplauso": "Moções de aplauso (simbólica)", "mocao_pesar": "Moções de pesar (simbólica)",
+             "mocao_posicionamento": "Moções de apoio, apelo ou repúdio (simbólica)",
+             "pl_rua": "Nomes de rua, praça ou prédio (simbólica)", "titulo": "Títulos de cidadão (simbólica)",
+             "data_comemorativa": "Datas comemorativas (simbólica)", "outros": "Outros"}
+    simb = sum(pr.get(k, 0) for k in SIMBOLICAS)
+    tot = sum(pr.values())
+    lp = (f"<li><b>Simbólicas: {simb} de {tot} propostas ({(100 * simb / tot if tot else 0):.0f}%)</b></li>"
+          + "".join(f"<li>{rot}: {pr[k]}</li>" for k, rot in props.items() if pr.get(k)))
     ld = [
         {"@context": "https://schema.org", "@type": "ProfilePage", "url": url, "name": titulo, "inLanguage": "pt-BR",
          "dateCreated": "2026-11-16T00:00:00-03:00",

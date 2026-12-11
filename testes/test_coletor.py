@@ -1,3 +1,4 @@
+import json
 """Testes com dados de exemplo (não acessam a internet). Rode: python -m testes.test_coletor"""
 import shutil
 import sqlite3
@@ -142,8 +143,21 @@ def teste_classificar():
     assert classificar.tema("Poda das árvores da Praça") == "Poda e árvores"
     assert classificar.tipo_prop("Indicações", "x") == "indicacao"
     assert classificar.tipo_prop("Projetos de Lei Ordinária", "Denomina Rua João da Silva") == "pl_rua"
-    assert classificar.tipo_prop("Projetos de Lei Ordinária", "Declara de utilidade pública a Associação Y") == "pl_homenagem"
-    assert classificar.tipo_prop("Moções", "Moção de aplauso ao time") == "mocao_homenagem"
+    assert classificar.tipo_prop("Projetos de Lei Ordinária", "Declara de utilidade pública a Associação Y") == "utilidade_publica"
+    assert classificar.tipo_prop("Moções", "Moção de aplauso ao time") == "mocao_aplauso"
+    assert classificar.tipo_prop("Moções", "Moção de pesar pelo falecimento de Fulano") == "mocao_pesar"
+    assert classificar.tipo_prop("Moções", "Moção de Apelo ao DNIT para que realize estudos") == "mocao_posicionamento"
+    assert classificar.tipo_prop("Projetos de Resolução", "Concede título de Cidadão Honorário Indaialense / Fulano") == "titulo"
+    assert classificar.tipo_prop("Projetos de Decretos Legislativos", "Concede título de Cidadão Benemérito / Fulano") == "titulo"
+    assert classificar.tipo_prop("Projetos de Resolução", "Altera o Regimento Interno da Câmara") == "outros"
+    assert classificar.tipo_prop("Projetos de Lei Ordinária", "Institui a Semana Municipal de Conscientização sobre X") == "data_comemorativa"
+    assert classificar.tipo_prop("Projetos de Lei Ordinária", "Oficializa o Fim de Semana da Festa do Peão") == "data_comemorativa"
+    assert classificar.tipo_prop("Projetos de Lei Ordinária", "Institui o Programa Municipal de Defesa Pessoal") == "pl_substantivo"
+    assert classificar.tipo_prop("Projetos de Lei Ordinária", "Cria e denomina o Centro Municipal de Bem-Estar Animal") == "pl_substantivo"
+    assert classificar.tipo_prop("Projetos de Lei Ordinária", "Dispõe sobre as medidas e dimensões da Rua X, denominada pela Lei 1") == "pl_substantivo"
+    assert classificar.tipo_prop("Projetos de Lei Ordinária", "Dispõe sobre o recolhimento de veículos abandonados em logradouros") == "pl_substantivo"
+    assert classificar.tipo_prop("Projetos de Lei Ordinária", "Altera a Lei 4.000, que regulamenta a denominação de bairros") == "pl_substantivo"
+    assert classificar.tipo_prop("Projetos de Lei Ordinária", "Denomina Praça Pública / Fulana") == "pl_rua"
     assert classificar.tipo_prop("Requerimentos", "Solicita informações sobre o contrato") == "req_info"
 
 
@@ -206,6 +220,11 @@ def teste_agregar_e_montar():
         assert out["pedidos"]["per"]["Carlos Eduardo Cunha"]["selfRep"] == 2
         assert out["pedidos"]["repGrupos"] == 1 and out["pedidos"]["top"][0]["rua"] == "rua bage"
         assert out["props"]["Executivo"] == {"pl_substantivo": 1}
+        pr = json.loads((tmp / "docs/propostas/carlos-eduardo-cunha.json").read_text(encoding="utf-8"))
+        assert [x["t"] for x in pr["itens"]][:2] == ["Ind 2/2026", "Ind 1/2026"] and pr["itens"][0]["c"] == "indicacao"
+        assert pr["itens"][0]["u"] == "https://x/p/2"
+        assert out["camara"]["propsVer"]["total"] == sum(out["camara"]["propsVer"]["classes"].values())
+        assert "Executivo" not in json.dumps(out["camara"]["propsVer"])
         assert ag.agregar(con, minimo_sessoes=99) is None
 
         (tmp / "entrada/camara/novo").mkdir(parents=True, exist_ok=True)
