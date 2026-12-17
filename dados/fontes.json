@@ -16,10 +16,10 @@
   "arquivo": "Relatorio (1).csv",
   "portal": "Portal da Transparência da Prefeitura: Empenho Emitido",
   "url": "https://indaial.atende.net/transparencia/item/empenho-emitido",
-  "arquivo_salvo_em": "2026-12-11T12:20:40-03:00",
-  "importado_em": "2026-12-11T12:27:15-03:00",
-  "tamanho_bytes": 9988043,
-  "sha256": "eae77ea427246b7e983aa6dc04cf5a6aef65eae528e1782a23bd0bdd1e4dab2b"
+  "arquivo_salvo_em": "2026-12-17T13:22:39-03:00",
+  "importado_em": "2026-12-17T13:27:20-03:00",
+  "tamanho_bytes": 10251698,
+  "sha256": "aa94515912387ad88f046d189edd49363d77bd85aeb2b64d2682d4124383e540"
  },
  {
   "tipo": "folha",
@@ -119,5 +119,16 @@
   "importado_em": "2026-12-11T12:26:07-03:00",
   "tamanho_bytes": 56575,
   "sha256": "08201c2a80311b057178c6d9a1f4803522c97e270e43b4ec91028c65d5b0081b"
+ },
+ {
+  "tipo": "votacao_pdf",
+  "referencia": "2026-12-15",
+  "arquivo": "pdf-202612171324.pdf",
+  "portal": "Relatório do painel eletrônico de votação da Câmara (PDF da sessão)",
+  "url": "https://www.camaraindaial.sc.gov.br/ciga/votacao_print_pdf.php?data=2026-12-15%2018%3A30%3A00",
+  "arquivo_salvo_em": "2026-12-17T13:25:07-03:00",
+  "importado_em": "2026-12-17T13:26:07-03:00",
+  "tamanho_bytes": 132795,
+  "sha256": "47430e49f12a9ce3f044e4128d643b7ff725e570bd47b78882c7e1599794def0"
  }
 ]
