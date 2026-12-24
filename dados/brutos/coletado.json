@@ -1,5 +1,5 @@
 {
- "atualizado": "23/12/2026",
+ "atualizado": "24/12/2026",
  "props": {
   "Valentim Blasius": {
    "indicacao": 152,
@@ -2795,14 +2795,14 @@
   "per": {
    "Valentim Blasius": {
     "ind": {
-     "Buracos, asfalto e manutenção de ruas": 53,
      "Drenagem e bueiros": 25,
-     "Outros": 11,
+     "Buracos, asfalto e manutenção de ruas": 53,
      "Trânsito e sinalização": 7,
-     "Transporte coletivo": 9,
      "Roçada e limpeza": 16,
      "Iluminação pública": 25,
      "Calçadas e acessibilidade": 4,
+     "Outros": 11,
+     "Transporte coletivo": 9,
      "Obras e reformas": 1,
      "Educação": 1
     },
@@ -2831,7 +2831,7 @@
       4
      ],
      [
-      "Buracos, asfalto e manutenção de ruas|rua medianeira",
+      "Buracos, asfalto e manutenção de ruas|rua canaa",
       3
      ]
     ]
@@ -2863,10 +2863,6 @@
     "selfRep": 22,
     "selfTop": [
      [
-      "Buracos, asfalto e manutenção de ruas|rua canaa",
-      2
-     ],
-     [
       "Buracos, asfalto e manutenção de ruas|rua marechal deodoro da fonseca",
       2
      ],
@@ -2881,18 +2877,22 @@
      [
       "Drenagem e bueiros|rua timoteo felix martins",
       2
+     ],
+     [
+      "Roçada e limpeza|rua kurt ladevig",
+      2
      ]
     ]
    },
    "Valmir Jordani": {
     "ind": {
+     "Água e esgoto": 1,
+     "Drenagem e bueiros": 20,
      "Buracos, asfalto e manutenção de ruas": 121,
+     "Trânsito e sinalização": 19,
+     "Iluminação pública": 29,
      "Roçada e limpeza": 23,
      "Poda e árvores": 4,
-     "Iluminação pública": 29,
-     "Drenagem e bueiros": 20,
-     "Trânsito e sinalização": 19,
-     "Água e esgoto": 1,
      "Outros": 10,
      "Saúde": 2,
      "Obras e reformas": 1,
@@ -2926,30 +2926,30 @@
       5
      ],
      [
-      "Buracos, asfalto e manutenção de ruas|rua jose chiarelli",
-      5
-     ],
-     [
       "Buracos, asfalto e manutenção de ruas|rua helmuth blunk",
       5
      ],
      [
-      "Buracos, asfalto e manutenção de ruas|rua alvin wartha",
+      "Buracos, asfalto e manutenção de ruas|rua jose chiarelli",
+      5
+     ],
+     [
+      "Buracos, asfalto e manutenção de ruas|rua ametista do sul",
       4
      ]
     ]
    },
    "Diogo de Pinho": {
     "ind": {
-     "Drenagem e bueiros": 2,
-     "Trânsito e sinalização": 4,
-     "Iluminação pública": 4,
      "Outros": 9,
      "Buracos, asfalto e manutenção de ruas": 12,
-     "Água e esgoto": 1,
      "Roçada e limpeza": 1,
      "Educação": 2,
-     "Contratos e gastos": 1
+     "Trânsito e sinalização": 4,
+     "Contratos e gastos": 1,
+     "Iluminação pública": 4,
+     "Drenagem e bueiros": 2,
+     "Água e esgoto": 1
     },
     "inf": {
      "Transporte coletivo": 2,
@@ -2969,19 +2969,19 @@
    },
    "Carlos Eduardo Cunha": {
     "ind": {
-     "Drenagem e bueiros": 154,
      "Buracos, asfalto e manutenção de ruas": 482,
-     "Água e esgoto": 34,
-     "Trânsito e sinalização": 43,
-     "Iluminação pública": 93,
-     "Roçada e limpeza": 157,
-     "Transporte coletivo": 4,
-     "Outros": 24,
-     "Obras e reformas": 4,
-     "Calçadas e acessibilidade": 13,
-     "Poda e árvores": 17,
+     "Drenagem e bueiros": 154,
      "Saúde": 7,
+     "Calçadas e acessibilidade": 13,
+     "Roçada e limpeza": 157,
+     "Iluminação pública": 93,
+     "Outros": 24,
+     "Trânsito e sinalização": 43,
+     "Água e esgoto": 34,
      "Servidores e gestão": 1,
+     "Poda e árvores": 17,
+     "Transporte coletivo": 4,
+     "Obras e reformas": 4,
      "Segurança": 1,
      "Educação": 1
     },
@@ -3019,31 +3019,31 @@
       9
      ],
      [
-      "Buracos, asfalto e manutenção de ruas|rua cacador",
+      "Roçada e limpeza|rua brusque",
       9
      ],
      [
-      "Roçada e limpeza|rua brusque",
+      "Buracos, asfalto e manutenção de ruas|rua cacador",
       9
      ]
     ]
    },
    "Caroline Laís Bertoldi": {
     "ind": {
-     "Obras e reformas": 1,
-     "Buracos, asfalto e manutenção de ruas": 66,
-     "Roçada e limpeza": 31,
      "Trânsito e sinalização": 19,
-     "Drenagem e bueiros": 11,
-     "Água e esgoto": 2,
-     "Transporte coletivo": 4,
-     "Outros": 6,
+     "Buracos, asfalto e manutenção de ruas": 66,
      "Praças, esporte e lazer": 4,
      "Iluminação pública": 19,
+     "Drenagem e bueiros": 11,
+     "Roçada e limpeza": 31,
+     "Outros": 6,
      "Saúde": 3,
      "Calçadas e acessibilidade": 3,
      "Poda e árvores": 1,
-     "Educação": 1
+     "Água e esgoto": 2,
+     "Transporte coletivo": 4,
+     "Educação": 1,
+     "Obras e reformas": 1
     },
     "inf": {
      "Outros": 24,
@@ -3062,15 +3062,11 @@
     "selfRep": 36,
     "selfTop": [
      [
-      "Trânsito e sinalização|rua venezuela",
-      3
-     ],
-     [
-      "Buracos, asfalto e manutenção de ruas|rua ipiranga",
-      3
-     ],
-     [
       "Buracos, asfalto e manutenção de ruas|rua firmo jose da silva",
+      3
+     ],
+     [
+      "Trânsito e sinalização|rua venezuela",
       3
      ],
      [
@@ -3078,7 +3074,11 @@
       3
      ],
      [
-      "Buracos, asfalto e manutenção de ruas|rua santana",
+      "Buracos, asfalto e manutenção de ruas|rua ipiranga",
+      3
+     ],
+     [
+      "Iluminação pública|rua alasca",
       2
      ]
     ]
@@ -3086,19 +3086,19 @@
    "Elaine Pickler": {
     "ind": {
      "Buracos, asfalto e manutenção de ruas": 110,
-     "Roçada e limpeza": 26,
      "Outros": 22,
      "Drenagem e bueiros": 27,
-     "Trânsito e sinalização": 27,
-     "Água e esgoto": 9,
-     "Saúde": 3,
-     "Praças, esporte e lazer": 4,
      "Iluminação pública": 40,
+     "Roçada e limpeza": 26,
+     "Água e esgoto": 9,
      "Calçadas e acessibilidade": 8,
      "Poda e árvores": 4,
      "Transporte coletivo": 4,
+     "Praças, esporte e lazer": 4,
+     "Trânsito e sinalização": 27,
      "Segurança": 3,
      "Educação": 4,
+     "Saúde": 3,
      "Contratos e gastos": 1,
      "Servidores e gestão": 2
     },
@@ -3128,15 +3128,15 @@
       5
      ],
      [
+      "Buracos, asfalto e manutenção de ruas|rua ribeirao das pedras",
+      3
+     ],
+     [
       "Buracos, asfalto e manutenção de ruas|rua adolfo molinari",
       3
      ],
      [
-      "Buracos, asfalto e manutenção de ruas|rua henrique romer",
-      3
-     ],
-     [
-      "Buracos, asfalto e manutenção de ruas|rua ribeirao das pedras",
+      "Buracos, asfalto e manutenção de ruas|rua firmo jose da silva",
       3
      ]
     ]
@@ -3144,13 +3144,13 @@
    "Elton Marcos Possamai": {
     "ind": {
      "Buracos, asfalto e manutenção de ruas": 21,
-     "Roçada e limpeza": 10,
-     "Transporte coletivo": 3,
      "Drenagem e bueiros": 12,
      "Outros": 7,
      "Iluminação pública": 8,
+     "Roçada e limpeza": 10,
      "Trânsito e sinalização": 4,
      "Obras e reformas": 2,
+     "Transporte coletivo": 3,
      "Saúde": 2,
      "Educação": 1,
      "Calçadas e acessibilidade": 1
@@ -3196,15 +3196,15 @@
    },
    "Fernanda Jacobi dos Santos": {
     "ind": {
-     "Transporte coletivo": 2,
      "Buracos, asfalto e manutenção de ruas": 89,
-     "Roçada e limpeza": 23,
      "Iluminação pública": 16,
-     "Outros": 12,
      "Drenagem e bueiros": 8,
+     "Roçada e limpeza": 23,
      "Servidores e gestão": 1,
      "Trânsito e sinalização": 9,
+     "Outros": 12,
      "Poda e árvores": 2,
+     "Transporte coletivo": 2,
      "Saúde": 2,
      "Educação": 2
     },
@@ -3240,15 +3240,15 @@
       4
      ],
      [
-      "Roçada e limpeza|rua teodoro bernardino de andrade",
+      "Buracos, asfalto e manutenção de ruas|estrada das areias",
       3
      ]
     ]
    },
    "Flávio Augusto Ferri Molinari": {
     "ind": {
-     "Trânsito e sinalização": 4,
      "Praças, esporte e lazer": 2,
+     "Trânsito e sinalização": 4,
      "Buracos, asfalto e manutenção de ruas": 2,
      "Outros": 2,
      "Calçadas e acessibilidade": 2,
@@ -3269,20 +3269,20 @@
    },
    "Henrique Fritz": {
     "ind": {
-     "Trânsito e sinalização": 39,
-     "Roçada e limpeza": 24,
-     "Buracos, asfalto e manutenção de ruas": 81,
-     "Praças, esporte e lazer": 5,
-     "Obras e reformas": 19,
-     "Segurança": 3,
      "Drenagem e bueiros": 24,
-     "Saúde": 9,
-     "Outros": 22,
+     "Buracos, asfalto e manutenção de ruas": 81,
+     "Trânsito e sinalização": 39,
      "Iluminação pública": 28,
+     "Roçada e limpeza": 24,
+     "Obras e reformas": 19,
+     "Outros": 22,
      "Calçadas e acessibilidade": 6,
      "Água e esgoto": 3,
+     "Saúde": 9,
+     "Praças, esporte e lazer": 5,
      "Poda e árvores": 4,
      "Educação": 3,
+     "Segurança": 3,
      "Transporte coletivo": 3
     },
     "inf": {
@@ -3319,19 +3319,19 @@
    },
    "José Carlos Peixer": {
     "ind": {
-     "Outros": 18,
-     "Drenagem e bueiros": 105,
-     "Obras e reformas": 4,
      "Trânsito e sinalização": 33,
-     "Iluminação pública": 34,
-     "Roçada e limpeza": 30,
      "Buracos, asfalto e manutenção de ruas": 222,
-     "Poda e árvores": 3,
-     "Calçadas e acessibilidade": 6,
+     "Drenagem e bueiros": 105,
+     "Roçada e limpeza": 30,
+     "Iluminação pública": 34,
+     "Água e esgoto": 7,
      "Educação": 5,
      "Transporte coletivo": 5,
-     "Água e esgoto": 7,
+     "Poda e árvores": 3,
+     "Outros": 18,
+     "Obras e reformas": 4,
      "Praças, esporte e lazer": 2,
+     "Calçadas e acessibilidade": 6,
      "Contratos e gastos": 1
     },
     "inf": {
@@ -3349,11 +3349,11 @@
     "selfRep": 238,
     "selfTop": [
      [
-      "Buracos, asfalto e manutenção de ruas|rua melvin jones",
+      "Drenagem e bueiros|rua melvin jones",
       11
      ],
      [
-      "Drenagem e bueiros|rua melvin jones",
+      "Buracos, asfalto e manutenção de ruas|rua melvin jones",
       11
      ],
      [
@@ -3373,15 +3373,15 @@
    "Lucio Vanderlinde": {
     "ind": {
      "Buracos, asfalto e manutenção de ruas": 228,
-     "Drenagem e bueiros": 71,
-     "Poda e árvores": 13,
-     "Trânsito e sinalização": 25,
-     "Iluminação pública": 39,
-     "Outros": 38,
-     "Água e esgoto": 31,
-     "Roçada e limpeza": 44,
      "Calçadas e acessibilidade": 23,
+     "Drenagem e bueiros": 71,
+     "Água e esgoto": 31,
+     "Poda e árvores": 13,
+     "Iluminação pública": 39,
+     "Trânsito e sinalização": 25,
      "Transporte coletivo": 5,
+     "Roçada e limpeza": 44,
+     "Outros": 38,
      "Obras e reformas": 2,
      "Saúde": 6,
      "Segurança": 1,
@@ -3418,11 +3418,11 @@
       6
      ],
      [
-      "Poda e árvores|rua vila nova",
+      "Buracos, asfalto e manutenção de ruas|rua lorenz",
       5
      ],
      [
-      "Buracos, asfalto e manutenção de ruas|rua uberaba",
+      "Poda e árvores|rua vila nova",
       5
      ]
     ]
@@ -3436,51 +3436,16 @@
     "de": "2025-01-27",
     "ate": "2026-12-02",
     "aut": {
+     "Carlos Eduardo Cunha": 9,
      "Valmir Jordani": 8,
      "Fernanda Jacobi dos Santos": 5,
-     "Carlos Eduardo Cunha": 9,
-     "Caroline Laís Bertoldi": 2,
      "Elaine Pickler": 7,
      "Jonatas Mizael Rosenbrock": 1,
      "José Carlos Peixer": 5,
+     "Caroline Laís Bertoldi": 2,
      "Henrique Fritz": 3
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 2113/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60338#pesquisa",
-      "coletado_em": "2026-12-23T09:51:05-03:00"
-     },
-     {
-      "titulo": "Indicação nº 2070/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60276#pesquisa",
-      "coletado_em": "2026-12-23T09:51:06-03:00"
-     },
-     {
-      "titulo": "Indicação nº 2040/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60221#pesquisa",
-      "coletado_em": "2026-12-23T09:51:08-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1942/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60050#pesquisa",
-      "coletado_em": "2026-12-23T09:51:10-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1919/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60010#pesquisa",
-      "coletado_em": "2026-12-23T09:51:10-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1910/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59975#pesquisa",
-      "coletado_em": "2026-12-23T09:51:10-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1776/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59698#pesquisa",
-      "coletado_em": "2026-12-23T09:51:14-03:00"
-     },
      {
       "titulo": "Indicação nº 1587/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59351#pesquisa",
@@ -3645,129 +3610,41 @@
       "titulo": "Indicação nº 30/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/52977#pesquisa",
       "coletado_em": "2026-12-23T09:52:27-03:00"
-     }
-    ]
-   },
-   {
-    "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua doutor blumenau",
-    "n": 21,
-    "de": "2025-02-10",
-    "ate": "2026-12-14",
-    "aut": {
-     "Lucio Vanderlinde": 6,
-     "Carlos Eduardo Cunha": 7,
-     "Valentim Blasius": 1,
-     "José Carlos Peixer": 4,
-     "Jonatas Mizael Rosenbrock": 1,
-     "Elaine Pickler": 1,
-     "Henrique Fritz": 1
-    },
-    "fontes": [
-     {
-      "titulo": "Indicação nº 2188/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60484#pesquisa",
-      "coletado_em": "2026-12-23T09:51:04-03:00"
      },
      {
-      "titulo": "Indicação nº 2187/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60482#pesquisa",
-      "coletado_em": "2026-12-23T09:51:04-03:00"
+      "titulo": "Indicação nº 2113/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60338#pesquisa",
+      "coletado_em": "2026-12-24T19:53:27-03:00"
      },
      {
-      "titulo": "Indicação nº 2087/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60306#pesquisa",
-      "coletado_em": "2026-12-23T09:51:06-03:00"
+      "titulo": "Indicação nº 2070/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60276#pesquisa",
+      "coletado_em": "2026-12-24T19:53:31-03:00"
      },
      {
-      "titulo": "Indicação nº 1926/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60017#pesquisa",
-      "coletado_em": "2026-12-23T09:51:10-03:00"
+      "titulo": "Indicação nº 2040/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60221#pesquisa",
+      "coletado_em": "2026-12-24T19:53:37-03:00"
      },
      {
-      "titulo": "Indicação nº 1748/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59652#pesquisa",
-      "coletado_em": "2026-12-23T09:51:15-03:00"
+      "titulo": "Indicação nº 1942/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60050#pesquisa",
+      "coletado_em": "2026-12-24T19:53:40-03:00"
      },
      {
-      "titulo": "Indicação nº 1710/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59594#pesquisa",
-      "coletado_em": "2026-12-23T09:51:15-03:00"
+      "titulo": "Indicação nº 1919/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60010#pesquisa",
+      "coletado_em": "2026-12-24T19:53:40-03:00"
      },
      {
-      "titulo": "Indicação nº 1679/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59518#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
+      "titulo": "Indicação nº 1910/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59975#pesquisa",
+      "coletado_em": "2026-12-24T19:53:40-03:00"
      },
      {
-      "titulo": "Indicação nº 1457/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59087#pesquisa",
-      "coletado_em": "2026-12-23T09:51:21-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1114/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58370#pesquisa",
-      "coletado_em": "2026-12-23T09:51:29-03:00"
-     },
-     {
-      "titulo": "Indicação nº 705/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57649#pesquisa",
-      "coletado_em": "2026-12-23T09:51:40-03:00"
-     },
-     {
-      "titulo": "Indicação nº 654/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57536#pesquisa",
-      "coletado_em": "2026-12-23T09:51:42-03:00"
-     },
-     {
-      "titulo": "Indicação nº 585/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57425#pesquisa",
-      "coletado_em": "2026-12-23T09:51:43-03:00"
-     },
-     {
-      "titulo": "Indicação nº 489/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57258#pesquisa",
-      "coletado_em": "2026-12-23T09:51:45-03:00"
-     },
-     {
-      "titulo": "Indicação nº 421/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57159#pesquisa",
-      "coletado_em": "2026-12-23T09:51:47-03:00"
-     },
-     {
-      "titulo": "Indicação nº 295/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56903#pesquisa",
-      "coletado_em": "2026-12-23T09:51:50-03:00"
-     },
-     {
-      "titulo": "Indicação nº 193/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56695#pesquisa",
-      "coletado_em": "2026-12-23T09:51:53-03:00"
-     },
-     {
-      "titulo": "Indicação nº 993/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55641#pesquisa",
-      "coletado_em": "2026-12-23T09:52:04-03:00"
-     },
-     {
-      "titulo": "Indicação nº 966/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55580#pesquisa",
-      "coletado_em": "2026-12-23T09:52:05-03:00"
-     },
-     {
-      "titulo": "Indicação nº 622/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54676#pesquisa",
-      "coletado_em": "2026-12-23T09:52:13-03:00"
-     },
-     {
-      "titulo": "Indicação nº 568/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54513#pesquisa",
-      "coletado_em": "2026-12-23T09:52:15-03:00"
-     },
-     {
-      "titulo": "Indicação nº 196/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53302#pesquisa",
-      "coletado_em": "2026-12-23T09:52:23-03:00"
+      "titulo": "Indicação nº 1776/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59698#pesquisa",
+      "coletado_em": "2026-12-24T19:53:45-03:00"
      }
     ]
    },
@@ -3779,35 +3656,15 @@
     "ate": "2026-12-14",
     "aut": {
      "Lucio Vanderlinde": 3,
-     "Valentim Blasius": 3,
-     "Elaine Pickler": 2,
-     "Carlos Eduardo Cunha": 7,
      "Caroline Laís Bertoldi": 1,
      "Fernanda Jacobi dos Santos": 2,
+     "Carlos Eduardo Cunha": 7,
+     "Valentim Blasius": 3,
      "Valmir Jordani": 1,
-     "Jonatas Mizael Rosenbrock": 2
+     "Jonatas Mizael Rosenbrock": 2,
+     "Elaine Pickler": 2
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 2155/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60407#pesquisa",
-      "coletado_em": "2026-12-23T09:51:05-03:00"
-     },
-     {
-      "titulo": "Indicação nº 2142/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60387#pesquisa",
-      "coletado_em": "2026-12-23T09:51:05-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1930/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60021#pesquisa",
-      "coletado_em": "2026-12-23T09:51:10-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1703/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59586#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
-     },
      {
       "titulo": "Indicação nº 1642/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59447#pesquisa",
@@ -3892,242 +3749,149 @@
       "titulo": "Indicação nº 183/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53308#pesquisa",
       "coletado_em": "2026-12-23T09:52:23-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2155/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60407#pesquisa",
+      "coletado_em": "2026-12-24T19:53:27-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2142/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60387#pesquisa",
+      "coletado_em": "2026-12-24T19:53:27-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1930/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60021#pesquisa",
+      "coletado_em": "2026-12-24T19:53:40-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1703/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59586#pesquisa",
+      "coletado_em": "2026-12-24T19:53:57-03:00"
      }
     ]
    },
    {
     "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua santana",
-    "n": 20,
-    "de": "2025-02-24",
+    "rua": "rua doutor blumenau",
+    "n": 21,
+    "de": "2025-02-10",
     "ate": "2026-12-14",
     "aut": {
-     "Caroline Laís Bertoldi": 2,
-     "Elton Marcos Possamai": 1,
-     "Carlos Eduardo Cunha": 6,
-     "Elaine Pickler": 5,
-     "Lucio Vanderlinde": 3,
+     "José Carlos Peixer": 4,
+     "Carlos Eduardo Cunha": 7,
+     "Lucio Vanderlinde": 6,
      "Jonatas Mizael Rosenbrock": 1,
-     "José Carlos Peixer": 1,
-     "Valmir Jordani": 1
+     "Elaine Pickler": 1,
+     "Henrique Fritz": 1,
+     "Valentim Blasius": 1
     },
     "fontes": [
      {
-      "titulo": "Indicação nº 2179/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60446#pesquisa",
-      "coletado_em": "2026-12-23T09:51:04-03:00"
-     },
-     {
-      "titulo": "Indicação nº 2167/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60420#pesquisa",
-      "coletado_em": "2026-12-23T09:51:04-03:00"
-     },
-     {
-      "titulo": "Indicação nº 2054/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60247#pesquisa",
-      "coletado_em": "2026-12-23T09:51:08-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1861/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59856#pesquisa",
-      "coletado_em": "2026-12-23T09:51:11-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1843/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59832#pesquisa",
-      "coletado_em": "2026-12-23T09:51:12-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1522/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59240#pesquisa",
-      "coletado_em": "2026-12-23T09:51:20-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1505/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59178#pesquisa",
+      "titulo": "Indicação nº 1457/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59087#pesquisa",
       "coletado_em": "2026-12-23T09:51:21-03:00"
      },
      {
-      "titulo": "Indicação nº 1449/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59076#pesquisa",
-      "coletado_em": "2026-12-23T09:51:22-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1439/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59065#pesquisa",
-      "coletado_em": "2026-12-23T09:51:22-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1377/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58915#pesquisa",
-      "coletado_em": "2026-12-23T09:51:23-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1063/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58287#pesquisa",
-      "coletado_em": "2026-12-23T09:51:31-03:00"
-     },
-     {
-      "titulo": "Indicação nº 950/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58085#pesquisa",
-      "coletado_em": "2026-12-23T09:51:34-03:00"
-     },
-     {
-      "titulo": "Indicação nº 938/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58070#pesquisa",
-      "coletado_em": "2026-12-23T09:51:34-03:00"
-     },
-     {
-      "titulo": "Indicação nº 921/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58049#pesquisa",
-      "coletado_em": "2026-12-23T09:51:34-03:00"
-     },
-     {
-      "titulo": "Indicação nº 847/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57912#pesquisa",
-      "coletado_em": "2026-12-23T09:51:37-03:00"
-     },
-     {
-      "titulo": "Indicação nº 668/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57575#pesquisa",
-      "coletado_em": "2026-12-23T09:51:40-03:00"
-     },
-     {
-      "titulo": "Indicação nº 591/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57431#pesquisa",
-      "coletado_em": "2026-12-23T09:51:43-03:00"
-     },
-     {
-      "titulo": "Indicação nº 648/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54785#pesquisa",
-      "coletado_em": "2026-12-23T09:52:12-03:00"
-     },
-     {
-      "titulo": "Indicação nº 639/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54762#pesquisa",
-      "coletado_em": "2026-12-23T09:52:12-03:00"
-     },
-     {
-      "titulo": "Indicação nº 282/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53520#pesquisa",
-      "coletado_em": "2026-12-23T09:52:21-03:00"
-     }
-    ]
-   },
-   {
-    "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua uberaba",
-    "n": 20,
-    "de": "2025-02-03",
-    "ate": "2026-12-14",
-    "aut": {
-     "Carlos Eduardo Cunha": 6,
-     "Diogo de Pinho": 1,
-     "Fernanda Jacobi dos Santos": 1,
-     "Lucio Vanderlinde": 5,
-     "Valentim Blasius": 6,
-     "Jonatas Mizael Rosenbrock": 1
-    },
-    "fontes": [
-     {
-      "titulo": "Indicação nº 2169/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60423#pesquisa",
-      "coletado_em": "2026-12-23T09:51:04-03:00"
-     },
-     {
-      "titulo": "Indicação nº 2031/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60207#pesquisa",
-      "coletado_em": "2026-12-23T09:51:08-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1996/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60157#pesquisa",
-      "coletado_em": "2026-12-23T09:51:09-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1995/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60153#pesquisa",
-      "coletado_em": "2026-12-23T09:51:09-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1811/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59757#pesquisa",
-      "coletado_em": "2026-12-23T09:51:12-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1777/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59700#pesquisa",
-      "coletado_em": "2026-12-23T09:51:14-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1747/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59650#pesquisa",
-      "coletado_em": "2026-12-23T09:51:15-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1390/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58955#pesquisa",
-      "coletado_em": "2026-12-23T09:51:23-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1131/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58410#pesquisa",
+      "titulo": "Indicação nº 1114/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58370#pesquisa",
       "coletado_em": "2026-12-23T09:51:29-03:00"
      },
      {
-      "titulo": "Indicação nº 1088/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58325#pesquisa",
-      "coletado_em": "2026-12-23T09:51:31-03:00"
+      "titulo": "Indicação nº 705/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57649#pesquisa",
+      "coletado_em": "2026-12-23T09:51:40-03:00"
      },
      {
-      "titulo": "Indicação nº 946/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58081#pesquisa",
-      "coletado_em": "2026-12-23T09:51:34-03:00"
+      "titulo": "Indicação nº 654/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57536#pesquisa",
+      "coletado_em": "2026-12-23T09:51:42-03:00"
      },
      {
-      "titulo": "Indicação nº 895/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57999#pesquisa",
-      "coletado_em": "2026-12-23T09:51:35-03:00"
+      "titulo": "Indicação nº 585/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57425#pesquisa",
+      "coletado_em": "2026-12-23T09:51:43-03:00"
      },
      {
-      "titulo": "Indicação nº 874/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57970#pesquisa",
-      "coletado_em": "2026-12-23T09:51:35-03:00"
+      "titulo": "Indicação nº 489/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57258#pesquisa",
+      "coletado_em": "2026-12-23T09:51:45-03:00"
      },
      {
-      "titulo": "Indicação nº 857/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57938#pesquisa",
-      "coletado_em": "2026-12-23T09:51:35-03:00"
+      "titulo": "Indicação nº 421/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57159#pesquisa",
+      "coletado_em": "2026-12-23T09:51:47-03:00"
      },
      {
-      "titulo": "Indicação nº 707/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57651#pesquisa",
-      "coletado_em": "2026-12-23T09:51:39-03:00"
+      "titulo": "Indicação nº 295/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56903#pesquisa",
+      "coletado_em": "2026-12-23T09:51:50-03:00"
      },
      {
-      "titulo": "Indicação nº 328/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56972#pesquisa",
-      "coletado_em": "2026-12-23T09:51:49-03:00"
+      "titulo": "Indicação nº 193/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56695#pesquisa",
+      "coletado_em": "2026-12-23T09:51:53-03:00"
      },
      {
-      "titulo": "Indicação nº 1266/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56367#pesquisa",
-      "coletado_em": "2026-12-23T09:51:57-03:00"
+      "titulo": "Indicação nº 993/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55641#pesquisa",
+      "coletado_em": "2026-12-23T09:52:04-03:00"
      },
      {
-      "titulo": "Indicação nº 854/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55299#pesquisa",
-      "coletado_em": "2026-12-23T09:52:07-03:00"
+      "titulo": "Indicação nº 966/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55580#pesquisa",
+      "coletado_em": "2026-12-23T09:52:05-03:00"
      },
      {
-      "titulo": "Indicação nº 756/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55048#pesquisa",
-      "coletado_em": "2026-12-23T09:52:10-03:00"
+      "titulo": "Indicação nº 622/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54676#pesquisa",
+      "coletado_em": "2026-12-23T09:52:13-03:00"
      },
      {
-      "titulo": "Indicação nº 136/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53215#pesquisa",
-      "coletado_em": "2026-12-23T09:52:24-03:00"
+      "titulo": "Indicação nº 568/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54513#pesquisa",
+      "coletado_em": "2026-12-23T09:52:15-03:00"
+     },
+     {
+      "titulo": "Indicação nº 196/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53302#pesquisa",
+      "coletado_em": "2026-12-23T09:52:23-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2188/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60484#pesquisa",
+      "coletado_em": "2026-12-24T19:53:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2187/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60482#pesquisa",
+      "coletado_em": "2026-12-24T19:53:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2087/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60306#pesquisa",
+      "coletado_em": "2026-12-24T19:53:31-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1926/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60017#pesquisa",
+      "coletado_em": "2026-12-24T19:53:40-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1748/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59652#pesquisa",
+      "coletado_em": "2026-12-24T19:53:46-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1710/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59594#pesquisa",
+      "coletado_em": "2026-12-24T19:53:46-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1679/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59518#pesquisa",
+      "coletado_em": "2026-12-24T19:53:57-03:00"
      }
     ]
    },
@@ -4138,30 +3902,15 @@
     "de": "2025-03-10",
     "ate": "2026-11-23",
     "aut": {
-     "José Carlos Peixer": 11,
-     "Carlos Eduardo Cunha": 2,
-     "Caroline Laís Bertoldi": 2,
      "Lucio Vanderlinde": 2,
+     "José Carlos Peixer": 11,
+     "Caroline Laís Bertoldi": 2,
+     "Carlos Eduardo Cunha": 2,
      "Valmir Jordani": 1,
      "Valentim Blasius": 1,
      "Fernanda Jacobi dos Santos": 1
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 2004/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60166#pesquisa",
-      "coletado_em": "2026-12-23T09:51:09-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1913/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59979#pesquisa",
-      "coletado_em": "2026-12-23T09:51:10-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1673/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59491#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
-     },
      {
       "titulo": "Indicação nº 1602/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59341#pesquisa",
@@ -4246,6 +3995,257 @@
       "titulo": "Indicação nº 381/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53761#pesquisa",
       "coletado_em": "2026-12-23T09:52:18-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2004/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60166#pesquisa",
+      "coletado_em": "2026-12-24T19:53:39-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1913/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59979#pesquisa",
+      "coletado_em": "2026-12-24T19:53:40-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1673/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59491#pesquisa",
+      "coletado_em": "2026-12-24T19:53:57-03:00"
+     }
+    ]
+   },
+   {
+    "tema": "Buracos, asfalto e manutenção de ruas",
+    "rua": "rua santana",
+    "n": 20,
+    "de": "2025-02-24",
+    "ate": "2026-12-14",
+    "aut": {
+     "Lucio Vanderlinde": 3,
+     "Elaine Pickler": 5,
+     "Jonatas Mizael Rosenbrock": 1,
+     "José Carlos Peixer": 1,
+     "Carlos Eduardo Cunha": 6,
+     "Caroline Laís Bertoldi": 2,
+     "Valmir Jordani": 1,
+     "Elton Marcos Possamai": 1
+    },
+    "fontes": [
+     {
+      "titulo": "Indicação nº 1522/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59240#pesquisa",
+      "coletado_em": "2026-12-23T09:51:20-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1505/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59178#pesquisa",
+      "coletado_em": "2026-12-23T09:51:21-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1449/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59076#pesquisa",
+      "coletado_em": "2026-12-23T09:51:22-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1439/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59065#pesquisa",
+      "coletado_em": "2026-12-23T09:51:22-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1377/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58915#pesquisa",
+      "coletado_em": "2026-12-23T09:51:23-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1063/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58287#pesquisa",
+      "coletado_em": "2026-12-23T09:51:31-03:00"
+     },
+     {
+      "titulo": "Indicação nº 950/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58085#pesquisa",
+      "coletado_em": "2026-12-23T09:51:34-03:00"
+     },
+     {
+      "titulo": "Indicação nº 938/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58070#pesquisa",
+      "coletado_em": "2026-12-23T09:51:34-03:00"
+     },
+     {
+      "titulo": "Indicação nº 921/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58049#pesquisa",
+      "coletado_em": "2026-12-23T09:51:34-03:00"
+     },
+     {
+      "titulo": "Indicação nº 847/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57912#pesquisa",
+      "coletado_em": "2026-12-23T09:51:37-03:00"
+     },
+     {
+      "titulo": "Indicação nº 668/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57575#pesquisa",
+      "coletado_em": "2026-12-23T09:51:40-03:00"
+     },
+     {
+      "titulo": "Indicação nº 591/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57431#pesquisa",
+      "coletado_em": "2026-12-23T09:51:43-03:00"
+     },
+     {
+      "titulo": "Indicação nº 648/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54785#pesquisa",
+      "coletado_em": "2026-12-23T09:52:12-03:00"
+     },
+     {
+      "titulo": "Indicação nº 639/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54762#pesquisa",
+      "coletado_em": "2026-12-23T09:52:12-03:00"
+     },
+     {
+      "titulo": "Indicação nº 282/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53520#pesquisa",
+      "coletado_em": "2026-12-23T09:52:21-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2179/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60446#pesquisa",
+      "coletado_em": "2026-12-24T19:53:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2167/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60420#pesquisa",
+      "coletado_em": "2026-12-24T19:53:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2054/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60247#pesquisa",
+      "coletado_em": "2026-12-24T19:53:37-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1861/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59856#pesquisa",
+      "coletado_em": "2026-12-24T19:53:42-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1843/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59832#pesquisa",
+      "coletado_em": "2026-12-24T19:53:43-03:00"
+     }
+    ]
+   },
+   {
+    "tema": "Buracos, asfalto e manutenção de ruas",
+    "rua": "rua uberaba",
+    "n": 20,
+    "de": "2025-02-03",
+    "ate": "2026-12-14",
+    "aut": {
+     "Valentim Blasius": 6,
+     "Lucio Vanderlinde": 5,
+     "Carlos Eduardo Cunha": 6,
+     "Jonatas Mizael Rosenbrock": 1,
+     "Diogo de Pinho": 1,
+     "Fernanda Jacobi dos Santos": 1
+    },
+    "fontes": [
+     {
+      "titulo": "Indicação nº 1390/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58955#pesquisa",
+      "coletado_em": "2026-12-23T09:51:23-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1131/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58410#pesquisa",
+      "coletado_em": "2026-12-23T09:51:29-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1088/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58325#pesquisa",
+      "coletado_em": "2026-12-23T09:51:31-03:00"
+     },
+     {
+      "titulo": "Indicação nº 946/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58081#pesquisa",
+      "coletado_em": "2026-12-23T09:51:34-03:00"
+     },
+     {
+      "titulo": "Indicação nº 895/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57999#pesquisa",
+      "coletado_em": "2026-12-23T09:51:35-03:00"
+     },
+     {
+      "titulo": "Indicação nº 874/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57970#pesquisa",
+      "coletado_em": "2026-12-23T09:51:35-03:00"
+     },
+     {
+      "titulo": "Indicação nº 857/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57938#pesquisa",
+      "coletado_em": "2026-12-23T09:51:35-03:00"
+     },
+     {
+      "titulo": "Indicação nº 707/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57651#pesquisa",
+      "coletado_em": "2026-12-23T09:51:39-03:00"
+     },
+     {
+      "titulo": "Indicação nº 328/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56972#pesquisa",
+      "coletado_em": "2026-12-23T09:51:49-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1266/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56367#pesquisa",
+      "coletado_em": "2026-12-23T09:51:57-03:00"
+     },
+     {
+      "titulo": "Indicação nº 854/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55299#pesquisa",
+      "coletado_em": "2026-12-23T09:52:07-03:00"
+     },
+     {
+      "titulo": "Indicação nº 756/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55048#pesquisa",
+      "coletado_em": "2026-12-23T09:52:10-03:00"
+     },
+     {
+      "titulo": "Indicação nº 136/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53215#pesquisa",
+      "coletado_em": "2026-12-23T09:52:24-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2169/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60423#pesquisa",
+      "coletado_em": "2026-12-24T19:53:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2031/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60207#pesquisa",
+      "coletado_em": "2026-12-24T19:53:37-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1996/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60157#pesquisa",
+      "coletado_em": "2026-12-24T19:53:39-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1995/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60153#pesquisa",
+      "coletado_em": "2026-12-24T19:53:39-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1811/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59757#pesquisa",
+      "coletado_em": "2026-12-24T19:53:43-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1777/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59700#pesquisa",
+      "coletado_em": "2026-12-24T19:53:45-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1747/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59650#pesquisa",
+      "coletado_em": "2026-12-24T19:53:46-03:00"
      }
     ]
    },
@@ -4264,11 +4264,6 @@
      "Carlos Eduardo Cunha": 1
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 1661/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59477#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
-     },
      {
       "titulo": "Indicação nº 1468/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59110#pesquisa",
@@ -4353,106 +4348,11 @@
       "titulo": "Indicação nº 419/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53918#pesquisa",
       "coletado_em": "2026-12-23T09:52:18-03:00"
-     }
-    ]
-   },
-   {
-    "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua melvin jones",
-    "n": 17,
-    "de": "2025-06-09",
-    "ate": "2026-12-14",
-    "aut": {
-     "Lucio Vanderlinde": 1,
-     "Carlos Eduardo Cunha": 4,
-     "José Carlos Peixer": 11,
-     "Caroline Laís Bertoldi": 2
-    },
-    "fontes": [
-     {
-      "titulo": "Indicação nº 2200/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60495#pesquisa",
-      "coletado_em": "2026-12-23T09:51:04-03:00"
      },
      {
-      "titulo": "Indicação nº 2128/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60371#pesquisa",
-      "coletado_em": "2026-12-23T09:51:05-03:00"
-     },
-     {
-      "titulo": "Indicação nº 2074/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60281#pesquisa",
-      "coletado_em": "2026-12-23T09:51:06-03:00"
-     },
-     {
-      "titulo": "Indicação nº 2018/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60194#pesquisa",
-      "coletado_em": "2026-12-23T09:51:08-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1514/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59195#pesquisa",
-      "coletado_em": "2026-12-23T09:51:20-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1459/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59090#pesquisa",
-      "coletado_em": "2026-12-23T09:51:21-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1404/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58992#pesquisa",
-      "coletado_em": "2026-12-23T09:51:23-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1348/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58880#pesquisa",
-      "coletado_em": "2026-12-23T09:51:25-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1282/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58760#pesquisa",
-      "coletado_em": "2026-12-23T09:51:26-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1264/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58713#pesquisa",
-      "coletado_em": "2026-12-23T09:51:26-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1180/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58531#pesquisa",
-      "coletado_em": "2026-12-23T09:51:28-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1164/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58472#pesquisa",
-      "coletado_em": "2026-12-23T09:51:28-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1121/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58384#pesquisa",
-      "coletado_em": "2026-12-23T09:51:29-03:00"
-     },
-     {
-      "titulo": "Indicação nº 478/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57232#pesquisa",
-      "coletado_em": "2026-12-23T09:51:45-03:00"
-     },
-     {
-      "titulo": "Indicação nº 149/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56622#pesquisa",
-      "coletado_em": "2026-12-23T09:51:54-03:00"
-     },
-     {
-      "titulo": "Indicação nº 859/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55294#pesquisa",
-      "coletado_em": "2026-12-23T09:52:07-03:00"
-     },
-     {
-      "titulo": "Indicação nº 650/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54792#pesquisa",
-      "coletado_em": "2026-12-23T09:52:12-03:00"
+      "titulo": "Indicação nº 1661/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59477#pesquisa",
+      "coletado_em": "2026-12-24T19:53:57-03:00"
      }
     ]
    },
@@ -4463,24 +4363,14 @@
     "de": "2025-02-25",
     "ate": "2026-12-14",
     "aut": {
-     "Fernanda Jacobi dos Santos": 1,
      "Carlos Eduardo Cunha": 12,
      "José Carlos Peixer": 1,
      "Valentim Blasius": 1,
      "Caroline Laís Bertoldi": 1,
-     "Lucio Vanderlinde": 1
+     "Lucio Vanderlinde": 1,
+     "Fernanda Jacobi dos Santos": 1
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 2193/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60489#pesquisa",
-      "coletado_em": "2026-12-23T09:51:04-03:00"
-     },
-     {
-      "titulo": "Indicação nº 2033/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60210#pesquisa",
-      "coletado_em": "2026-12-23T09:51:08-03:00"
-     },
      {
       "titulo": "Indicação nº 1575/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59333#pesquisa",
@@ -4555,6 +4445,116 @@
       "titulo": "Indicação nº 307/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53586#pesquisa",
       "coletado_em": "2026-12-23T09:52:21-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2193/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60489#pesquisa",
+      "coletado_em": "2026-12-24T19:53:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2033/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60210#pesquisa",
+      "coletado_em": "2026-12-24T19:53:37-03:00"
+     }
+    ]
+   },
+   {
+    "tema": "Buracos, asfalto e manutenção de ruas",
+    "rua": "rua melvin jones",
+    "n": 17,
+    "de": "2025-06-09",
+    "ate": "2026-12-14",
+    "aut": {
+     "José Carlos Peixer": 11,
+     "Caroline Laís Bertoldi": 2,
+     "Carlos Eduardo Cunha": 4,
+     "Lucio Vanderlinde": 1
+    },
+    "fontes": [
+     {
+      "titulo": "Indicação nº 1514/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59195#pesquisa",
+      "coletado_em": "2026-12-23T09:51:20-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1459/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59090#pesquisa",
+      "coletado_em": "2026-12-23T09:51:21-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1404/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58992#pesquisa",
+      "coletado_em": "2026-12-23T09:51:23-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1348/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58880#pesquisa",
+      "coletado_em": "2026-12-23T09:51:25-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1282/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58760#pesquisa",
+      "coletado_em": "2026-12-23T09:51:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1264/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58713#pesquisa",
+      "coletado_em": "2026-12-23T09:51:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1180/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58531#pesquisa",
+      "coletado_em": "2026-12-23T09:51:28-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1164/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58472#pesquisa",
+      "coletado_em": "2026-12-23T09:51:28-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1121/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58384#pesquisa",
+      "coletado_em": "2026-12-23T09:51:29-03:00"
+     },
+     {
+      "titulo": "Indicação nº 478/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57232#pesquisa",
+      "coletado_em": "2026-12-23T09:51:45-03:00"
+     },
+     {
+      "titulo": "Indicação nº 149/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56622#pesquisa",
+      "coletado_em": "2026-12-23T09:51:54-03:00"
+     },
+     {
+      "titulo": "Indicação nº 859/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55294#pesquisa",
+      "coletado_em": "2026-12-23T09:52:07-03:00"
+     },
+     {
+      "titulo": "Indicação nº 650/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54792#pesquisa",
+      "coletado_em": "2026-12-23T09:52:12-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2200/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60495#pesquisa",
+      "coletado_em": "2026-12-24T19:53:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2128/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60371#pesquisa",
+      "coletado_em": "2026-12-24T19:53:27-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2074/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60281#pesquisa",
+      "coletado_em": "2026-12-24T19:53:31-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2018/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60194#pesquisa",
+      "coletado_em": "2026-12-24T19:53:37-03:00"
      }
     ]
    },
@@ -4565,27 +4565,12 @@
     "de": "2025-02-21",
     "ate": "2026-11-16",
     "aut": {
-     "Carlos Eduardo Cunha": 3,
      "José Carlos Peixer": 10,
      "Caroline Laís Bertoldi": 2,
+     "Carlos Eduardo Cunha": 3,
      "Valentim Blasius": 1
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 1941/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60048#pesquisa",
-      "coletado_em": "2026-12-23T09:51:10-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1846/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59833#pesquisa",
-      "coletado_em": "2026-12-23T09:51:12-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1713/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59598#pesquisa",
-      "coletado_em": "2026-12-23T09:51:15-03:00"
-     },
      {
       "titulo": "Indicação nº 1490/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59157#pesquisa",
@@ -4650,6 +4635,21 @@
       "titulo": "Indicação nº 271/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53523#pesquisa",
       "coletado_em": "2026-12-23T09:52:22-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1941/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60048#pesquisa",
+      "coletado_em": "2026-12-24T19:53:40-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1846/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59833#pesquisa",
+      "coletado_em": "2026-12-24T19:53:43-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1713/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59598#pesquisa",
+      "coletado_em": "2026-12-24T19:53:46-03:00"
      }
     ]
    },
@@ -4662,32 +4662,12 @@
     "aut": {
      "Carlos Eduardo Cunha": 5,
      "Caroline Laís Bertoldi": 3,
-     "Lucio Vanderlinde": 2,
      "José Carlos Peixer": 3,
+     "Lucio Vanderlinde": 2,
      "Elaine Pickler": 3,
      "Henrique Fritz": 1
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 1916/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59985#pesquisa",
-      "coletado_em": "2026-12-23T09:51:10-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1742/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59646#pesquisa",
-      "coletado_em": "2026-12-23T09:51:15-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1740/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59642#pesquisa",
-      "coletado_em": "2026-12-23T09:51:15-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1736/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59634#pesquisa",
-      "coletado_em": "2026-12-23T09:51:15-03:00"
-     },
      {
       "titulo": "Indicação nº 1420/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59027#pesquisa",
@@ -4747,6 +4727,26 @@
       "titulo": "Indicação nº 7/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/52975#pesquisa",
       "coletado_em": "2026-12-23T09:52:28-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1916/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59985#pesquisa",
+      "coletado_em": "2026-12-24T19:53:40-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1742/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59646#pesquisa",
+      "coletado_em": "2026-12-24T19:53:46-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1740/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59642#pesquisa",
+      "coletado_em": "2026-12-24T19:53:46-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1736/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59634#pesquisa",
+      "coletado_em": "2026-12-24T19:53:46-03:00"
      }
     ]
    },
@@ -4757,29 +4757,14 @@
     "de": "2025-01-30",
     "ate": "2026-11-25",
     "aut": {
-     "Lucio Vanderlinde": 2,
      "Carlos Eduardo Cunha": 8,
      "Caroline Laís Bertoldi": 1,
      "Henrique Fritz": 1,
+     "Lucio Vanderlinde": 2,
      "José Carlos Peixer": 2,
      "Elton Marcos Possamai": 2
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 2020/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60196#pesquisa",
-      "coletado_em": "2026-12-23T09:51:08-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1911/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59977#pesquisa",
-      "coletado_em": "2026-12-23T09:51:10-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1722/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59609#pesquisa",
-      "coletado_em": "2026-12-23T09:51:15-03:00"
-     },
      {
       "titulo": "Indicação nº 1610/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59385#pesquisa",
@@ -4839,6 +4824,111 @@
       "titulo": "Indicação nº 103/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53174#pesquisa",
       "coletado_em": "2026-12-23T09:52:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2020/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60196#pesquisa",
+      "coletado_em": "2026-12-24T19:53:37-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1911/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59977#pesquisa",
+      "coletado_em": "2026-12-24T19:53:40-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1722/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59609#pesquisa",
+      "coletado_em": "2026-12-24T19:53:46-03:00"
+     }
+    ]
+   },
+   {
+    "tema": "Buracos, asfalto e manutenção de ruas",
+    "rua": "rua botuvera",
+    "n": 15,
+    "de": "2025-02-05",
+    "ate": "2026-10-28",
+    "aut": {
+     "José Carlos Peixer": 3,
+     "Lucio Vanderlinde": 8,
+     "Carlos Eduardo Cunha": 3,
+     "Henrique Fritz": 1
+    },
+    "fontes": [
+     {
+      "titulo": "Indicação nº 1584/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59349#pesquisa",
+      "coletado_em": "2026-12-23T09:51:19-03:00"
+     },
+     {
+      "titulo": "Indicação nº 815/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57840#pesquisa",
+      "coletado_em": "2026-12-23T09:51:37-03:00"
+     },
+     {
+      "titulo": "Indicação nº 806/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57819#pesquisa",
+      "coletado_em": "2026-12-23T09:51:38-03:00"
+     },
+     {
+      "titulo": "Indicação nº 718/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57662#pesquisa",
+      "coletado_em": "2026-12-23T09:51:39-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1223/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56263#pesquisa",
+      "coletado_em": "2026-12-23T09:51:59-03:00"
+     },
+     {
+      "titulo": "Indicação nº 522/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54293#pesquisa",
+      "coletado_em": "2026-12-23T09:52:16-03:00"
+     },
+     {
+      "titulo": "Indicação nº 152/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53240#pesquisa",
+      "coletado_em": "2026-12-23T09:52:24-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1842/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59828#pesquisa",
+      "coletado_em": "2026-12-24T19:53:43-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1783/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59703#pesquisa",
+      "coletado_em": "2026-12-24T19:53:45-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1778/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59573#pesquisa",
+      "coletado_em": "2026-12-24T19:53:45-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1734/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59631#pesquisa",
+      "coletado_em": "2026-12-24T19:53:46-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1697/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59575#pesquisa",
+      "coletado_em": "2026-12-24T19:53:57-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1696/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59574#pesquisa",
+      "coletado_em": "2026-12-24T19:53:57-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1695/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59571#pesquisa",
+      "coletado_em": "2026-12-24T19:53:57-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1694/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59570#pesquisa",
+      "coletado_em": "2026-12-24T19:53:57-03:00"
      }
     ]
    },
@@ -4849,33 +4939,13 @@
     "de": "2025-04-01",
     "ate": "2026-10-29",
     "aut": {
-     "Carlos Eduardo Cunha": 9,
      "José Carlos Peixer": 2,
      "Elton Marcos Possamai": 2,
      "Lucio Vanderlinde": 2,
+     "Carlos Eduardo Cunha": 9,
      "Elaine Pickler": 2
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 1872/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59887#pesquisa",
-      "coletado_em": "2026-12-23T09:51:11-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1780/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59699#pesquisa",
-      "coletado_em": "2026-12-23T09:51:14-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1749/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59653#pesquisa",
-      "coletado_em": "2026-12-23T09:51:15-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1680/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59519#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
-     },
      {
       "titulo": "Indicação nº 1421/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59016#pesquisa",
@@ -4930,96 +5000,26 @@
       "titulo": "Indicação nº 447/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54022#pesquisa",
       "coletado_em": "2026-12-23T09:52:17-03:00"
-     }
-    ]
-   },
-   {
-    "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua botuvera",
-    "n": 15,
-    "de": "2025-02-05",
-    "ate": "2026-10-28",
-    "aut": {
-     "Carlos Eduardo Cunha": 3,
-     "José Carlos Peixer": 3,
-     "Lucio Vanderlinde": 8,
-     "Henrique Fritz": 1
-    },
-    "fontes": [
-     {
-      "titulo": "Indicação nº 1842/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59828#pesquisa",
-      "coletado_em": "2026-12-23T09:51:12-03:00"
      },
      {
-      "titulo": "Indicação nº 1783/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59703#pesquisa",
-      "coletado_em": "2026-12-23T09:51:14-03:00"
+      "titulo": "Indicação nº 1872/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59887#pesquisa",
+      "coletado_em": "2026-12-24T19:53:42-03:00"
      },
      {
-      "titulo": "Indicação nº 1778/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59573#pesquisa",
-      "coletado_em": "2026-12-23T09:51:14-03:00"
+      "titulo": "Indicação nº 1780/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59699#pesquisa",
+      "coletado_em": "2026-12-24T19:53:45-03:00"
      },
      {
-      "titulo": "Indicação nº 1734/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59631#pesquisa",
-      "coletado_em": "2026-12-23T09:51:15-03:00"
+      "titulo": "Indicação nº 1749/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59653#pesquisa",
+      "coletado_em": "2026-12-24T19:53:46-03:00"
      },
      {
-      "titulo": "Indicação nº 1697/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59575#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1696/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59574#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1695/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59571#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1694/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59570#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1584/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59349#pesquisa",
-      "coletado_em": "2026-12-23T09:51:19-03:00"
-     },
-     {
-      "titulo": "Indicação nº 815/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57840#pesquisa",
-      "coletado_em": "2026-12-23T09:51:37-03:00"
-     },
-     {
-      "titulo": "Indicação nº 806/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57819#pesquisa",
-      "coletado_em": "2026-12-23T09:51:38-03:00"
-     },
-     {
-      "titulo": "Indicação nº 718/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57662#pesquisa",
-      "coletado_em": "2026-12-23T09:51:39-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1223/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56263#pesquisa",
-      "coletado_em": "2026-12-23T09:51:59-03:00"
-     },
-     {
-      "titulo": "Indicação nº 522/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54293#pesquisa",
-      "coletado_em": "2026-12-23T09:52:16-03:00"
-     },
-     {
-      "titulo": "Indicação nº 152/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53240#pesquisa",
-      "coletado_em": "2026-12-23T09:52:24-03:00"
+      "titulo": "Indicação nº 1680/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59519#pesquisa",
+      "coletado_em": "2026-12-24T19:53:57-03:00"
      }
     ]
    },
@@ -5117,94 +5117,6 @@
    },
    {
     "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua guaramirim",
-    "n": 14,
-    "de": "2025-02-12",
-    "ate": "2026-12-14",
-    "aut": {
-     "Elaine Pickler": 1,
-     "Carlos Eduardo Cunha": 6,
-     "Lucio Vanderlinde": 3,
-     "Fernanda Jacobi dos Santos": 2,
-     "Henrique Fritz": 2,
-     "Jonatas Mizael Rosenbrock": 1,
-     "Valentim Blasius": 1
-    },
-    "fontes": [
-     {
-      "titulo": "Indicação nº 2182/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60459#pesquisa",
-      "coletado_em": "2026-12-23T09:51:04-03:00"
-     },
-     {
-      "titulo": "Indicação nº 2125/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60360#pesquisa",
-      "coletado_em": "2026-12-23T09:51:05-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1993/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60146#pesquisa",
-      "coletado_em": "2026-12-23T09:51:09-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1905/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59950#pesquisa",
-      "coletado_em": "2026-12-23T09:51:11-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1174/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58508#pesquisa",
-      "coletado_em": "2026-12-23T09:51:28-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1055/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58274#pesquisa",
-      "coletado_em": "2026-12-23T09:51:32-03:00"
-     },
-     {
-      "titulo": "Indicação nº 868/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56574#pesquisa",
-      "coletado_em": "2026-12-23T09:51:35-03:00"
-     },
-     {
-      "titulo": "Indicação nº 734/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57679#pesquisa",
-      "coletado_em": "2026-12-23T09:51:39-03:00"
-     },
-     {
-      "titulo": "Indicação nº 514/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57302#pesquisa",
-      "coletado_em": "2026-12-23T09:51:44-03:00"
-     },
-     {
-      "titulo": "Indicação nº 19/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56413#pesquisa",
-      "coletado_em": "2026-12-23T09:51:56-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1094/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55877#pesquisa",
-      "coletado_em": "2026-12-23T09:52:01-03:00"
-     },
-     {
-      "titulo": "Indicação nº 768/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54670#pesquisa",
-      "coletado_em": "2026-12-23T09:52:10-03:00"
-     },
-     {
-      "titulo": "Indicação nº 617/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54653#pesquisa",
-      "coletado_em": "2026-12-23T09:52:13-03:00"
-     },
-     {
-      "titulo": "Indicação nº 206/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53361#pesquisa",
-      "coletado_em": "2026-12-23T09:52:23-03:00"
-     }
-    ]
-   },
-   {
-    "tema": "Buracos, asfalto e manutenção de ruas",
     "rua": "rua palotina",
     "n": 14,
     "de": "2025-10-30",
@@ -5217,16 +5129,6 @@
      "Valentim Blasius": 2
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 1938/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60045#pesquisa",
-      "coletado_em": "2026-12-23T09:51:10-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1678/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59516#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
-     },
      {
       "titulo": "Indicação nº 1533/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59263#pesquisa",
@@ -5286,6 +5188,104 @@
       "titulo": "Indicação nº 1109/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55955#pesquisa",
       "coletado_em": "2026-12-23T09:52:01-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1938/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60045#pesquisa",
+      "coletado_em": "2026-12-24T19:53:40-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1678/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59516#pesquisa",
+      "coletado_em": "2026-12-24T19:53:57-03:00"
+     }
+    ]
+   },
+   {
+    "tema": "Buracos, asfalto e manutenção de ruas",
+    "rua": "rua guaramirim",
+    "n": 14,
+    "de": "2025-02-12",
+    "ate": "2026-12-14",
+    "aut": {
+     "Carlos Eduardo Cunha": 6,
+     "Fernanda Jacobi dos Santos": 2,
+     "Henrique Fritz": 2,
+     "Jonatas Mizael Rosenbrock": 1,
+     "Lucio Vanderlinde": 3,
+     "Valentim Blasius": 1,
+     "Elaine Pickler": 1
+    },
+    "fontes": [
+     {
+      "titulo": "Indicação nº 1174/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58508#pesquisa",
+      "coletado_em": "2026-12-23T09:51:28-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1055/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58274#pesquisa",
+      "coletado_em": "2026-12-23T09:51:32-03:00"
+     },
+     {
+      "titulo": "Indicação nº 868/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56574#pesquisa",
+      "coletado_em": "2026-12-23T09:51:35-03:00"
+     },
+     {
+      "titulo": "Indicação nº 734/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57679#pesquisa",
+      "coletado_em": "2026-12-23T09:51:39-03:00"
+     },
+     {
+      "titulo": "Indicação nº 514/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57302#pesquisa",
+      "coletado_em": "2026-12-23T09:51:44-03:00"
+     },
+     {
+      "titulo": "Indicação nº 19/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56413#pesquisa",
+      "coletado_em": "2026-12-23T09:51:56-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1094/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55877#pesquisa",
+      "coletado_em": "2026-12-23T09:52:01-03:00"
+     },
+     {
+      "titulo": "Indicação nº 768/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54670#pesquisa",
+      "coletado_em": "2026-12-23T09:52:10-03:00"
+     },
+     {
+      "titulo": "Indicação nº 617/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54653#pesquisa",
+      "coletado_em": "2026-12-23T09:52:13-03:00"
+     },
+     {
+      "titulo": "Indicação nº 206/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53361#pesquisa",
+      "coletado_em": "2026-12-23T09:52:23-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2182/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60459#pesquisa",
+      "coletado_em": "2026-12-24T19:53:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2125/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60360#pesquisa",
+      "coletado_em": "2026-12-24T19:53:27-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1993/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60146#pesquisa",
+      "coletado_em": "2026-12-24T19:53:39-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1905/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59950#pesquisa",
+      "coletado_em": "2026-12-24T19:53:42-03:00"
      }
     ]
    },
@@ -5296,39 +5296,14 @@
     "de": "2025-04-07",
     "ate": "2026-12-14",
     "aut": {
-     "Carlos Eduardo Cunha": 6,
-     "Lucio Vanderlinde": 1,
-     "Diogo de Pinho": 1,
      "Elaine Pickler": 3,
      "José Carlos Peixer": 1,
-     "Valmir Jordani": 1
+     "Carlos Eduardo Cunha": 6,
+     "Valmir Jordani": 1,
+     "Lucio Vanderlinde": 1,
+     "Diogo de Pinho": 1
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 2154/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60406#pesquisa",
-      "coletado_em": "2026-12-23T09:51:05-03:00"
-     },
-     {
-      "titulo": "Indicação nº 2100/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60321#pesquisa",
-      "coletado_em": "2026-12-23T09:51:06-03:00"
-     },
-     {
-      "titulo": "Indicação nº 2051/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60243#pesquisa",
-      "coletado_em": "2026-12-23T09:51:08-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1750/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59654#pesquisa",
-      "coletado_em": "2026-12-23T09:51:15-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1683/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59534#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
-     },
      {
       "titulo": "Indicação nº 1654/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59465#pesquisa",
@@ -5368,166 +5343,31 @@
       "titulo": "Indicação nº 471/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54131#pesquisa",
       "coletado_em": "2026-12-23T09:52:17-03:00"
-     }
-    ]
-   },
-   {
-    "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua tres coracoes",
-    "n": 13,
-    "de": "2025-01-30",
-    "ate": "2026-12-07",
-    "aut": {
-     "Fernanda Jacobi dos Santos": 6,
-     "Carlos Eduardo Cunha": 2,
-     "Valmir Jordani": 1,
-     "José Carlos Peixer": 2,
-     "Lucio Vanderlinde": 2,
-     "Caroline Laís Bertoldi": 1
-    },
-    "fontes": [
-     {
-      "titulo": "Indicação nº 2141/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60385#pesquisa",
-      "coletado_em": "2026-12-23T09:51:05-03:00"
      },
      {
-      "titulo": "Indicação nº 1986/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60126#pesquisa",
-      "coletado_em": "2026-12-23T09:51:09-03:00"
+      "titulo": "Indicação nº 2154/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60406#pesquisa",
+      "coletado_em": "2026-12-24T19:53:27-03:00"
      },
      {
-      "titulo": "Indicação nº 1967/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60084#pesquisa",
-      "coletado_em": "2026-12-23T09:51:09-03:00"
+      "titulo": "Indicação nº 2100/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60321#pesquisa",
+      "coletado_em": "2026-12-24T19:53:31-03:00"
      },
      {
-      "titulo": "Indicação nº 1915/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59984#pesquisa",
-      "coletado_em": "2026-12-23T09:51:10-03:00"
+      "titulo": "Indicação nº 2051/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60243#pesquisa",
+      "coletado_em": "2026-12-24T19:53:37-03:00"
      },
      {
-      "titulo": "Indicação nº 1716/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59602#pesquisa",
-      "coletado_em": "2026-12-23T09:51:15-03:00"
+      "titulo": "Indicação nº 1750/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59654#pesquisa",
+      "coletado_em": "2026-12-24T19:53:46-03:00"
      },
      {
-      "titulo": "Indicação nº 1309/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58774#pesquisa",
-      "coletado_em": "2026-12-23T09:51:25-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1108/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58362#pesquisa",
-      "coletado_em": "2026-12-23T09:51:29-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1081/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58315#pesquisa",
-      "coletado_em": "2026-12-23T09:51:31-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1060/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58282#pesquisa",
-      "coletado_em": "2026-12-23T09:51:31-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1188/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56171#pesquisa",
-      "coletado_em": "2026-12-23T09:51:59-03:00"
-     },
-     {
-      "titulo": "Indicação nº 747/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55034#pesquisa",
-      "coletado_em": "2026-12-23T09:52:10-03:00"
-     },
-     {
-      "titulo": "Indicação nº 368/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53743#pesquisa",
-      "coletado_em": "2026-12-23T09:52:20-03:00"
-     },
-     {
-      "titulo": "Indicação nº 99/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53130#pesquisa",
-      "coletado_em": "2026-12-23T09:52:26-03:00"
-     }
-    ]
-   },
-   {
-    "tema": "Roçada e limpeza",
-    "rua": "rua maringa",
-    "n": 13,
-    "de": "2025-01-27",
-    "ate": "2026-11-23",
-    "aut": {
-     "Carlos Eduardo Cunha": 12,
-     "Valentim Blasius": 2
-    },
-    "fontes": [
-     {
-      "titulo": "Indicação nº 1994/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60147#pesquisa",
-      "coletado_em": "2026-12-23T09:51:09-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1362/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58906#pesquisa",
-      "coletado_em": "2026-12-23T09:51:23-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1142/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58437#pesquisa",
-      "coletado_em": "2026-12-23T09:51:29-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1096/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58333#pesquisa",
-      "coletado_em": "2026-12-23T09:51:31-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1004/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58169#pesquisa",
-      "coletado_em": "2026-12-23T09:51:33-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1003/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58168#pesquisa",
-      "coletado_em": "2026-12-23T09:51:33-03:00"
-     },
-     {
-      "titulo": "Indicação nº 883/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57983#pesquisa",
-      "coletado_em": "2026-12-23T09:51:35-03:00"
-     },
-     {
-      "titulo": "Indicação nº 542/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57348#pesquisa",
-      "coletado_em": "2026-12-23T09:51:44-03:00"
-     },
-     {
-      "titulo": "Indicação nº 266/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56841#pesquisa",
-      "coletado_em": "2026-12-23T09:51:50-03:00"
-     },
-     {
-      "titulo": "Indicação nº 33/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56431#pesquisa",
-      "coletado_em": "2026-12-23T09:51:56-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1125/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56022#pesquisa",
-      "coletado_em": "2026-12-23T09:52:01-03:00"
-     },
-     {
-      "titulo": "Indicação nº 36/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/52995#pesquisa",
-      "coletado_em": "2026-12-23T09:52:27-03:00"
-     },
-     {
-      "titulo": "Indicação nº 34/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/52993#pesquisa",
-      "coletado_em": "2026-12-23T09:52:27-03:00"
+      "titulo": "Indicação nº 1683/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59534#pesquisa",
+      "coletado_em": "2026-12-24T19:53:57-03:00"
      }
     ]
    },
@@ -5538,32 +5378,12 @@
     "de": "2025-02-24",
     "ate": "2026-11-16",
     "aut": {
-     "Valentim Blasius": 3,
      "Carlos Eduardo Cunha": 8,
-     "Fernanda Jacobi dos Santos": 1,
-     "Lucio Vanderlinde": 1
+     "Valentim Blasius": 3,
+     "Lucio Vanderlinde": 1,
+     "Fernanda Jacobi dos Santos": 1
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 1968/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60085#pesquisa",
-      "coletado_em": "2026-12-23T09:51:09-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1803/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59749#pesquisa",
-      "coletado_em": "2026-12-23T09:51:14-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1787/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59709#pesquisa",
-      "coletado_em": "2026-12-23T09:51:14-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1729/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59618#pesquisa",
-      "coletado_em": "2026-12-23T09:51:15-03:00"
-     },
      {
       "titulo": "Indicação nº 1652/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59463#pesquisa",
@@ -5608,6 +5428,26 @@
       "titulo": "Indicação nº 288/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53555#pesquisa",
       "coletado_em": "2026-12-23T09:52:21-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1968/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60085#pesquisa",
+      "coletado_em": "2026-12-24T19:53:39-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1803/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59749#pesquisa",
+      "coletado_em": "2026-12-24T19:53:45-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1787/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59709#pesquisa",
+      "coletado_em": "2026-12-24T19:53:45-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1729/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59618#pesquisa",
+      "coletado_em": "2026-12-24T19:53:46-03:00"
      }
     ]
    },
@@ -5618,21 +5458,11 @@
     "de": "2025-02-21",
     "ate": "2026-10-28",
     "aut": {
-     "Carlos Eduardo Cunha": 7,
      "José Carlos Peixer": 5,
-     "Caroline Laís Bertoldi": 1
+     "Caroline Laís Bertoldi": 1,
+     "Carlos Eduardo Cunha": 7
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 1838/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59823#pesquisa",
-      "coletado_em": "2026-12-23T09:51:12-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1677/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59515#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
-     },
      {
       "titulo": "Indicação nº 1452/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59081#pesquisa",
@@ -5687,6 +5517,16 @@
       "titulo": "Indicação nº 273/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53524#pesquisa",
       "coletado_em": "2026-12-23T09:52:22-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1838/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59823#pesquisa",
+      "coletado_em": "2026-12-24T19:53:43-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1677/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59515#pesquisa",
+      "coletado_em": "2026-12-24T19:53:57-03:00"
      }
     ]
    },
@@ -5697,20 +5537,15 @@
     "de": "2025-02-03",
     "ate": "2026-10-21",
     "aut": {
-     "Flávio Augusto Ferri Molinari": 1,
      "Henrique Fritz": 6,
      "Lucio Vanderlinde": 2,
      "Elaine Pickler": 1,
      "Caroline Laís Bertoldi": 1,
      "Fernanda Jacobi dos Santos": 1,
-     "Carlos Eduardo Cunha": 1
+     "Carlos Eduardo Cunha": 1,
+     "Flávio Augusto Ferri Molinari": 1
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 1835/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59803#pesquisa",
-      "coletado_em": "2026-12-23T09:51:12-03:00"
-     },
      {
       "titulo": "Indicação nº 1440/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59044#pesquisa",
@@ -5770,6 +5605,171 @@
       "titulo": "Indicação nº 107/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53190#pesquisa",
       "coletado_em": "2026-12-23T09:52:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1835/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59803#pesquisa",
+      "coletado_em": "2026-12-24T19:53:43-03:00"
+     }
+    ]
+   },
+   {
+    "tema": "Roçada e limpeza",
+    "rua": "rua maringa",
+    "n": 13,
+    "de": "2025-01-27",
+    "ate": "2026-11-23",
+    "aut": {
+     "Carlos Eduardo Cunha": 12,
+     "Valentim Blasius": 2
+    },
+    "fontes": [
+     {
+      "titulo": "Indicação nº 1362/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58906#pesquisa",
+      "coletado_em": "2026-12-23T09:51:23-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1142/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58437#pesquisa",
+      "coletado_em": "2026-12-23T09:51:29-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1096/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58333#pesquisa",
+      "coletado_em": "2026-12-23T09:51:31-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1004/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58169#pesquisa",
+      "coletado_em": "2026-12-23T09:51:33-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1003/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58168#pesquisa",
+      "coletado_em": "2026-12-23T09:51:33-03:00"
+     },
+     {
+      "titulo": "Indicação nº 883/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57983#pesquisa",
+      "coletado_em": "2026-12-23T09:51:35-03:00"
+     },
+     {
+      "titulo": "Indicação nº 542/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57348#pesquisa",
+      "coletado_em": "2026-12-23T09:51:44-03:00"
+     },
+     {
+      "titulo": "Indicação nº 266/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56841#pesquisa",
+      "coletado_em": "2026-12-23T09:51:50-03:00"
+     },
+     {
+      "titulo": "Indicação nº 33/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56431#pesquisa",
+      "coletado_em": "2026-12-23T09:51:56-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1125/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56022#pesquisa",
+      "coletado_em": "2026-12-23T09:52:01-03:00"
+     },
+     {
+      "titulo": "Indicação nº 36/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/52995#pesquisa",
+      "coletado_em": "2026-12-23T09:52:27-03:00"
+     },
+     {
+      "titulo": "Indicação nº 34/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/52993#pesquisa",
+      "coletado_em": "2026-12-23T09:52:27-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1994/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60147#pesquisa",
+      "coletado_em": "2026-12-24T19:53:39-03:00"
+     }
+    ]
+   },
+   {
+    "tema": "Buracos, asfalto e manutenção de ruas",
+    "rua": "rua tres coracoes",
+    "n": 13,
+    "de": "2025-01-30",
+    "ate": "2026-12-07",
+    "aut": {
+     "José Carlos Peixer": 2,
+     "Fernanda Jacobi dos Santos": 6,
+     "Lucio Vanderlinde": 2,
+     "Caroline Laís Bertoldi": 1,
+     "Carlos Eduardo Cunha": 2,
+     "Valmir Jordani": 1
+    },
+    "fontes": [
+     {
+      "titulo": "Indicação nº 1309/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58774#pesquisa",
+      "coletado_em": "2026-12-23T09:51:25-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1108/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58362#pesquisa",
+      "coletado_em": "2026-12-23T09:51:29-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1081/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58315#pesquisa",
+      "coletado_em": "2026-12-23T09:51:31-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1060/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58282#pesquisa",
+      "coletado_em": "2026-12-23T09:51:31-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1188/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56171#pesquisa",
+      "coletado_em": "2026-12-23T09:51:59-03:00"
+     },
+     {
+      "titulo": "Indicação nº 747/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55034#pesquisa",
+      "coletado_em": "2026-12-23T09:52:10-03:00"
+     },
+     {
+      "titulo": "Indicação nº 368/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53743#pesquisa",
+      "coletado_em": "2026-12-23T09:52:20-03:00"
+     },
+     {
+      "titulo": "Indicação nº 99/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53130#pesquisa",
+      "coletado_em": "2026-12-23T09:52:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2141/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60385#pesquisa",
+      "coletado_em": "2026-12-24T19:53:27-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1986/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60126#pesquisa",
+      "coletado_em": "2026-12-24T19:53:39-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1967/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60084#pesquisa",
+      "coletado_em": "2026-12-24T19:53:39-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1915/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59984#pesquisa",
+      "coletado_em": "2026-12-24T19:53:40-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1716/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59602#pesquisa",
+      "coletado_em": "2026-12-24T19:53:46-03:00"
      }
     ]
    },
@@ -5780,24 +5780,14 @@
     "de": "2025-01-29",
     "ate": "2026-11-16",
     "aut": {
-     "Carlos Eduardo Cunha": 1,
-     "Caroline Laís Bertoldi": 1,
      "José Carlos Peixer": 5,
      "Valmir Jordani": 1,
      "Lucio Vanderlinde": 3,
-     "Valentim Blasius": 1
+     "Valentim Blasius": 1,
+     "Carlos Eduardo Cunha": 1,
+     "Caroline Laís Bertoldi": 1
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 1949/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60061#pesquisa",
-      "coletado_em": "2026-12-23T09:51:10-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1920/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60011#pesquisa",
-      "coletado_em": "2026-12-23T09:51:10-03:00"
-     },
      {
       "titulo": "Indicação nº 1512/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59194#pesquisa",
@@ -5847,6 +5837,16 @@
       "titulo": "Indicação nº 85/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53113#pesquisa",
       "coletado_em": "2026-12-23T09:52:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1949/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60061#pesquisa",
+      "coletado_em": "2026-12-24T19:53:40-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1920/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60011#pesquisa",
+      "coletado_em": "2026-12-24T19:53:40-03:00"
      }
     ]
    },
@@ -5863,16 +5863,6 @@
      "Lucio Vanderlinde": 1
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 1786/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59708#pesquisa",
-      "coletado_em": "2026-12-23T09:51:14-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1692/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59568#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
-     },
      {
       "titulo": "Indicação nº 1337/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58855#pesquisa",
@@ -5922,146 +5912,154 @@
       "titulo": "Indicação nº 161/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53186#pesquisa",
       "coletado_em": "2026-12-23T09:52:24-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1786/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59708#pesquisa",
+      "coletado_em": "2026-12-24T19:53:45-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1692/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59568#pesquisa",
+      "coletado_em": "2026-12-24T19:53:57-03:00"
      }
     ]
    },
    {
-    "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua guaiba",
+    "tema": "Drenagem e bueiros",
+    "rua": "rua 25 de janeiro",
     "n": 11,
-    "de": "2025-01-29",
-    "ate": "2026-12-14",
+    "de": "2025-02-07",
+    "ate": "2026-09-28",
     "aut": {
-     "Valmir Jordani": 5,
-     "Carlos Eduardo Cunha": 2,
-     "Fernanda Jacobi dos Santos": 2,
-     "Lucio Vanderlinde": 2
+     "José Carlos Peixer": 5,
+     "Carlos Eduardo Cunha": 6,
+     "Caroline Laís Bertoldi": 1
     },
     "fontes": [
      {
-      "titulo": "Indicação nº 2205/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60503#pesquisa",
-      "coletado_em": "2026-12-23T09:51:04-03:00"
+      "titulo": "Indicação nº 1644/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59410#pesquisa",
+      "coletado_em": "2026-12-23T09:51:17-03:00"
      },
      {
-      "titulo": "Indicação nº 2145/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60392#pesquisa",
-      "coletado_em": "2026-12-23T09:51:05-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1576/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59336#pesquisa",
+      "titulo": "Indicação nº 1569/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59327#pesquisa",
       "coletado_em": "2026-12-23T09:51:19-03:00"
      },
      {
-      "titulo": "Indicação nº 1342/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58868#pesquisa",
+      "titulo": "Indicação nº 1311/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58791#pesquisa",
       "coletado_em": "2026-12-23T09:51:25-03:00"
      },
      {
-      "titulo": "Indicação nº 1183/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58536#pesquisa",
-      "coletado_em": "2026-12-23T09:51:28-03:00"
+      "titulo": "Indicação nº 1273/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58739#pesquisa",
+      "coletado_em": "2026-12-23T09:51:26-03:00"
      },
      {
-      "titulo": "Indicação nº 893/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57997#pesquisa",
-      "coletado_em": "2026-12-23T09:51:35-03:00"
+      "titulo": "Indicação nº 401/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57104#pesquisa",
+      "coletado_em": "2026-12-23T09:51:48-03:00"
      },
      {
-      "titulo": "Indicação nº 429/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57179#pesquisa",
-      "coletado_em": "2026-12-23T09:51:47-03:00"
-     },
-     {
-      "titulo": "Indicação nº 425/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57166#pesquisa",
-      "coletado_em": "2026-12-23T09:51:47-03:00"
-     },
-     {
-      "titulo": "Indicação nº 242/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56787#pesquisa",
+      "titulo": "Indicação nº 215/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56733#pesquisa",
       "coletado_em": "2026-12-23T09:51:51-03:00"
      },
      {
-      "titulo": "Indicação nº 694/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54906#pesquisa",
-      "coletado_em": "2026-12-23T09:52:11-03:00"
+      "titulo": "Indicação nº 155/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56630#pesquisa",
+      "coletado_em": "2026-12-23T09:51:54-03:00"
      },
      {
-      "titulo": "Indicação nº 88/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53118#pesquisa",
-      "coletado_em": "2026-12-23T09:52:26-03:00"
+      "titulo": "Indicação nº 1070/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55836#pesquisa",
+      "coletado_em": "2026-12-23T09:52:02-03:00"
+     },
+     {
+      "titulo": "Indicação nº 999/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55600#pesquisa",
+      "coletado_em": "2026-12-23T09:52:04-03:00"
+     },
+     {
+      "titulo": "Indicação nº 676/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54856#pesquisa",
+      "coletado_em": "2026-12-23T09:52:12-03:00"
+     },
+     {
+      "titulo": "Indicação nº 162/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53272#pesquisa",
+      "coletado_em": "2026-12-23T09:52:24-03:00"
      }
     ]
    },
    {
     "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua jose chiarelli",
+    "rua": "rua maringa",
     "n": 11,
-    "de": "2025-04-07",
-    "ate": "2026-12-07",
+    "de": "2025-09-15",
+    "ate": "2026-10-29",
     "aut": {
-     "Valmir Jordani": 5,
-     "Lucio Vanderlinde": 1,
-     "Carlos Eduardo Cunha": 3,
-     "Elaine Pickler": 2
+     "Carlos Eduardo Cunha": 7,
+     "Valmir Jordani": 3,
+     "Elaine Pickler": 1
     },
     "fontes": [
      {
-      "titulo": "Indicação nº 2146/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60396#pesquisa",
-      "coletado_em": "2026-12-23T09:51:05-03:00"
+      "titulo": "Indicação nº 1591/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59355#pesquisa",
+      "coletado_em": "2026-12-23T09:51:19-03:00"
      },
      {
-      "titulo": "Indicação nº 2057/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60252#pesquisa",
-      "coletado_em": "2026-12-23T09:51:06-03:00"
+      "titulo": "Indicação nº 1590/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59354#pesquisa",
+      "coletado_em": "2026-12-23T09:51:19-03:00"
      },
      {
-      "titulo": "Indicação nº 1775/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59697#pesquisa",
-      "coletado_em": "2026-12-23T09:51:14-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1758/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59667#pesquisa",
-      "coletado_em": "2026-12-23T09:51:14-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1700/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59583#pesquisa",
-      "coletado_em": "2026-12-23T09:51:16-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1412/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59010#pesquisa",
+      "titulo": "Indicação nº 1416/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59022#pesquisa",
       "coletado_em": "2026-12-23T09:51:22-03:00"
      },
      {
-      "titulo": "Indicação nº 782/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57778#pesquisa",
-      "coletado_em": "2026-12-23T09:51:38-03:00"
+      "titulo": "Indicação nº 1291/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58802#pesquisa",
+      "coletado_em": "2026-12-23T09:51:26-03:00"
      },
      {
-      "titulo": "Indicação nº 480/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57238#pesquisa",
-      "coletado_em": "2026-12-23T09:51:45-03:00"
+      "titulo": "Indicação nº 906/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58013#pesquisa",
+      "coletado_em": "2026-12-23T09:51:35-03:00"
      },
      {
-      "titulo": "Indicação nº 918/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55475#pesquisa",
-      "coletado_em": "2026-12-23T09:52:06-03:00"
+      "titulo": "Indicação nº 350/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57003#pesquisa",
+      "coletado_em": "2026-12-23T09:51:49-03:00"
      },
      {
-      "titulo": "Indicação nº 850/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55286#pesquisa",
-      "coletado_em": "2026-12-23T09:52:07-03:00"
+      "titulo": "Indicação nº 965/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55579#pesquisa",
+      "coletado_em": "2026-12-23T09:52:05-03:00"
      },
      {
-      "titulo": "Indicação nº 480/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54124#pesquisa",
-      "coletado_em": "2026-12-23T09:52:16-03:00"
+      "titulo": "Indicação nº 1888/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59902#pesquisa",
+      "coletado_em": "2026-12-24T19:53:42-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1887/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59901#pesquisa",
+      "coletado_em": "2026-12-24T19:53:42-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1874/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59889#pesquisa",
+      "coletado_em": "2026-12-24T19:53:42-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1829/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59790#pesquisa",
+      "coletado_em": "2026-12-24T19:53:43-03:00"
      }
     ]
    },
@@ -6072,17 +6070,12 @@
     "de": "2025-01-20",
     "ate": "2026-11-16",
     "aut": {
-     "Henrique Fritz": 2,
      "Carlos Eduardo Cunha": 7,
      "Valentim Blasius": 1,
-     "Valmir Jordani": 1
+     "Valmir Jordani": 1,
+     "Henrique Fritz": 2
     },
     "fontes": [
-     {
-      "titulo": "Indicação nº 1964/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60044#pesquisa",
-      "coletado_em": "2026-12-23T09:51:09-03:00"
-     },
      {
       "titulo": "Indicação nº 1581/2026",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59346#pesquisa",
@@ -6132,166 +6125,170 @@
       "titulo": "Indicação nº 12/2025",
       "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53000#pesquisa",
       "coletado_em": "2026-12-23T09:52:28-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1964/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60044#pesquisa",
+      "coletado_em": "2026-12-24T19:53:39-03:00"
      }
     ]
    },
    {
     "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua maringa",
+    "rua": "rua guaiba",
     "n": 11,
-    "de": "2025-09-15",
-    "ate": "2026-10-29",
+    "de": "2025-01-29",
+    "ate": "2026-12-14",
     "aut": {
-     "Valmir Jordani": 3,
-     "Carlos Eduardo Cunha": 7,
-     "Elaine Pickler": 1
+     "Valmir Jordani": 5,
+     "Fernanda Jacobi dos Santos": 2,
+     "Carlos Eduardo Cunha": 2,
+     "Lucio Vanderlinde": 2
     },
     "fontes": [
      {
-      "titulo": "Indicação nº 1888/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59902#pesquisa",
-      "coletado_em": "2026-12-23T09:51:11-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1887/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59901#pesquisa",
-      "coletado_em": "2026-12-23T09:51:11-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1874/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59889#pesquisa",
-      "coletado_em": "2026-12-23T09:51:11-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1829/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59790#pesquisa",
-      "coletado_em": "2026-12-23T09:51:12-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1591/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59355#pesquisa",
+      "titulo": "Indicação nº 1576/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59336#pesquisa",
       "coletado_em": "2026-12-23T09:51:19-03:00"
      },
      {
-      "titulo": "Indicação nº 1590/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59354#pesquisa",
-      "coletado_em": "2026-12-23T09:51:19-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1416/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59022#pesquisa",
-      "coletado_em": "2026-12-23T09:51:22-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1291/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58802#pesquisa",
-      "coletado_em": "2026-12-23T09:51:26-03:00"
-     },
-     {
-      "titulo": "Indicação nº 906/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58013#pesquisa",
-      "coletado_em": "2026-12-23T09:51:35-03:00"
-     },
-     {
-      "titulo": "Indicação nº 350/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57003#pesquisa",
-      "coletado_em": "2026-12-23T09:51:49-03:00"
-     },
-     {
-      "titulo": "Indicação nº 965/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55579#pesquisa",
-      "coletado_em": "2026-12-23T09:52:05-03:00"
-     }
-    ]
-   },
-   {
-    "tema": "Buracos, asfalto e manutenção de ruas",
-    "rua": "rua tubarao",
-    "n": 11,
-    "de": "2025-04-15",
-    "ate": "2026-10-28",
-    "aut": {
-     "Carlos Eduardo Cunha": 3,
-     "Lucio Vanderlinde": 4,
-     "Elaine Pickler": 2,
-     "José Carlos Peixer": 2
-    },
-    "fontes": [
-     {
-      "titulo": "Indicação nº 1841/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59827#pesquisa",
-      "coletado_em": "2026-12-23T09:51:12-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1840/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59826#pesquisa",
-      "coletado_em": "2026-12-23T09:51:12-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1523/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59245#pesquisa",
-      "coletado_em": "2026-12-23T09:51:20-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1370/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58919#pesquisa",
-      "coletado_em": "2026-12-23T09:51:23-03:00"
-     },
-     {
-      "titulo": "Indicação nº 1325/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58835#pesquisa",
+      "titulo": "Indicação nº 1342/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58868#pesquisa",
       "coletado_em": "2026-12-23T09:51:25-03:00"
      },
      {
-      "titulo": "Indicação nº 1073/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58307#pesquisa",
-      "coletado_em": "2026-12-23T09:51:31-03:00"
+      "titulo": "Indicação nº 1183/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58536#pesquisa",
+      "coletado_em": "2026-12-23T09:51:28-03:00"
      },
      {
-      "titulo": "Indicação nº 1010/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58175#pesquisa",
-      "coletado_em": "2026-12-23T09:51:32-03:00"
-     },
-     {
-      "titulo": "Indicação nº 987/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58144#pesquisa",
-      "coletado_em": "2026-12-23T09:51:33-03:00"
-     },
-     {
-      "titulo": "Indicação nº 875/2026",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57971#pesquisa",
+      "titulo": "Indicação nº 893/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57997#pesquisa",
       "coletado_em": "2026-12-23T09:51:35-03:00"
      },
      {
-      "titulo": "Indicação nº 1064/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/55822#pesquisa",
-      "coletado_em": "2026-12-23T09:52:02-03:00"
+      "titulo": "Indicação nº 429/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57179#pesquisa",
+      "coletado_em": "2026-12-23T09:51:47-03:00"
      },
      {
-      "titulo": "Indicação nº 519/2025",
-      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54311#pesquisa",
-      "coletado_em": "2026-12-23T09:52:16-03:00"
+      "titulo": "Indicação nº 425/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57166#pesquisa",
+      "coletado_em": "2026-12-23T09:51:47-03:00"
+     },
+     {
+      "titulo": "Indicação nº 242/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56787#pesquisa",
+      "coletado_em": "2026-12-23T09:51:51-03:00"
+     },
+     {
+      "titulo": "Indicação nº 694/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/54906#pesquisa",
+      "coletado_em": "2026-12-23T09:52:11-03:00"
+     },
+     {
+      "titulo": "Indicação nº 88/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53118#pesquisa",
+      "coletado_em": "2026-12-23T09:52:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2205/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60503#pesquisa",
+      "coletado_em": "2026-12-24T19:53:26-03:00"
+     },
+     {
+      "titulo": "Indicação nº 2145/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/60392#pesquisa",
+      "coletado_em": "2026-12-24T19:53:27-03:00"
+     }
+    ]
+   },
+   {
+    "tema": "Roçada e limpeza",
+    "rua": "rua brusque",
+    "n": 11,
+    "de": "2025-01-23",
+    "ate": "2026-09-14",
+    "aut": {
+     "Carlos Eduardo Cunha": 9,
+     "Elton Marcos Possamai": 2
+    },
+    "fontes": [
+     {
+      "titulo": "Indicação nº 1562/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/59317#pesquisa",
+      "coletado_em": "2026-12-23T09:51:19-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1400/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58984#pesquisa",
+      "coletado_em": "2026-12-23T09:51:23-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1363/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58907#pesquisa",
+      "coletado_em": "2026-12-23T09:51:23-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1144/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/58439#pesquisa",
+      "coletado_em": "2026-12-23T09:51:29-03:00"
+     },
+     {
+      "titulo": "Indicação nº 882/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57982#pesquisa",
+      "coletado_em": "2026-12-23T09:51:35-03:00"
+     },
+     {
+      "titulo": "Indicação nº 628/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57490#pesquisa",
+      "coletado_em": "2026-12-23T09:51:42-03:00"
+     },
+     {
+      "titulo": "Indicação nº 548/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/57356#pesquisa",
+      "coletado_em": "2026-12-23T09:51:44-03:00"
+     },
+     {
+      "titulo": "Indicação nº 43/2026",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56446#pesquisa",
+      "coletado_em": "2026-12-23T09:51:56-03:00"
+     },
+     {
+      "titulo": "Indicação nº 1182/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/56152#pesquisa",
+      "coletado_em": "2026-12-23T09:51:59-03:00"
+     },
+     {
+      "titulo": "Indicação nº 400/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/53834#pesquisa",
+      "coletado_em": "2026-12-23T09:52:18-03:00"
+     },
+     {
+      "titulo": "Indicação nº 27/2025",
+      "fonte_url": "https://www.camaraindaial.sc.gov.br/proposicoes/0/0/0/0/52992#pesquisa",
+      "coletado_em": "2026-12-23T09:52:28-03:00"
      }
     ]
    }
   ],
   "indT": {
-   "Buracos, asfalto e manutenção de ruas": 1503,
-   "Outros": 164,
-   "Drenagem e bueiros": 473,
-   "Transporte coletivo": 39,
-   "Obras e reformas": 34,
    "Trânsito e sinalização": 237,
-   "Roçada e limpeza": 391,
-   "Poda e árvores": 51,
-   "Iluminação pública": 353,
-   "Água e esgoto": 87,
-   "Calçadas e acessibilidade": 69,
-   "Praças, esporte e lazer": 20,
-   "Segurança": 8,
+   "Buracos, asfalto e manutenção de ruas": 1503,
+   "Drenagem e bueiros": 473,
    "Saúde": 31,
+   "Roçada e limpeza": 391,
+   "Calçadas e acessibilidade": 69,
+   "Outros": 164,
+   "Água e esgoto": 87,
+   "Iluminação pública": 353,
+   "Poda e árvores": 51,
+   "Praças, esporte e lazer": 20,
+   "Transporte coletivo": 39,
    "Educação": 11,
    "Servidores e gestão": 3,
+   "Obras e reformas": 34,
+   "Segurança": 8,
    "Contratos e gastos": 4
   },
   "infT": {
@@ -6318,7 +6315,7 @@
   "repPedidos": 2207,
   "indTotal": 3478,
   "infTotal": 901,
-  "coletado_em": "2026-12-23T09:53:02-03:00"
+  "coletado_em": "2026-12-24T19:53:57-03:00"
  },
  "sessoes": [
   {
